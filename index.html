@@ -60,11 +60,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .pindola::after{content:"";position:absolute;left:18%;right:18%;bottom:-7px;height:3px;border-radius:3px;background:var(--or);filter:blur(3px);opacity:.9}
 .ppl{width:18px;height:18px;flex:none}
 
-main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.hero{text-align:center;padding:44px 0 18px}
-header.hero img{width:min(88%,420px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 16px 30px rgba(242,101,15,.3));animation:cern 5s ease-in-out infinite}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{text-align:center;padding:52px 0 26px}
+header.hero .ocell{width:150px;height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 18px 30px rgba(242,101,15,.35));animation:cern 5s ease-in-out infinite}
 @keyframes cern{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-header.hero p{color:var(--mut);margin:14px 0 0;font-size:17px;animation:entra .9s .1s var(--ease) both}
+header.hero p{color:var(--mut);margin:0 auto 26px;font-size:18px;max-width:560px;animation:entra .9s .18s var(--ease) both}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}}
 .lang{display:flex;justify-content:center;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
 .lang button{color:var(--fg);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .3s}
@@ -124,6 +124,58 @@ li{margin:4px 0}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);z-index:50;background:linear-gradient(135deg,var(--or),var(--or2));color:#1E2A3B;font-weight:800;padding:8px 16px;border-radius:12px;display:none}
 
+
+/* inici com la mostra Vidre */
+.xip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13px;color:var(--mut);animation:entra .9s var(--ease) both}
+.xip b{color:var(--fg);font-variant-numeric:tabular-nums}
+.punt{width:8px;height:8px;border-radius:50%;background:#5BD38A;box-shadow:0 0 0 0 rgba(91,211,138,.7);animation:batec 2s infinite}
+@keyframes batec{70%{box-shadow:0 0 0 10px rgba(91,211,138,0)}100%{box-shadow:0 0 0 0 rgba(91,211,138,0)}}
+header.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:18px 0 14px;letter-spacing:-.02em;text-wrap:balance;animation:entra .9s .08s var(--ease) both}
+header.hero h1 .grad{background:linear-gradient(90deg,var(--or),var(--or2),var(--or));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 6s linear infinite}
+@keyframes brilla{to{background-position:200% center}}
+.botons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:entra .9s .26s var(--ease) both}
+.botons .btn{padding:13px 22px;border-radius:14px}
+.bi{width:20px;height:20px;flex:none}
+.xifres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 26px}
+.xifra{border-radius:18px;padding:16px;text-align:center}
+.xifra b{display:block;font-size:30px;line-height:1.2;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.xifra span{color:var(--mut);font-size:13px}
+.pista{color:var(--mut);font-size:13px;text-align:center;margin:-4px 0 6px}
+
+/* fitxes que giren (com la mostra Prestatge) */
+.graella{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.gir{height:250px;perspective:900px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--fg);text-align:left;scroll-margin-top:150px;animation:entra .6s var(--ease) both}
+.gir-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--spring)}
+.gir:hover .gir-in,.gir.girada .gir-in,.gir:focus-visible .gir-in{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:22px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
+.davant{align-items:center;justify-content:center;text-align:center;gap:8px;background:linear-gradient(160deg,var(--btn2),var(--card));border:1px solid var(--gbd)}
+.davant::before{content:"";position:absolute;inset:auto -30% -50%;height:70%;border-radius:50%;background:var(--tint,rgba(255,168,46,.25));filter:blur(30px);opacity:.7}
+.davant>*{position:relative}
+.davant img,.davant .ini{width:88px;height:88px;border-radius:24px;box-shadow:0 14px 34px rgba(8,14,24,.45)}
+.davant b{font-size:16px;line-height:1.2}
+.davant small{color:var(--mut);font-size:12px}
+.davant .tag{position:absolute;top:12px;right:12px;font-size:10px}
+.darrere{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(255,168,46,.2),rgba(242,101,15,.06)),var(--card);border:1px solid rgba(255,168,46,.35);gap:8px}
+.darrere b{font-size:15px}
+.darrere p{margin:0;color:var(--mut);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.darrere .mira{margin-top:auto;align-self:flex-start;padding:8px 14px;border-radius:11px;font-weight:700;font-size:13px;color:#1E2A3B;background:linear-gradient(135deg,var(--or),var(--or2))}
+@media (hover:none){.gir:hover .gir-in{transform:none}.gir.girada .gir-in{transform:rotateY(180deg)}}
+
+/* fitxa sencera (finestra de vidre) */
+.fx-f{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,27,40,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.fx-f.obert{opacity:1;pointer-events:auto}
+.fx{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:26px;
+  transform:translateY(30px) scale(.97);transition:transform .5s var(--spring)}
+.fx-f.obert .fx{transform:none}
+.fx .card{margin:0;border-radius:26px;padding:22px 20px;background:rgba(39,53,74,.9);animation:none;transform:none;padding-right:58px}
+.fx .card:hover{transform:none}
+.fx-x{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:12px;border:1px solid var(--gbd);background:rgba(49,64,90,.8);color:var(--fg);font-size:22px;line-height:1;cursor:pointer}
+@media (max-width:760px){.xifres{gap:8px}.xifra{padding:12px 6px}.xifra b{font-size:22px}
+  .fx-f{align-items:flex-end;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}}
+@media (max-width:460px){.graella{grid-template-columns:1fr 1fr;gap:10px}.gir{height:230px}
+  .davant img,.davant .ini{width:70px;height:70px;border-radius:20px}.cara{padding:14px}.darrere p{-webkit-line-clamp:6}}
+
 /* mòbil: barra inferior de vidre */
 .dock{display:none}
 @media (max-width:760px){
@@ -160,11 +212,23 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
 </nav>
 <main>
   <header class="hero" id="inici">
-    <h1 style="margin:0"><img src="img/xoriguer-logo.png" alt="Xoriguer · Programes i apps gratis" width="720" height="161"></h1>
+    <img class="ocell" src="img/xoriguer-simbol.png" alt="Xoriguer" width="233" height="150">
+    <span class="xip vidre"><span class="punt"></span><b class="nprog">39</b> <span data-t="hChip">programes · tots gratis</span></span>
+    <h1><span data-t="h1a">Programes que fan</span> <span class="grad" data-t="h1b">la feina fàcil</span></h1>
     <p data-t="sub"></p>
+    <div class="botons">
+      <a class="btn" href="#cats" id="bProg"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-t="bProg"></span></a>
+      <a class="btn alt" href="#android" id="bApk"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span data-t="bApk"></span></a>
+    </div>
   </header>
+  <div class="xifres">
+    <div class="xifra vidre"><b data-n="prog" class="nprog">39</b><span data-t="xProg"></span></div>
+    <div class="xifra vidre"><b data-n="4">4</b><span data-t="xIdi"></span></div>
+    <div class="xifra vidre"><b data-n="0">0</b><span data-t="xAnu"></span></div>
+  </div>
   <div class="lang" id="lang"></div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
+  <p class="pista" id="pista" data-t="pista"></p>
   <div id="llista"><!--LLISTA--></div>
 
   <section class="dona" id="dona">
@@ -195,6 +259,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
   <div style="text-align:center"><button class="btn alt" id="share">📤 <span data-t="share"></span></button></div>
   <footer data-t="made"></footer>
 </main>
+<div class="fx-f" id="fxf" role="dialog" aria-modal="true"><div class="fx"><button class="fx-x" id="fxx" type="button">×</button><div id="fxc"></div></div></div>
 <nav class="dock vidre" id="dock" aria-label="Menú">
   <span class="pindola" aria-hidden="true"></span>
   <a class="dt on" href="#inici" data-v="inici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nInici"></span></a>
@@ -254,6 +319,20 @@ en:{apkHelp:"Play Protect won’t let you install the APK?",apkTitle:"How to ins
  donate:"Donate",contact:"Contact",write:"Write to me",donaT:"Support Xoriguer",donaD:"All the apps are free. If you find them useful and want to help make new ones, you can make a voluntary donation of any amount.",donaB:"Donate with <b>PayPal</b>",contactD:"Ideas, bugs or questions:",all:"All",
  c_jocs:"Games",c_utils:"Productivity",c_cuina:"Cooking",c_esport:"Sport",c_bicicleta:"Bike",c_salut:"Health",c_cotxe:"Car"}};
 
+// Textos de l'inici i de les fitxes que giren (estil Vidre)
+Object.entries({
+  ca:["programes · tots gratis","Programes que fan","la feina fàcil","Veure els programes","Apps d’Android","programes","idiomes","anuncis","Mira’l",
+      "Passa el ratolí per una fitxa per girar-la. Fes-hi clic per veure-la sencera.","Toca una fitxa per girar-la. Toca-la un altre cop per veure-la sencera.","Tanca"],
+  es:["programas · todos gratis","Programas que hacen","el trabajo fácil","Ver los programas","Apps de Android","programas","idiomas","anuncios","Ver más",
+      "Pasa el ratón por una ficha para girarla. Haz clic para verla entera.","Toca una ficha para girarla. Tócala otra vez para verla entera.","Cerrar"],
+  fr:["logiciels · tous gratuits","Des logiciels qui rendent","le travail facile","Voir les logiciels","Applis Android","logiciels","langues","publicités","Voir",
+      "Survolez une fiche pour la retourner. Cliquez pour la voir en entier.","Touchez une fiche pour la retourner. Touchez-la encore pour la voir en entier.","Fermer"],
+  en:["programs · all free","Programs that make","work easy","See the programs","Android apps","programs","languages","ads","See more",
+      "Hover over a card to flip it. Click to see all of it.","Tap a card to flip it. Tap it again to see all of it.","Close"]})
+  .forEach(([l, t]) => { const [hChip,h1a,h1b,bProg,bApk,xProg,xIdi,xAnu,mira,pistaR,pistaT,tanca] = t;
+    Object.assign(TX[l], {hChip,h1a,h1b,bProg,bApk,xProg,xIdi,xAnu,mira,pistaR,pistaT,tanca}) });
+const TACTIL = matchMedia("(hover: none)").matches;
+Object.values(TX).forEach(T => { T.pista = TACTIL ? T.pistaT : T.pistaR });
 // Textos de la barra de menú (estil Vidre)
 Object.entries({ca:["Inici","Programes","Ajuda","Donatiu"],es:["Inicio","Programas","Ayuda","Donativo"],
   fr:["Accueil","Logiciels","Aide","Don"],en:["Home","Programs","Help","Donate"]})
@@ -343,7 +422,23 @@ const MAIL = ["etrempat", "gmail.com"].join("@");
 const PAYPAL_ME = "";
 const PAYPAL = PAYPAL_ME ? "https://www.paypal.me/" + PAYPAL_ME
   : "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=" + encodeURIComponent(MAIL) + "&item_name=" + encodeURIComponent("Donatiu Xoriguer") + "&currency_code=EUR";
-const hashCat = () => { const h = location.hash.slice(1); return CATEGORIES.some(c => c[0] === h) ? h : "" };
+const hashCat = () => { const h = location.hash.slice(1); return h === "android" || CATEGORIES.some(c => c[0] === h) ? h : "" };
+const TINT = {jocs:"rgba(127,201,127,.3)",utils:"rgba(255,168,46,.28)",cuina:"rgba(232,131,107,.3)",esport:"rgba(91,139,196,.35)",bicicleta:"rgba(79,179,191,.32)",salut:"rgba(224,108,140,.3)",cotxe:"rgba(179,157,219,.3)"};
+const teApk = p => { const v = VER[p.id]; return (v && okUrl(v.apk)) || okUrl(p.apk) };
+// fitxa que gira: davant la icona i les plataformes, darrere l'explicació
+function gir(p, i) {
+  const T = TX[L], v = VER[p.id];
+  const win = p.windows !== false && ((v && okUrl(v.url)) || okUrl(p.windows));
+  const web = okUrl(p.web), apk = teApk(p);
+  const mac = (v && okUrl(v.mac)) || okUrl(p.mac), linux = (v && okUrl(v.linux)) || okUrl(p.linux);
+  const plats = [win || (p.versio && p.windows !== false) ? "Windows" : "", mac ? "Mac" : "", linux ? "Linux" : "", apk ? "Android" : "", web ? T.web : ""].filter(Boolean);
+  const ico = p.icona ? `<img src="${esc(/^(https?:)?\//.test(p.icona) ? p.icona : (FIXA ? "/" : "") + p.icona)}" alt="" width="88" height="88" loading="lazy">`
+                      : `<span class="ico ini">${esc(p.inicials || p.nom[0])}</span>`;
+  const vt = v ? (v.url ? v.versio : (v.apk_versio || v.versio)) : "";
+  return `<button class="gir" type="button" id="p-${esc(p.id)}" data-id="${esc(p.id)}" style="--tint:${TINT[p.cat] || TINT.utils};animation-delay:${Math.min(i, 12) * 0.03}s"><span class="gir-in">` +
+    `<span class="cara davant">${p.beta ? `<span class="tag">${p.beta === "proves" ? T.betaTest : T.beta}</span>` : ""}${ico}<b>${esc(p.nom)}</b><small>${esc(plats.join(" · ") || T.winSoon)}${vt ? " · v" + esc(vt) : ""}</small></span>` +
+    `<span class="cara darrere"><b>${esc(p.nom)}</b><p>${esc((p.desc || {})[L] || (p.desc || {}).ca || "")}</p><span class="mira">${T.mira}</span></span></span></button>`;
+}
 let CAT = hashCat();
 
 function llista() {
@@ -352,15 +447,18 @@ function llista() {
   const altres = P.filter(p => !CATEGORIES.some(([k]) => k === p.cat));
   document.getElementById("cats").innerHTML =
     `<button data-c="" class="${CAT ? "" : "on"}">${T.all}<small>${P.length}</small></button>` +
+    `<button data-c="android" class="${CAT === "android" ? "on" : ""}">🤖 Android<small>${P.filter(teApk).length}</small></button>` +
     usades.map(([k, e]) => `<button data-c="${k}" class="${k === CAT ? "on" : ""}">${e} ${T["c_" + k]}<small>${P.filter(p => p.cat === k).length}</small></button>`).join("");
   document.querySelectorAll("#cats button").forEach(b => b.onclick = () => {
     CAT = b.dataset.c; history.replaceState(null, "", CAT ? "#" + CAT : location.pathname); llista();
     const c = document.getElementById("cats"); if (c.getBoundingClientRect().top < 80) window.scrollTo({ top: scrollY + document.getElementById("llista").getBoundingClientRect().top - 140 }) });
-  const grups = usades.filter(([k]) => !CAT || k === CAT)
-    .map(([k, e]) => `<h3 class="cath">${e} ${T["c_" + k]}</h3>` + P.filter(p => p.cat === k).map(card).join(""));
-  if (!CAT && altres.length) grups.push(altres.map(card).join(""));
+  const filt = p => CAT !== "android" || teApk(p);
+  const grups = usades.filter(([k]) => !CAT || CAT === "android" || k === CAT)
+    .map(([k, e]) => { const ps = P.filter(p => p.cat === k && filt(p));
+      return ps.length ? `<h3 class="cath">${e} ${T["c_" + k]}</h3><div class="graella">` + ps.map(gir).join("") + `</div>` : "" });
+  if (!CAT && altres.length) grups.push(`<div class="graella">` + altres.map(gir).join("") + `</div>`);
   document.getElementById("llista").innerHTML = grups.join("");
-  document.querySelectorAll("[data-ajuda]").forEach(a => a.onclick = () => { document.getElementById(a.dataset.ajuda || "ajuda").open = true });
+  document.querySelectorAll(".nprog").forEach(e => { e.textContent = P.length });
 }
 
 function render() {
@@ -376,7 +474,7 @@ function render() {
   document.getElementById("paypal").href = PAYPAL;
   llista();
 }
-window.addEventListener("hashchange", () => { const h = hashCat(); if (h || !location.hash) { CAT = h; llista() } });
+window.addEventListener("hashchange", () => { if (/^#p-/.test(location.hash)) { obreHash(); return } const h = hashCat(); if (h || !location.hash) { CAT = h; llista() } });
 
 // versions reals des del repo xoriguer-versions (si un no existeix encara, el producte surt igualment)
 async function carregarVersions() {
@@ -387,6 +485,7 @@ async function carregarVersions() {
     } catch (e) {}
   }));
   render();
+  obreHash();
 }
 
 document.getElementById("share").onclick = async () => {
@@ -422,12 +521,46 @@ addEventListener("scroll", () => {
   if (document.getElementById("ajuda").getBoundingClientRect().top < llin) v = "ajuda";
   if (v !== secc) { secc = v; marques.forEach(m => m(v)) }
 }, { passive: true });
-// llum que segueix el ratolí a les targetes
-document.getElementById("llista").addEventListener("pointermove", e => {
-  if (calma || e.pointerType !== "mouse") return;
-  const c = e.target.closest(".card"); if (!c) return; const r = c.getBoundingClientRect();
-  c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+// ---- fitxes que giren i fitxa sencera ----
+const fxf = document.getElementById("fxf"), fxc = document.getElementById("fxc");
+let fxTorna = null;
+function obreFitxa(id) {
+  const p = (window.PRODUCTES || []).find(x => x.id === id); if (!p) return;
+  fxc.innerHTML = card(p).replace('class="card" id="p-', 'class="card" data-p="p-');
+  fxc.querySelectorAll("[data-ajuda]").forEach(a => a.onclick = e => { e.preventDefault(); tancaFitxa();
+    const d = document.getElementById(a.dataset.ajuda || "ajuda"); d.open = true; d.scrollIntoView({ behavior: calma ? "auto" : "smooth" }) });
+  document.getElementById("fxx").setAttribute("aria-label", TX[L].tanca);
+  fxTorna = document.activeElement; fxf.classList.add("obert");
+  history.replaceState(null, "", "#p-" + id);
+  setTimeout(() => document.getElementById("fxx").focus(), 60);
+}
+function tancaFitxa() {
+  if (!fxf.classList.contains("obert")) return;
+  fxf.classList.remove("obert"); history.replaceState(null, "", CAT ? "#" + CAT : location.pathname);
+  if (fxTorna && fxTorna.focus) fxTorna.focus({ preventScroll: true });
+}
+function obreHash() { const m = location.hash.match(/^#p-([\w-]+)/); if (m) obreFitxa(m[1]) }
+document.getElementById("fxx").onclick = tancaFitxa;
+fxf.addEventListener("click", e => { if (e.target === fxf) tancaFitxa() });
+addEventListener("keydown", e => { if (e.key === "Escape") tancaFitxa() });
+const llistaEl = document.getElementById("llista");
+llistaEl.addEventListener("click", e => {
+  const g = e.target.closest(".gir"); if (!g) return;
+  if (TACTIL && !g.classList.contains("girada")) { llistaEl.querySelectorAll(".girada").forEach(x => x.classList.remove("girada")); g.classList.add("girada"); return }
+  obreFitxa(g.dataset.id);
 });
+// botons de l'inici
+document.getElementById("bApk").onclick = e => { e.preventDefault(); CAT = "android"; history.replaceState(null, "", "#android"); llista();
+  scrollTo({ top: scrollY + llistaEl.getBoundingClientRect().top - 150, behavior: calma ? "auto" : "smooth" }) };
+document.getElementById("bProg").onclick = e => { e.preventDefault(); scrollTo({ top: scrollY + document.getElementById("cats").getBoundingClientRect().top - 90, behavior: calma ? "auto" : "smooth" }) };
+// xifres que compten
+document.querySelectorAll(".xifra [data-n]").forEach(b => {
+  const n = b.dataset.n === "prog" ? (window.PRODUCTES || []).length : +b.dataset.n; let t0 = null;
+  if (calma) { b.textContent = n; return }
+  const pas = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas) };
+  requestAnimationFrame(pas);
+});
+
 
 </script>
 </body>

@@ -21,70 +21,145 @@
 <meta property="og:locale" content="ca_ES">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--or:#FFA82E;--or2:#F2650F;--bg:#1E2A3B;--card:#27354A;--fg:#F6EFE2;--mut:#B9B2A5;--bd:#41506A;--btn2:#31405A;--ok:#3fb26b}
+/* Estil «Vidre» (26/11/2026): barra de menú de vidre amb una píndola de llum que llisca, taques de llum al fons
+   i targetes de vidre. Paleta Blau pissarra (mai fons negre). */
+:root{color-scheme:dark;--or:#FFA82E;--or2:#F2650F;--bg:#1E2A3B;--bg1:#24344A;--bg2:#1A2533;--card:#27354A;--fg:#F6EFE2;--mut:#B9B2A5;--bd:#41506A;--btn2:#31405A;--ok:#3fb26b;
+  --glass:rgba(49,64,90,.42);--gbd:rgba(246,239,226,.14);--ghi:rgba(246,239,226,.08);--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg) linear-gradient(180deg,#24344A,#1A2533) fixed;color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.45;padding:max(16px,env(safe-area-inset-top)) 16px 32px}
-main{max-width:720px;margin:0 auto}
-header{background:linear-gradient(180deg,#31405A,#27354A);border-radius:18px;padding:18px 16px 14px;text-align:center;border-bottom:3px solid var(--or);margin-bottom:14px}
-header img{width:min(78%,360px);height:auto;display:block;margin:0 auto}
-header p{color:#B9B2A5;margin:10px 0 0;font-size:15px}
-.top{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:-6px -4px 10px}
-.topl{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#F6EFE2;text-decoration:none;border:1px solid #41506A;border-radius:20px;padding:4px 10px;background:#27354A}
-.topl:hover{border-color:var(--or)}
-.topl.dn{background:#FFC439;border-color:#FFC439;color:#003087;font-weight:700}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.45;overflow-x:hidden;
+  background:var(--bg) linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;padding:0 0 32px}
+.fons{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.taca{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:sura 22s var(--ease) infinite alternate}
+.t1{width:420px;height:420px;background:radial-gradient(circle,#F2650F 0%,transparent 70%);top:-120px;left:-80px}
+.t2{width:520px;height:520px;background:radial-gradient(circle,#3C6EA8 0%,transparent 70%);top:30%;right:-180px;animation-duration:28s;animation-delay:-6s}
+.t3{width:360px;height:360px;background:radial-gradient(circle,#FFA82E 0%,transparent 70%);bottom:-140px;left:30%;opacity:.3;animation-duration:25s;animation-delay:-12s}
+@keyframes sura{0%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,60px) scale(1.15)}100%{transform:translate(-40px,120px) scale(.9)}}
+.vidre,.card,details,.cats button,.lang button{background:var(--glass);border:1px solid var(--gbd);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.vidre,.card,details{box-shadow:inset 0 1px 0 var(--ghi),0 12px 40px rgba(10,16,26,.3)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+
+/* barra de menú */
+.barra{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:20;max-width:min(940px,calc(100% - 32px));margin:12px auto 0;padding:7px;border-radius:999px;
+  display:flex;align-items:center;gap:8px;transition:padding .4s var(--ease),max-width .4s var(--ease)}
+.barra.petita{max-width:min(780px,calc(100% - 32px));padding:5px}
+.logo{display:flex;align-items:center;gap:9px;padding:0 8px 0 8px;font-weight:800;font-style:italic;letter-spacing:.06em;text-decoration:none;color:var(--fg);white-space:nowrap}
+.logo img{height:28px;width:auto;filter:drop-shadow(0 2px 8px rgba(242,101,15,.45))}
+.tabs{position:relative;display:flex;gap:2px;margin-left:auto}
+.tab{position:relative;z-index:1;display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;color:var(--mut);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .3s}
+.tab svg{width:18px;height:18px;flex:none;transition:transform .4s var(--ease)}
+.tab:hover{color:var(--fg)}
+.tab:hover svg{transform:translateY(-2px) scale(1.1)}
+.tab.on{color:#1E2A3B}
+.tab.dn{color:#FFC439}
+.tab.dn.on{color:#1E2A3B}
+.pindola{position:absolute;top:0;left:0;height:100%;width:0;border-radius:999px;z-index:0;pointer-events:none;
+  background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 0 0 1px rgba(255,168,46,.4),0 6px 24px rgba(242,101,15,.5),0 0 40px rgba(255,168,46,.3);
+  transition:transform .55s var(--ease),width .55s var(--ease)}
+.pindola::after{content:"";position:absolute;left:18%;right:18%;bottom:-7px;height:3px;border-radius:3px;background:var(--or);filter:blur(3px);opacity:.9}
 .ppl{width:18px;height:18px;flex:none}
-.btn.pp{background:#FFC439;color:#003087;font-size:16px;padding:11px 18px}
-.btn.pp .ppl{width:22px;height:22px}
-.btn.pp b{font-style:italic;font-weight:900}
-.cats{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:6px 16px;scrollbar-width:none;position:sticky;top:0;z-index:2;background:rgba(30,42,59,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{text-align:center;padding:44px 0 18px}
+header.hero img{width:min(88%,420px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 16px 30px rgba(242,101,15,.3));animation:cern 5s ease-in-out infinite}
+@keyframes cern{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+header.hero p{color:var(--mut);margin:14px 0 0;font-size:17px;animation:entra .9s .1s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.lang{display:flex;justify-content:center;gap:6px;margin:6px 0 18px;flex-wrap:wrap}
+.lang button{color:var(--fg);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .3s}
+.lang button:hover{border-color:rgba(255,168,46,.5)}
+.lang button.on{background:linear-gradient(135deg,var(--or),var(--or2));color:#1E2A3B;border-color:transparent;font-weight:700}
+.cats{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:8px 16px;scrollbar-width:none;position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px);z-index:15}
 .cats::-webkit-scrollbar{display:none}
-.cats button{flex:none;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
-.cats button.on{background:var(--or);color:#111;border-color:var(--or)}
+.cats button{flex:none;color:var(--fg);background:rgba(39,53,74,.92);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .3s,transform .3s var(--spring)}
+.cats button:hover{border-color:rgba(255,168,46,.5);transform:translateY(-1px)}
+.cats button.on{background:linear-gradient(135deg,var(--or),var(--or2));color:#1E2A3B;border-color:transparent;box-shadow:0 4px 18px rgba(242,101,15,.4)}
 .cats small{opacity:.7;font-weight:400;margin-left:5px}
-.cath{font-size:17px;margin:22px 2px 10px;display:flex;align-items:center;gap:8px}
+.cath{font-size:17px;margin:24px 2px 10px;display:flex;align-items:center;gap:8px}
 .cath:first-child{margin-top:4px}
-.cath::after{content:"";flex:1;height:1px;background:var(--bd)}
-.dona{background:linear-gradient(135deg,rgba(255,138,0,.16),rgba(242,101,15,.06));border:1px solid rgba(255,138,0,.5);border-radius:16px;padding:16px;margin:22px 0 12px;text-align:center}
+.cath::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}
+.dona{border-radius:20px;padding:20px 16px;margin:26px 0 12px;text-align:center;background:linear-gradient(135deg,rgba(255,168,46,.18),rgba(242,101,15,.05)),var(--glass);
+  border:1px solid rgba(255,168,46,.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);scroll-margin-top:90px}
 .dona h2{justify-content:center;margin-bottom:6px}
 .dona p{margin:0 0 12px;color:var(--mut);font-size:15px}
-.lang{display:flex;justify-content:center;gap:6px;margin:0 0 16px;flex-wrap:wrap}
-.lang button{background:var(--btn2);color:var(--fg);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
-.lang button.on{background:var(--or);color:#111;border-color:var(--or);font-weight:700}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:0 0 12px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px}
-.ico{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#1E2A3B;grid-row:span 2}
+.card{position:relative;border-radius:20px;padding:16px;margin:0 0 12px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;scroll-margin-top:140px;
+  transition:border-color .3s,transform .45s var(--ease);animation:entra .6s var(--ease) both}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,168,46,.14),transparent 60%)}
+.card:hover{border-color:rgba(255,168,46,.4);transform:translateY(-2px)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.ico{width:64px;height:64px;border-radius:16px;object-fit:cover;background:var(--bg);grid-row:span 2;transition:transform .45s var(--spring)}
+.card:hover .ico{transform:rotate(-5deg) scale(1.06)}
 .ini{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:var(--or);border:2px solid var(--or)}
 h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:800;border-radius:10px;padding:2px 8px;background:var(--or);color:#111;text-transform:uppercase;letter-spacing:.03em}
+.tag{font-size:11px;font-weight:800;border-radius:10px;padding:2px 8px;background:var(--or);color:#1E2A3B;text-transform:uppercase;letter-spacing:.03em}
 .ver{font-size:13px;color:var(--mut);font-weight:400}
 .desc{margin:0;color:var(--mut);font-size:15px}
-.plat{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.chip{font-size:12px;border:1px solid var(--bd);border-radius:10px;padding:1px 8px;color:var(--mut)}
-.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--or);color:#111;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer}
-.btn.alt{background:var(--btn2);color:var(--fg);border:1px solid var(--bd);font-weight:600}
+.plat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:12px;border:1px solid var(--gbd);background:rgba(246,239,226,.06);border-radius:999px;padding:2px 9px;color:var(--mut)}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--or),var(--or2));color:#1E2A3B;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:15px;
+  text-decoration:none;cursor:pointer;box-shadow:0 6px 20px rgba(242,101,15,.3);transition:transform .3s var(--spring),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(242,101,15,.45)}
+.btn.alt{background:rgba(49,64,90,.75);color:var(--fg);border:1px solid var(--bd);font-weight:600;box-shadow:none}
+.btn.alt:hover{border-color:rgba(255,168,46,.5);box-shadow:none}
+.btn.pp{background:#FFC439;color:#003087;font-size:16px;padding:11px 18px;box-shadow:0 6px 20px rgba(255,196,57,.25)}
+.btn.pp .ppl{width:22px;height:22px}
+.btn.pp b{font-style:italic;font-weight:900}
 .pi{width:20px;height:20px;fill:currentColor;flex:none}
 .pis{display:inline-flex;gap:3px}
 .pi .ull{fill:var(--btn2)}
 .btn:not(.alt) .pi .ull{fill:var(--or)}
-.btn.off{background:transparent;color:var(--mut);border:1px dashed var(--bd);font-weight:600;cursor:default}
+.btn.off{background:transparent;color:var(--mut);border:1px dashed var(--bd);font-weight:600;cursor:default;box-shadow:none;transform:none}
 .nota{grid-column:1/-1;font-size:13px;color:var(--mut);margin:6px 0 0}
 .nota b{color:var(--fg)}
-.salut{grid-column:1/-1;font-size:13px;margin:6px 0 0;padding:6px 10px;border-radius:10px;background:rgba(255,138,0,.12);border:1px solid rgba(255,138,0,.45)}
-details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.salut{grid-column:1/-1;font-size:13px;margin:6px 0 0;padding:6px 10px;border-radius:10px;background:rgba(255,168,46,.12);border:1px solid rgba(255,168,46,.45)}
+details{border-radius:18px;padding:12px 16px;margin:0 0 12px;scroll-margin-top:90px}
 summary{cursor:pointer;font-weight:700}
 details h3{font-size:16px;margin:12px 0 2px}
 ol{margin:4px 0;padding-left:22px}
 li{margin:4px 0}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--or);color:#111;font-weight:800;padding:8px 16px;border-radius:12px;display:none}
-@media (max-width:420px){.card{grid-template-columns:52px 1fr}.ico{width:52px;height:52px}.btn{flex:1 1 100%;justify-content:center}}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);z-index:50;background:linear-gradient(135deg,var(--or),var(--or2));color:#1E2A3B;font-weight:800;padding:8px 16px;border-radius:12px;display:none}
+
+/* mòbil: barra inferior de vidre */
+.dock{display:none}
+@media (max-width:760px){
+  .tabs .tab:not(#mail):not(.dn),.tabs .pindola{display:none}
+  .tabs .tab span{display:none}
+  .tab{padding:9px 11px}
+  .barra{justify-content:space-between}
+  body{padding-bottom:110px}
+  .dock{display:flex;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:30;
+    padding:7px;border-radius:26px;gap:2px;width:min(calc(100% - 32px),420px);justify-content:space-between}
+  .dt{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;color:var(--mut);text-decoration:none;
+    font-size:11px;font-weight:600;border-radius:20px;transition:color .3s}
+  .dt svg{width:22px;height:22px;transition:transform .5s var(--ease)}
+  .dt.on{color:#1E2A3B}
+  .dt.on svg{transform:translateY(-2px) scale(1.08)}
+  .dock .pindola{border-radius:20px}
+}
+@media (max-width:420px){.card{grid-template-columns:52px 1fr}.ico{width:52px;height:52px;border-radius:14px}.btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="marca/marca.css">
 </head>
 <body>
+<div class="fons" aria-hidden="true"><div class="taca t1"></div><div class="taca t2"></div><div class="taca t3"></div></div>
+<nav class="barra vidre" id="barra" aria-label="Menú">
+  <a class="logo" href="#inici"><img src="img/xoriguer-simbol.png" alt="" width="233" height="150">XORIGUER</a>
+  <div class="tabs" id="tabs"><span class="pindola" aria-hidden="true"></span>
+    <a class="tab on" href="#inici" data-v="inici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nInici"></span></a>
+    <a class="tab" href="#cats" data-v="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-t="nProg"></span></a>
+    <a class="tab" href="#ajuda" data-v="ajuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 4"/><path d="M12 17.2h.01"/></svg><span data-t="nAjuda"></span></a>
+    <a class="tab" id="mail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-t="contact"></span></a>
+    <a class="tab dn" href="#dona" data-v="dona"><svg class="ppl" viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087z"/><path fill="#009CDE" d="M19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.94a.69.69 0 0 0 .683-.582l.639-4.051a.69.69 0 0 1 .682-.583h2.234a5.938 5.938 0 0 0 5.887-5.03 4.558 4.558 0 0 0-1.193-3.612z"/></svg><span data-t="donate"></span></a>
+  </div>
+</nav>
 <main>
-  <header>
-    <nav class="top"><a class="topl" id="mail" href="#"><span aria-hidden="true">✉</span> <span data-t="contact"></span></a><a class="topl dn" href="#dona"><svg class="ppl" viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087z"/><path fill="#009CDE" d="M19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.94a.69.69 0 0 0 .683-.582l.639-4.051a.69.69 0 0 1 .682-.583h2.234a5.938 5.938 0 0 0 5.887-5.03 4.558 4.558 0 0 0-1.193-3.612z"/></svg> <span data-t="donate"></span></a></nav>
+  <header class="hero" id="inici">
     <h1 style="margin:0"><img src="img/xoriguer-logo.png" alt="Xoriguer · Programes i apps gratis" width="720" height="161"></h1>
     <p data-t="sub"></p>
   </header>
@@ -120,6 +195,13 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
   <div style="text-align:center"><button class="btn alt" id="share">📤 <span data-t="share"></span></button></div>
   <footer data-t="made"></footer>
 </main>
+<nav class="dock vidre" id="dock" aria-label="Menú">
+  <span class="pindola" aria-hidden="true"></span>
+  <a class="dt on" href="#inici" data-v="inici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nInici"></span></a>
+  <a class="dt" href="#cats" data-v="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-t="nProg"></span></a>
+  <a class="dt" href="#ajuda" data-v="ajuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 4"/><path d="M12 17.2h.01"/></svg><span data-t="nAjuda"></span></a>
+  <a class="dt" href="#dona" data-v="dona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.7 7.4 4 4 7.4 4c2 0 3.4 1.1 4.6 2.7C13.2 5.1 14.6 4 16.6 4 20 4 22.3 7.4 21 10.8 19 15.6 12 20 12 20z"/></svg><span data-t="nDona"></span></a>
+</nav>
 <div id="toast"></div>
 <script src="productes.js"></script>
 <script>
@@ -171,6 +253,11 @@ en:{apkHelp:"Play Protect won’t let you install the APK?",apkTitle:"How to ins
  share:"Share this page",shareText:"Xoriguer programs and apps:",copied:"Link copied!",made:"Made by Xavier Musté",
  donate:"Donate",contact:"Contact",write:"Write to me",donaT:"Support Xoriguer",donaD:"All the apps are free. If you find them useful and want to help make new ones, you can make a voluntary donation of any amount.",donaB:"Donate with <b>PayPal</b>",contactD:"Ideas, bugs or questions:",all:"All",
  c_jocs:"Games",c_utils:"Productivity",c_cuina:"Cooking",c_esport:"Sport",c_bicicleta:"Bike",c_salut:"Health",c_cotxe:"Car"}};
+
+// Textos de la barra de menú (estil Vidre)
+Object.entries({ca:["Inici","Programes","Ajuda","Donatiu"],es:["Inicio","Programas","Ayuda","Donativo"],
+  fr:["Accueil","Logiciels","Aide","Don"],en:["Home","Programs","Help","Donate"]})
+  .forEach(([l,[a,b,c,d]]) => Object.assign(TX[l], {nInici:a, nProg:b, nAjuda:c, nDona:d}));
 
 // Les còpies /ca/ /es/ /fr/ /en/ (munta.py, per als buscadors) porten window.LANG_FIXA
 const FIXA = window.LANG_FIXA || "";
@@ -268,7 +355,7 @@ function llista() {
     usades.map(([k, e]) => `<button data-c="${k}" class="${k === CAT ? "on" : ""}">${e} ${T["c_" + k]}<small>${P.filter(p => p.cat === k).length}</small></button>`).join("");
   document.querySelectorAll("#cats button").forEach(b => b.onclick = () => {
     CAT = b.dataset.c; history.replaceState(null, "", CAT ? "#" + CAT : location.pathname); llista();
-    const c = document.getElementById("cats"); if (c.getBoundingClientRect().top < 0 || window.scrollY > c.offsetTop) window.scrollTo({ top: c.offsetTop }) });
+    const c = document.getElementById("cats"); if (c.getBoundingClientRect().top < 80) window.scrollTo({ top: scrollY + document.getElementById("llista").getBoundingClientRect().top - 140 }) });
   const grups = usades.filter(([k]) => !CAT || k === CAT)
     .map(([k, e]) => `<h3 class="cath">${e} ${T["c_" + k]}</h3>` + P.filter(p => p.cat === k).map(card).join(""));
   if (!CAT && altres.length) grups.push(altres.map(card).join(""));
@@ -310,6 +397,38 @@ document.getElementById("share").onclick = async () => {
 };
 render();
 carregarVersions();
+// ---- estil Vidre: píndola que llisca, barra que s'encongeix, llum a les targetes ----
+const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pindola(cont, sel) {
+  const p = cont.querySelector(".pindola"), bs = [...cont.querySelectorAll(sel)].filter(b => b.dataset.v);
+  const mou = b => { if (!b || !b.offsetWidth) return; p.style.width = b.offsetWidth + "px"; p.style.height = b.offsetHeight + "px"; p.style.top = b.offsetTop + "px"; p.style.transform = `translateX(${b.offsetLeft}px)` };
+  const marca = v => { bs.forEach(b => b.classList.toggle("on", b.dataset.v === v)); mou(bs.find(b => b.dataset.v === v)) };
+  bs.forEach(b => b.addEventListener("click", () => { marca(b.dataset.v); if (b.dataset.v === "ajuda") document.getElementById("ajuda").open = true }));
+  addEventListener("resize", () => mou(cont.querySelector(sel + ".on")));
+  requestAnimationFrame(() => mou(cont.querySelector(sel + ".on"))); setTimeout(() => mou(cont.querySelector(sel + ".on")), 500);
+  return marca;
+}
+const marques = [pindola(document.getElementById("tabs"), ".tab"), pindola(document.getElementById("dock"), ".dt")];
+// en fer scroll, la píndola va a la secció que es veu
+const SECC = ["inici", "cats", "ajuda", "dona"];
+let secc = "inici";
+const barra = document.getElementById("barra");
+addEventListener("scroll", () => {
+  barra.classList.toggle("petita", scrollY > 40);
+  let v = "inici";
+  const llin = innerHeight * 0.35;
+  if (document.getElementById("llista").getBoundingClientRect().top < llin) v = "cats";
+  if (document.getElementById("dona").getBoundingClientRect().top < llin) v = "dona";
+  if (document.getElementById("ajuda").getBoundingClientRect().top < llin) v = "ajuda";
+  if (v !== secc) { secc = v; marques.forEach(m => m(v)) }
+}, { passive: true });
+// llum que segueix el ratolí a les targetes
+document.getElementById("llista").addEventListener("pointermove", e => {
+  if (calma || e.pointerType !== "mouse") return;
+  const c = e.target.closest(".card"); if (!c) return; const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
 </script>
 </body>
 </html>

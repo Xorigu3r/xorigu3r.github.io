@@ -52,8 +52,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .tab:hover{color:var(--fg)}
 .tab:hover svg{transform:translateY(-2px) scale(1.1)}
 .tab.on{color:#1E2A3B}
-.tab.dn{color:#FFC439}
-.tab.dn.on{color:#1E2A3B}
+.tab.dn{color:#003087;background:#FFC439;font-weight:700;margin-left:4px;box-shadow:0 4px 16px rgba(255,196,57,.3);transition:transform .3s var(--spring),box-shadow .3s}
+.tab.dn:hover{color:#003087;transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,196,57,.45)}
+.tab.dn.on{color:#003087}
 .pindola{position:absolute;top:0;left:0;height:100%;width:0;border-radius:999px;z-index:0;pointer-events:none;
   background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 0 0 1px rgba(255,168,46,.4),0 6px 24px rgba(242,101,15,.5),0 0 40px rgba(255,168,46,.3);
   transition:transform .55s var(--ease),width .55s var(--ease)}

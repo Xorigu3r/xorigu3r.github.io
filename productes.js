@@ -13,7 +13,7 @@
 //  - webPC:   true = l'app web només és per a l'ordinador (al mòbil no surt el botó).
 //  - beta:    true = surt l'etiqueta «Beta».
 //  - salut:   true = surt l'avís «No substitueix el criteri mèdic».
-//  - cat:     categoria (jocs, utils, cuina, esport, bicicleta, salut, cotxe). Els noms i l'ordre són a CATEGORIES (index.html).
+//  - cat:     categoria (jocs, utils, cuina, esport, bicicleta, salut, cotxe, agricultura). Els noms i l'ordre són a CATEGORIES (index.html).
 // =====================================================================================
 
 // Enllaç de baixada directa del Google Drive (salta la pàgina de "no es pot analitzar")
@@ -390,7 +390,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "pages", cat: "utils", nom: "Xoriguer APàges", icona: "img/pages.png", beta: true,
+    id: "pages", cat: "agricultura", nom: "Xoriguer APàges", icona: "img/pages.png", beta: true,
     windows: false,                    // APK d'Android (pages/versio.json)
     versio: "pages/versio.json",
     desc: {

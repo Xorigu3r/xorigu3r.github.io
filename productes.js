@@ -391,8 +391,7 @@ window.PRODUCTES = [
   },
   {
     id: "pages", cat: "agricultura", nom: "Xoriguer APàges", icona: "img/pages.png", beta: true,
-    windows: false,                    // APK d'Android (pages/versio.json)
-    versio: "pages/versio.json",
+    versio: "pages/versio.json",        // instal·lador de Windows i APK d'Android (xoriguer.dev)
     desc: {
       ca: "El quadern del pagès: què toca sembrar, plantar i collir cada mes a Catalunya (litoral, interior i muntanya), si cal regar segons la pluja prevista i l’evaporació, quan és bon moment per tractar, avisos de glaçada i les llunes. Registre de finques, sembres amb rotació, collites, tractaments fitosanitaris (quadern de camp), despeses (taller, fitosanitaris, gasoil, sous...) i comptes per finca i per hectàrea, amb exportació a Excel. Sense comptes ni anuncis.",
       es: "El cuaderno del agricultor: qué toca sembrar, plantar y cosechar cada mes en Cataluña (litoral, interior y montaña), si hay que regar según la lluvia prevista y la evaporación, cuándo es buen momento para tratar, avisos de helada y las lunas. Registro de fincas, siembras con rotación, cosechas, tratamientos fitosanitarios (cuaderno de campo), gastos (taller, fitosanitarios, gasóleo, sueldos...) y cuentas por finca y por hectárea, con exportación a Excel. Sin cuentas ni anuncios.",

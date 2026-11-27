@@ -32,6 +32,16 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "karoo", cat: "bicicleta", nom: "Xoriguer Karoo", icona: "img/karoo.png", beta: "proves",   // «Beta · Fase de proves»
+    versio: "karoo/versio.json",      // instal·lador de Windows (editor) + APK per al Karoo (xoriguer.dev)
+    desc: {
+      ca: "Dissenya les pantalles de dades del teu Hammerhead Karoo (2 i 3) a l'ordinador, arrossegant amb el ratolí: caselles, velocímetres, arcs i barres amb colors de zona, amb les mateixes plantilles que el Xorigu3r. Les passes al Karoo amb un codi de 6 lletres. L'APK és per al Karoo, no per al mòbil: al mòbil, comparteix-ne l'enllaç amb l'app Hammerhead Companion i s'hi instal·la sola. En 4 idiomes. Gratuït i sense anuncis.",
+      es: "Diseña las pantallas de datos de tu Hammerhead Karoo (2 y 3) en el ordenador, arrastrando con el ratón: casillas, velocímetros, arcos y barras con colores de zona, con las mismas plantillas que Xorigu3r. Las pasas al Karoo con un código de 6 letras. El APK es para el Karoo, no para el móvil: en el móvil, comparte su enlace con la app Hammerhead Companion y se instala sola. En 4 idiomas. Gratis y sin anuncios.",
+      fr: "Créez les écrans de données de votre Hammerhead Karoo (2 et 3) sur l’ordinateur, à la souris : cases, compteurs, arcs et barres aux couleurs des zones, avec les mêmes modèles que Xorigu3r. Vous les envoyez au Karoo avec un code de 6 lettres. L’APK est pour le Karoo, pas pour le téléphone : sur le téléphone, partagez son lien avec l’app Hammerhead Companion et elle s’installe toute seule. En 4 langues. Gratuit et sans publicité.",
+      en: "Design the data screens of your Hammerhead Karoo (2 and 3) on your computer, by dragging with the mouse: cells, speedometers, arcs and bars with zone colours, with the same templates as Xorigu3r. Send them to the Karoo with a 6-letter code. The APK is for the Karoo, not for your phone: on your phone, share its link with the Hammerhead Companion app and it installs by itself. In 4 languages. Free and ad-free.",
+    },
+  },
+  {
     id: "pressio", cat: "salut", nom: "XoriguerPressió", icona: "img/pressio.png", salut: true,
     versio: "pressio/versio.json",
     web: "https://xorigu3r.github.io/xoriguer-pressio/",

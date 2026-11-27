@@ -174,6 +174,17 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "salut", cat: "salut", nom: "Xoriguer Salut", icona: "img/salut.png", beta: true, salut: true,
+    windows: false,                    // només APK d'Android (salut/versio.json)
+    versio: "salut/versio.json",
+    desc: {
+      ca: "Desa els PDF de les teves analítiques, informes i receptes. Llegeix els valors de les analítiques (colesterol, glucosa, ferro, tiroide...), et diu quins surten alts o baixos i quin és el rang normal, i te’n mostra l’evolució amb gràfics. Explica les paraules tècniques dels informes i, amb un botó, prepara la pregunta perquè Claude t’ho expliqui amb paraules senzilles. Tot es queda al mòbil.",
+      es: "Guarda los PDF de tus analíticas, informes y recetas. Lee los valores de las analíticas (colesterol, glucosa, hierro, tiroides...), te dice cuáles salen altos o bajos y cuál es el rango normal, y te muestra su evolución con gráficos. Explica las palabras técnicas de los informes y, con un botón, prepara la pregunta para que Claude te lo explique con palabras sencillas. Todo se queda en el móvil.",
+      fr: "Conservez les PDF de vos analyses, comptes rendus et ordonnances. L’app lit les valeurs des analyses (cholestérol, glucose, fer, thyroïde...), indique celles qui sont élevées ou basses et la norme, et en montre l’évolution en graphiques. Elle explique les mots techniques des comptes rendus et, d’un bouton, prépare la question pour que Claude vous l’explique simplement. Tout reste sur le téléphone.",
+      en: "Keep the PDFs of your blood tests, medical reports and prescriptions. It reads the test values (cholesterol, glucose, iron, thyroid...), tells you which are high or low and what the normal range is, and charts how they change over time. It explains the technical words in reports and, with one button, prepares the question so Claude can explain it in plain words. Everything stays on your phone.",
+    },
+  },
+  {
     id: "sos", cat: "salut", nom: "Xoriguer SOS", icona: "img/sos.png", beta: true,
     windows: false,                    // app web (PWA, també per a iPhone) + APK d'Android (sos/versio.json)
     versio: "sos/versio.json",

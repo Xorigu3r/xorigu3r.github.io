@@ -390,6 +390,17 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "pages", cat: "utils", nom: "Xoriguer APàges", icona: "img/pages.png", beta: true,
+    windows: false,                    // APK d'Android (pages/versio.json)
+    versio: "pages/versio.json",
+    desc: {
+      ca: "El quadern del pagès: què toca sembrar, plantar i collir cada mes a Catalunya (litoral, interior i muntanya), si cal regar segons la pluja prevista i l’evaporació, quan és bon moment per tractar, avisos de glaçada i les llunes. Registre de finques, sembres amb rotació, collites, tractaments fitosanitaris (quadern de camp), despeses (taller, fitosanitaris, gasoil, sous...) i comptes per finca i per hectàrea, amb exportació a Excel. Sense comptes ni anuncis.",
+      es: "El cuaderno del agricultor: qué toca sembrar, plantar y cosechar cada mes en Cataluña (litoral, interior y montaña), si hay que regar según la lluvia prevista y la evaporación, cuándo es buen momento para tratar, avisos de helada y las lunas. Registro de fincas, siembras con rotación, cosechas, tratamientos fitosanitarios (cuaderno de campo), gastos (taller, fitosanitarios, gasóleo, sueldos...) y cuentas por finca y por hectárea, con exportación a Excel. Sin cuentas ni anuncios.",
+      fr: "Le carnet du paysan : quoi semer, planter et récolter chaque mois en Catalogne (littoral, intérieur et montagne), faut-il arroser selon la pluie prévue et l’évaporation, quand traiter, alertes de gel et phases de la lune. Registre des parcelles, semis avec rotation, récoltes, traitements phytosanitaires, dépenses (atelier, produits, gazole, salaires...) et comptes par parcelle et par hectare, export Excel. Sans compte ni publicité.",
+      en: "The farmer’s notebook: what to sow, plant and harvest each month in Catalonia (coast, inland and mountains), whether to water based on forecast rain and evaporation, when it’s safe to spray, frost alerts and moon phases. Records of fields, plantings with crop rotation, harvests, plant-protection treatments (spray log), expenses (workshop, chemicals, diesel, wages...) and accounts per field and per hectare, with Excel export. No accounts, no ads.",
+    },
+  },
+  {
     id: "calendari", cat: "utils", nom: "Xoriguer Calendari", icona: "img/calendari.png", beta: true,
     windows: false,                    // APK d'Android (calendari/versio.json)
     versio: "calendari/versio.json",

@@ -78,6 +78,23 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "parxis", cat: "jocs", nom: "Parxís", icona: "img/parxis.png",
+    versio: "parxis/versio.json",      // instal·lador de Windows, APK i Linux (AppImage/.deb) a xoriguer.dev (29/11/2026)
+    web: "https://xorigu3r.github.io/parxis/",
+    notaLinux: {
+      ca: 'Linux: és un <b>AppImage</b>: dona-li permís d’execució i obre’l. Ubuntu/Debian: també el <a href="https://baixades.xoriguer.dev/Parxis-Linux.deb">paquet .deb</a>.',
+      es: 'Linux: es un <b>AppImage</b>: dale permiso de ejecución y ábrelo. Ubuntu/Debian: también el <a href="https://baixades.xoriguer.dev/Parxis-Linux.deb">paquete .deb</a>.',
+      fr: 'Linux : c’est un <b>AppImage</b> : rendez-le exécutable et ouvrez-le. Ubuntu/Debian : aussi le <a href="https://baixades.xoriguer.dev/Parxis-Linux.deb">paquet .deb</a>.',
+      en: 'Linux: it is an <b>AppImage</b>: make it executable and open it. Ubuntu/Debian: there is also a <a href="https://baixades.xoriguer.dev/Parxis-Linux.deb">.deb package</a>.',
+    },
+    desc: {
+      ca: "Parxís de sempre: contra la IA, amb amics al mateix mòbil o online amb un codi de sala. Sense anuncis i amb un dau just.",
+      es: "El parchís de siempre: contra la IA, con amigos en el mismo móvil u online con un código de sala. Sin anuncios y con un dado justo.",
+      fr: "Le parchís de toujours : contre l’IA, entre amis sur le même mobile ou en ligne avec un code de salle. Sans pub et avec un dé juste.",
+      en: "Classic Parchís: against the AI, with friends on the same phone or online with a room code. No ads and a fair die.",
+    },
+  },
+  {
     id: "paraules", cat: "jocs", nom: "Paraules", icona: "img/paraules.png",
     versio: "paraules/versio.json",    // instal·lador de Windows + APK (Release paraules-v…)
     web: "https://xorigu3r.github.io/paraules/",

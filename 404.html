@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xoriguer · 404</title>
+<link rel="icon" href="/img/favicon.png">
+<style>
+:root{--bg1:#24344A;--bg2:#1A2533;--card:#27354A;--bd:#41506A;--fg:#F6EFE2;--mut:#B9B2A5;--or1:#FFA82E;--or2:#F2650F}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  background:#1E2A3B linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;color:var(--fg);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--bd);border-radius:18px;
+  padding:32px 24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+img{width:84px;height:84px;border-radius:18px}
+.num{font-size:64px;font-weight:800;line-height:1;margin:16px 0 4px;
+  background:linear-gradient(90deg,var(--or1),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:20px;margin:8px 0}
+p{color:var(--mut);margin:0 0 24px;line-height:1.45}
+a.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;color:#1E2A3B;
+  background:linear-gradient(90deg,var(--or1),var(--or2))}
+a.btn:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="/img/xoriguer-logo.png" alt="Xoriguer">
+  <div class="num">404</div>
+  <h1 id="t">Aquesta pàgina no existeix</h1>
+  <p id="d">Potser l'enllaç és antic o el programa ja no està disponible.</p>
+  <a class="btn" id="b" href="/ca/">Torna a l'inici</a>
+</main>
+<script>
+(function(){
+  var T={
+    ca:["Aquesta pàgina no existeix","Potser l'enllaç és antic o el programa ja no està disponible.","Torna a l'inici"],
+    es:["Esta página no existe","Quizá el enlace es antiguo o el programa ya no está disponible.","Volver al inicio"],
+    fr:["Cette page n'existe pas","Le lien est peut-être ancien ou le programme n'est plus disponible.","Retour à l'accueil"],
+    en:["This page doesn't exist","The link may be old or the program is no longer available.","Back to home"]
+  };
+  var p=location.pathname.split('/')[1], l=T[p]?p:null;
+  if(!l){var n=(navigator.languages||[navigator.language||'ca']);
+    for(var i=0;i<n.length&&!l;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(T[c])l=c;}}
+  l=l||'ca';
+  document.documentElement.lang=l;
+  document.getElementById('t').textContent=T[l][0];
+  document.getElementById('d').textContent=T[l][1];
+  var b=document.getElementById('b');b.textContent=T[l][2];b.href='/'+l+'/';
+  document.title='Xoriguer · 404';
+})();
+</script>
+</body>
+</html>

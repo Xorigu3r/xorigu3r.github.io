@@ -1,0 +1,153 @@
+/* Paleta de la casa Xoriguer (com Aparcament i Gasolina): fons blau pissarra, taronja del falcó, crema */
+:root {
+  --night: #1E2A3B;
+  --slate: #27354A;
+  --slate-2: #31405A;
+  --beak: #D9D1C3;
+  --amber: #FFA82E;
+  --orange-dark: #F2650F;
+  --red: #D9341E;
+  --cream: #F6EFE2;
+  --muted: #B9B2A5;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: linear-gradient(180deg,#24344A 0%,#1A2533 100%) fixed, var(--night);
+  color: var(--cream);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { height: 30px; width: auto; }
+h1 { font-size: 20px; margin: 0; font-weight: 900; font-style: italic; letter-spacing: .03em; line-height: 1.05; }
+h1 .x { color: var(--amber); }
+.tagline { font-size: 11px; font-weight: 700; color: var(--amber); letter-spacing: .32em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.icon { background: none; border: 0; padding: 8px; color: var(--beak); }
+
+main { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 0 16px 16px; max-width: 560px; width: 100%; margin: 0 auto; }
+
+.alert {
+  position: relative;
+  border-radius: 22px; padding: 24px 20px; min-height: 210px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  background: var(--slate); border: 1px solid var(--slate-2);
+  transition: background-color .3s, color .3s;
+}
+.alert.warn { background: linear-gradient(135deg, var(--amber), var(--orange-dark)); border-color: var(--amber); color: var(--night); }
+.alert.near { background: var(--red); border-color: var(--red); color: #fff; }
+.alert-title { font-size: 22px; font-weight: 600; }
+.alert-dist { font-size: clamp(56px, 18vw, 96px); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.alert-info { font-size: 15px; opacity: .85; }
+.alert.idle .alert-title { color: var(--muted); font-weight: 500; }
+.alert.flash { animation: flash .5s 3; }
+@keyframes flash { 50% { filter: brightness(1.35); } }
+
+/* senyal de límit, com els del logo */
+.limit {
+  position: absolute; top: 14px; right: 14px;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--cream); color: var(--night); border: 7px solid var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 21px;
+}
+.limit[hidden] { display: none; }
+.limit.over { animation: flash .5s infinite; }
+
+.gauge { text-align: center; }
+.speed { font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.unit { color: var(--muted); font-size: 18px; }
+.heading { color: var(--muted); font-size: 14px; min-height: 1.4em; }
+
+.status { text-align: center; margin: 0; color: var(--beak); }
+.status.err { color: #FF8A8A; }
+
+.start {
+  border: 0; border-radius: 16px; padding: 18px; font-size: 22px; font-weight: 800;
+  background: var(--amber); color: var(--night);
+  background: linear-gradient(135deg, var(--amber), var(--orange-dark));
+  box-shadow: 0 6px 22px rgba(255, 140, 30, .28);
+}
+body.running .start { background: var(--slate-2); color: var(--cream); box-shadow: none; }
+
+.data-info, .note { margin: 0; text-align: center; color: var(--muted); font-size: 13px; }
+.note b { color: var(--cream); }
+body.native .web-only, body:not(.native) .native-only { display: none; }
+
+dialog {
+  background: var(--slate); color: var(--cream); border: 1px solid var(--slate-2); border-radius: 18px;
+  width: min(92vw, 460px); padding: 20px;
+}
+dialog::backdrop { background: rgba(5, 10, 18, .7); }
+dialog h2 { margin: 0 0 12px; font-size: 20px; }
+.row { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--slate-2); }
+.row.check { flex-direction: row; align-items: center; gap: 12px; }
+.row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--amber); }
+input[type=range] { width: 100%; accent-color: var(--amber); }
+select { font: inherit; color: var(--cream); background: var(--slate-2); border: 1px solid #3A3F48; border-radius: 10px; padding: 10px; width: 100%; }
+output { color: var(--amber); font-weight: 700; }
+.hint { color: var(--muted); font-size: 13px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.buttons button { flex: 1 1 auto; border: 0; border-radius: 12px; padding: 12px 14px; background: var(--slate-2); }
+.buttons .primary { background: var(--amber); color: var(--night); font-weight: 800; }
+
+/* ---------- ajustos per seccions ---------- */
+dialog h3 { margin: 18px 0 2px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+dialog small { color: var(--muted); }
+.warn-hint { background: rgba(255, 168, 46, .10); border: 1px solid rgba(255, 168, 46, .35); border-radius: 10px; padding: 8px 10px; }
+.bottom { display: flex; flex-direction: column; gap: 16px; }
+body.no-speed .gauge { display: none; }
+
+/* ---------- mode mapa ---------- */
+/* #map (id) perquè guanyi el `position: relative` de maplibre-gl.css */
+#map.map { position: fixed; inset: 0; z-index: 0; background: var(--night); }
+#map.map[hidden] { display: none; }
+.map-msg { position: fixed; left: 16px; right: 16px; top: 50%; z-index: 2; text-align: center; color: var(--cream);
+  background: rgba(10, 11, 14, .85); border-radius: 12px; padding: 10px; margin: 0; }
+.map-msg[hidden] { display: none; }
+.car-marker { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .6)); }
+body.map-on header { position: relative; z-index: 2; background: linear-gradient(var(--night) 60%, transparent); }
+body.map-on main { position: relative; z-index: 1; pointer-events: none; justify-content: space-between; }
+body.map-on main > * { pointer-events: auto; }
+body.map-on .alert { min-height: 0; padding: 14px 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+body.map-on .alert.idle { background: rgba(39, 53, 74, .9); padding: 10px 16px; }
+body.map-on .alert.idle .alert-title { font-size: 16px; }
+body.map-on .alert-dist { font-size: clamp(44px, 14vw, 72px); }
+body.map-on .limit { width: 50px; height: 50px; font-size: 18px; border-width: 6px; top: 10px; right: 10px; }
+body.map-on .gauge { position: fixed; left: 16px; bottom: calc(110px + env(safe-area-inset-bottom)); z-index: 1;
+  background: rgba(10, 11, 14, .88); border: 1px solid var(--slate-2); border-radius: 16px; padding: 4px 14px 6px; }
+body.map-on .speed { font-size: 40px; }
+body.map-on .heading { display: none; }
+body.map-on .bottom { margin-top: auto; gap: 8px; }
+body.map-on .bottom .status { background: rgba(10, 11, 14, .8); border-radius: 10px; padding: 4px 8px; align-self: center; }
+body.map-on .data-info, body.map-on .note { display: none; }
+body.map-on .start { padding: 14px; font-size: 20px; }
+.maplibregl-ctrl-attrib { font-size: 10px; }
+
+/* ---------- versió nova, tram i incidències ---------- */
+.banner { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(255, 168, 46, .15); border: 1px solid var(--amber); font-size: 14px; }
+.banner[hidden] { display: none; }
+.banner a { color: var(--amber); font-weight: 700; }
+.tram-box, .inc-box { border-radius: 14px; padding: 10px 14px; font-size: 16px; background: var(--slate); border: 1px solid var(--slate-2); text-align: center; }
+.tram-box[hidden], .inc-box[hidden] { display: none; }
+.tram-box b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.tram-box.over { background: var(--red); border-color: var(--red); color: #fff; }
+.inc-box { border-color: rgba(255, 168, 46, .6); }
+.inc-box[data-kind="accident"], .inc-box[data-kind="tall"] { border-color: var(--red); }
+body.map-on .tram-box, body.map-on .inc-box { background: rgba(21, 23, 28, .9); }
+body.map-on .tram-box.over { background: var(--red); }
+
+/* ---------- paquets de mapa i ruta ---------- */
+input[type=text] { font: inherit; color: var(--cream); background: var(--slate-2); border: 1px solid #3A3F48; border-radius: 10px; padding: 10px; width: 100%; }
+.pkg-list details { border-top: 1px solid var(--slate-2); padding: 6px 0; }
+.pkg-list summary { cursor: pointer; font-weight: 700; color: var(--amber); padding: 4px 0; }
+.pkg { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; }
+.pkg .n { flex: 1; }
+.pkg small { display: block; color: var(--muted); }
+.pkg button { border: 0; border-radius: 10px; padding: 8px 10px; background: var(--slate-2); font-size: 13px; }
+.pkg button.get { background: var(--amber); color: var(--night); font-weight: 700; }
+.heli-box { border-color: var(--amber); }

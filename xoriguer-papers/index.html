@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Xoriguer Papers</title>
+  <meta name="description" content="Entén els teus papers: la nòmina explicada línia a línia. Tot es calcula al teu dispositiu.">
+  <meta name="theme-color" content="#33363c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="marca/marca.css">
+</head>
+<body>
+  <header class="barra">
+    <a href="#/" class="marca" aria-label="Xoriguer Papers, inici"><img class="marca-logo" src="icons/icon-192.png" alt="" width="42" height="42"><span class="marca-text"><span class="marca-nom"><span class="xm-mot" aria-label="Xoriguer"><svg class="xm-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="currentColor" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><i class="xm-resta">ORIGUER</i></span></span><span class="marca-sub">PAPERS</span></span></a>
+    <div class="barra-dreta">
+      <div class="idioma" role="group" aria-label="Idioma / Idioma"><button type="button" data-idioma="ca" lang="ca">CA</button><button type="button" data-idioma="es" lang="es">ES</button></div>
+      <button id="btn-instalar" class="boto secundari" hidden data-t="Instal·lar">Instal·lar</button>
+    </div>
+  </header>
+
+  <div class="disseny">
+    <nav class="menu" aria-label="Seccions" data-t-aria="Seccions">
+      <a href="#/" data-ruta="/" data-t="Inici">Inici</a>
+      <a href="#/nomina" data-ruta="/nomina" data-t="Comprovar nòmina">Comprovar nòmina</a>
+      <a href="#/nomina/exemple" data-ruta="/nomina/exemple" data-t="Nòmina explicada">Nòmina explicada</a>
+      <a href="#/simular" data-ruta="/simular" data-t="Simular">Simular</a>
+      <a href="#/glossari" data-ruta="/glossari" data-t="Glossari">Glossari</a>
+      <a href="#/llum" data-ruta="/llum" data-t="Factura de llum">Factura de llum</a>
+      <a href="#/llum/exemple" data-ruta="/llum/exemple" data-t="Factura explicada">Factura explicada</a>
+      <a href="#/llum/bo-social" data-ruta="/llum/bo-social" data-t="Bo social">Bo social</a>
+      <a href="#/historial" data-ruta="/historial" data-t="Historial">Historial</a>
+    </nav>
+
+    <div class="contingut">
+      <div id="avis-dades" class="avis alerta avis-global" role="status" hidden></div>
+      <main id="vista" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <footer class="peu">
+    <p data-t="🔒 Tot es calcula al teu dispositiu. No s'envia cap dada a cap servidor.">🔒 Tot es calcula al teu dispositiu. No s'envia cap dada a cap servidor.</p>
+    <p><span data-t="Resultats orientatius. Si tens dubtes, consulta la gestoria o un sindicat.">Resultats orientatius. Si tens dubtes, consulta la gestoria o un sindicat.</span> <span id="any-dades"></span></p>
+    <!-- l'app d'Android hi posa «Busca actualitzacions» (XoriguerAPKs/plantilla/xoriguer-pont.js) -->
+    <div id="xoriguer-actualitza" data-classe="boto secundari"></div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

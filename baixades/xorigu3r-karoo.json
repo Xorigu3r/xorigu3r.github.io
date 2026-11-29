@@ -1,0 +1,14 @@
+{
+  "label": "Xorigu3r",
+  "packageName": "cat.xoriguer.xorigu3r",
+  "iconUrl": "https://xorigu3r.github.io/xorigu3r/icona.png",
+  "latestApkUrl": "https://xorigu3r.github.io/baixades/Xorigu3r-Karoo.apk",
+  "latestVersion": "0.4.1",
+  "latestVersionCode": 5,
+  "developer": "Xoriguer",
+  "description": "Your own data screens for the Karoo, designed at xoriguer.dev/xorigu3r: big numbers, gauges, zone colours and bars. Adds the graphical fields Xorigu3r 1, 2 and 3.",
+  "releaseNotes": "Gears shown as 50-17. Vertical lines in the editor.",
+  "tags": [
+    "training"
+  ]
+}

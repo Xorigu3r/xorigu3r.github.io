@@ -106,6 +106,23 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "decora", cat: "utils", nom: "Decora", icona: "img/decora.png",
+    versio: "decora/versio.json",      // instal·lador de Windows, APK i Linux (AppImage/.deb) a xoriguer.dev (30/11/2026)
+    web: "https://xorigu3r.github.io/decora/",
+    notaLinux: {
+      ca: 'Linux: és un <b>AppImage</b>: dona-li permís d’execució i obre’l. Ubuntu/Debian: també el <a href="https://baixades.xoriguer.dev/Decora-Linux.deb">paquet .deb</a>.',
+      es: 'Linux: es un <b>AppImage</b>: dale permiso de ejecución y ábrelo. Ubuntu/Debian: también el <a href="https://baixades.xoriguer.dev/Decora-Linux.deb">paquete .deb</a>.',
+      fr: 'Linux : c’est un <b>AppImage</b> : rendez-le exécutable et ouvrez-le. Ubuntu/Debian : aussi le <a href="https://baixades.xoriguer.dev/Decora-Linux.deb">paquet .deb</a>.',
+      en: 'Linux: it is an <b>AppImage</b>: make it executable and open it. Ubuntu/Debian: there is also a <a href="https://baixades.xoriguer.dev/Decora-Linux.deb">.deb package</a>.',
+    },
+    desc: {
+      ca: "Redecora una habitació: dona les mides, digues què vols i rep tres propostes que hi caben de debò, amb plànol, 3D, colors i llista de la compra amb mides (també amb models reals d’IKEA). Mous i gires els mobles com vulguis. Sense compte, sense anuncis i sense connexió.",
+      es: "Redecora una habitación: da las medidas, di qué quieres y recibe tres propuestas que caben de verdad, con plano, 3D, colores y lista de la compra con medidas (también con modelos reales de IKEA). Mueve y gira los muebles a tu gusto. Sin cuenta, sin anuncios y sin conexión.",
+      fr: "Redécorez une pièce : donnez les mesures, dites ce que vous voulez et recevez trois propositions qui rentrent vraiment, avec plan, 3D, couleurs et liste d’achats avec dimensions (aussi avec de vrais modèles IKEA). Déplacez et tournez les meubles à votre guise. Sans compte, sans publicité et sans connexion.",
+      en: "Redecorate a room: enter the measurements, say what you want and get three designs that really fit, with a floor plan, 3D view, colours and a shopping list with sizes (real IKEA models too). Move and rotate furniture as you like. No account, no ads and no connection needed.",
+    },
+  },
+  {
     id: "lectura", cat: "utils", nom: "Lectura · Xoriguer", icona: "img/lectura.png", beta: true,
     versio: "lectura/versio.json",      // versió (i baixades) des de xoriguer.dev/versions
     // Windows: instal·lador MSI (a la Release també hi ha el ZIP portable). Codi: https://github.com/Xorigu3r/xoriguer-lectura

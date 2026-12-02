@@ -43,6 +43,13 @@ window.PRODUCTES = [
   {
     id: "karoo", cat: "bicicleta", nom: "Xoriguer Karoo", icona: "img/karoo.png", beta: "proves",   // «Beta · Fase de proves»
     versio: "karoo/versio.json",      // instal·lador de Windows (editor) + APK per al Karoo (xoriguer.dev)
+    captures: [
+      { f: "img/captures/karoo-1-plantilles", t: { ca: "47 plantilles per començar", es: "47 plantillas para empezar", fr: "47 modèles pour commencer", en: "47 templates to start from" } },
+      { f: "img/captures/karoo-2-botons", t: { ca: "Caselles i botons 3D: tria una dada per a cada casella", es: "Casillas y botones 3D: elige un dato para cada casilla", fr: "Cases et boutons 3D : une donnée par case", en: "Cells and 3D buttons: pick a data field for each cell" } },
+      { f: "img/captures/karoo-3-fons", t: { ca: "Fons sota les dades", es: "Fondos bajo los datos", fr: "Fonds sous les données", en: "Backgrounds under your data" } },
+      { f: "img/captures/karoo-4-mitja", t: { ca: "Mitja pàgina: la resta és per a altres camps del Karoo", es: "Media página: el resto es para otros campos del Karoo", fr: "Demi-page : le reste pour d’autres champs du Karoo", en: "Half page: the rest is for other Karoo fields" } },
+      { f: "img/captures/karoo-5-edge", t: { ca: "Passa-ho al Karoo amb un codi de 6 lletres", es: "Pásalo al Karoo con un código de 6 letras", fr: "Envoyez-le au Karoo avec un code de 6 lettres", en: "Send it to the Karoo with a 6-letter code" } },
+    ],
     desc: {
       ca: "Dissenya les pantalles de dades del teu Hammerhead Karoo (2 i 3) a l'ordinador, arrossegant amb el ratolí: caselles, velocímetres, arcs i barres amb colors de zona, amb les mateixes plantilles que el Xorigu3r. Les passes al Karoo amb un codi de 6 lletres. L'APK és per al Karoo, no per al mòbil: al mòbil, comparteix-ne l'enllaç amb l'app Hammerhead Companion i s'hi instal·la sola. En 4 idiomes. Gratuït i sense anuncis.",
       es: "Diseña las pantallas de datos de tu Hammerhead Karoo (2 y 3) en el ordenador, arrastrando con el ratón: casillas, velocímetros, arcos y barras con colores de zona, con las mismas plantillas que Xorigu3r. Las pasas al Karoo con un código de 6 letras. El APK es para el Karoo, no para el móvil: en el móvil, comparte su enlace con la app Hammerhead Companion y se instala sola. En 4 idiomas. Gratis y sin anuncios.",

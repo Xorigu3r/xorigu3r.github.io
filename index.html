@@ -212,6 +212,20 @@ header.hero h1 .grad{background:linear-gradient(90deg,var(--or),var(--or2),var(-
 .vis button{position:absolute;width:46px;height:46px;border-radius:14px;border:1px solid var(--gbd);background:rgba(49,64,90,.85);color:var(--fg);font-size:24px;line-height:1;cursor:pointer}
 .vis .vx{top:14px;right:14px}.vis .va{left:14px;top:50%;margin-top:-23px}.vis .vs{right:14px;top:50%;margin-top:-23px}
 .vis button:hover{border-color:var(--or)}
+
+/* estrelles i baixades (Worker de xoriguer.dev) */
+.aval{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:10px;font-size:13.5px;color:var(--mut)}
+.estr{display:inline-flex;flex-direction:row-reverse}
+.estr button{background:none;border:0;padding:0 2px;font-size:25px;line-height:1;color:rgba(185,178,165,.4);cursor:pointer;transition:color .15s,transform .2s var(--spring)}
+.estr button.on{color:var(--or)}
+.estr:hover button{color:rgba(185,178,165,.4)}
+.estr button:hover,.estr button:hover~button{color:var(--or)}
+.estr button:hover{transform:scale(1.2)}
+.estr button:focus-visible{outline:2px solid var(--or);border-radius:6px}
+.aval b{color:var(--fg)}
+.nb{border:1px solid var(--gbd);border-radius:10px;padding:2px 8px}
+.msg-av{flex-basis:100%;color:var(--or);font-size:13px;min-height:0}
+.gir small.ga{color:var(--or);font-weight:700}
 </style>
 <link rel="stylesheet" href="marca/marca.css">
 </head>
@@ -296,7 +310,7 @@ ca:{apkHelp:"Play Protect no et deixa instal·lar l’APK?",apkTitle:"Com s’in
  sub:"Programes i apps de la família Xoriguer. Gratis.",beta:"Beta",betaTest:"Beta · Fase de proves",mac:"Baixa per a Mac",linux:"Baixa per a Linux",macNote:"Mac amb xip Apple (M1 o més nou). El primer cop: <b>Configuració del Sistema → Privacitat i seguretat → Obre igualment</b>.",linuxNote:"Linux (Ubuntu 22.04 o més nou, Mint, Debian 12…): descomprimeix-lo i obre <b>XoriguerAcobert</b>.",win:"Baixa per a Windows",winSoon:"Windows: aviat",apk:"Baixa l’APK (Android)",
  open:"Obre l’app web",install:"Com s’instal·la?",webSoon:"App web: aviat",o:" o ",onlyPc:"Programa per a ordinador amb <b>Windows</b>: obre aquesta pàgina des de l’ordinador per baixar-lo.",
  smart:"Si Windows diu que «ha protegit l’equip»: <b>Més informació → Executa igualment</b>. Les dades es guarden al teu ordinador i no s’esborren en actualitzar.",
- health:"⚕️ No substitueix el criteri mèdic.",web:"Web",pcP:"Windows",mob:"Mòbil",news:"Novetats",capt:"Captures",ant:"Anterior",seg:"Següent",
+ health:"⚕️ No substitueix el criteri mèdic.",web:"Web",pcP:"Windows",mob:"Mòbil",news:"Novetats",capt:"Captures",estr:"estrelles",estr1:"estrella",valora:"Puntua’l",vot:"vot",vots:"vots",baix1:"baixada",baix:"baixades",sense:"Encara no té vots: sigues el primer!",gracies:"Gràcies pel vot!",jo:"Aquest aparell és teu: el vot no compta.",massa:"Ja s’han fet massa vots des d’aquesta connexió.",errv:"No s’ha pogut desar el vot. Torna-ho a provar.",ant:"Anterior",seg:"Següent",
  howTitle:"Com s’instal·la una app web al mòbil o a l’ordinador",ios:"iPhone i iPad",ios1:"Obre l’app amb el <b>Safari</b>.",ios2:"Toca <b>Compartir</b> ⬆️ (el quadrat amb la fletxa).",ios3:"Tria <b>Afegeix a la pantalla d’inici</b> i després <b>Afegeix</b>.",
  and1:"Obre l’app amb el <b>Chrome</b>.",and2:"Toca el menú <b>⋮</b> i tria <b>Instal·la l’aplicació</b> (o <b>Afegeix a la pantalla d’inici</b>).",
  pc:"Ordinador",pc1:"Obre l’app amb el <b>Chrome</b> o l’<b>Edge</b>.",pc2:"Toca la icona d’instal·lar <b>⊕</b> de la barra d’adreces.",
@@ -307,7 +321,7 @@ es:{apkHelp:"¿Play Protect no te deja instalar el APK?",apkTitle:"Cómo se inst
  sub:"Programas y apps de la familia Xoriguer. Gratis.",beta:"Beta",betaTest:"Beta · Fase de pruebas",mac:"Descargar para Mac",linux:"Descargar para Linux",macNote:"Mac con chip Apple (M1 o posterior). La primera vez: <b>Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente</b>.",linuxNote:"Linux (Ubuntu 22.04 o posterior, Mint, Debian 12…): descomprímelo y abre <b>XoriguerAcobert</b>.",win:"Descargar para Windows",winSoon:"Windows: pronto",apk:"Descargar el APK (Android)",
  open:"Abrir la app web",install:"¿Cómo se instala?",webSoon:"App web: pronto",o:" o ",onlyPc:"Programa para ordenador con <b>Windows</b>: abre esta página desde el ordenador para descargarlo.",
  smart:"Si Windows dice que «ha protegido el equipo»: <b>Más información → Ejecutar de todas formas</b>. Los datos se guardan en tu ordenador y no se borran al actualizar.",
- health:"⚕️ No sustituye el criterio médico.",web:"Web",pcP:"Windows",mob:"Móvil",news:"Novedades",capt:"Capturas",ant:"Anterior",seg:"Siguiente",
+ health:"⚕️ No sustituye el criterio médico.",web:"Web",pcP:"Windows",mob:"Móvil",news:"Novedades",capt:"Capturas",estr:"estrellas",estr1:"estrella",valora:"Puntúalo",vot:"voto",vots:"votos",baix1:"descarga",baix:"descargas",sense:"Aún no tiene votos: ¡sé el primero!",gracies:"¡Gracias por tu voto!",jo:"Este dispositivo es tuyo: el voto no cuenta.",massa:"Ya se han hecho demasiados votos desde esta conexión.",errv:"No se ha podido guardar el voto. Vuelve a intentarlo.",ant:"Anterior",seg:"Siguiente",
  howTitle:"Cómo se instala una app web en el móvil o en el ordenador",ios:"iPhone y iPad",ios1:"Abre la app con <b>Safari</b>.",ios2:"Toca <b>Compartir</b> ⬆️ (el cuadrado con la flecha).",ios3:"Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.",
  and1:"Abre la app con <b>Chrome</b>.",and2:"Toca el menú <b>⋮</b> y elige <b>Instalar aplicación</b> (o <b>Añadir a pantalla de inicio</b>).",
  pc:"Ordenador",pc1:"Abre la app con <b>Chrome</b> o <b>Edge</b>.",pc2:"Toca el icono de instalar <b>⊕</b> de la barra de direcciones.",
@@ -318,7 +332,7 @@ fr:{apkHelp:"Play Protect bloque l’installation de l’APK ?",apkTitle:"Instal
  sub:"Logiciels et applis de la famille Xoriguer. Gratuits.",beta:"Bêta",betaTest:"Bêta · Phase de test",mac:"Télécharger pour Mac",linux:"Télécharger pour Linux",macNote:"Mac avec puce Apple (M1 ou plus récent). La première fois : <b>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</b>.",linuxNote:"Linux (Ubuntu 22.04 ou plus récent, Mint, Debian 12…) : décompressez-le et ouvrez <b>XoriguerAcobert</b>.",win:"Télécharger pour Windows",winSoon:"Windows : bientôt",apk:"Télécharger l’APK (Android)",
  open:"Ouvrir l’appli web",install:"Comment l’installer ?",webSoon:"Appli web : bientôt",o:" ou ",onlyPc:"Logiciel pour ordinateur <b>Windows</b> : ouvrez cette page depuis l’ordinateur pour le télécharger.",
  smart:"Si Windows affiche « Windows a protégé votre ordinateur » : <b>Informations complémentaires → Exécuter quand même</b>. Vos données restent sur votre ordinateur et ne sont pas effacées lors des mises à jour.",
- health:"⚕️ Ne remplace pas l’avis médical.",web:"Web",pcP:"Windows",mob:"Mobile",news:"Nouveautés",capt:"Captures d’écran",ant:"Précédente",seg:"Suivante",
+ health:"⚕️ Ne remplace pas l’avis médical.",web:"Web",pcP:"Windows",mob:"Mobile",news:"Nouveautés",capt:"Captures d’écran",estr:"étoiles",estr1:"étoile",valora:"Notez-le",vot:"vote",vots:"votes",baix1:"téléchargement",baix:"téléchargements",sense:"Pas encore de votes : soyez le premier !",gracies:"Merci pour votre vote !",jo:"Cet appareil est le vôtre : le vote ne compte pas.",massa:"Trop de votes depuis cette connexion.",errv:"Impossible d’enregistrer le vote. Réessayez.",ant:"Précédente",seg:"Suivante",
  howTitle:"Installer une appli web sur mobile ou ordinateur",ios:"iPhone et iPad",ios1:"Ouvrez l’appli avec <b>Safari</b>.",ios2:"Touchez <b>Partager</b> ⬆️ (le carré avec la flèche).",ios3:"Choisissez <b>Sur l’écran d’accueil</b> puis <b>Ajouter</b>.",
  and1:"Ouvrez l’appli avec <b>Chrome</b>.",and2:"Touchez le menu <b>⋮</b> et choisissez <b>Installer l’application</b>.",
  pc:"Ordinateur",pc1:"Ouvrez l’appli avec <b>Chrome</b> ou <b>Edge</b>.",pc2:"Cliquez sur l’icône d’installation <b>⊕</b> dans la barre d’adresse.",
@@ -329,7 +343,7 @@ en:{apkHelp:"Play Protect won’t let you install the APK?",apkTitle:"How to ins
  sub:"Programs and apps from the Xoriguer family. Free.",beta:"Beta",betaTest:"Beta · Testing phase",mac:"Download for Mac",linux:"Download for Linux",macNote:"Mac with Apple chip (M1 or newer). The first time: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.",linuxNote:"Linux (Ubuntu 22.04 or newer, Mint, Debian 12…): extract it and open <b>XoriguerAcobert</b>.",win:"Download for Windows",winSoon:"Windows: coming soon",apk:"Download the APK (Android)",
  open:"Open the web app",install:"How do I install it?",webSoon:"Web app: coming soon",o:" or ",onlyPc:"Desktop program for <b>Windows</b>: open this page on your computer to download it.",
  smart:"If Windows says it “protected your PC”: <b>More info → Run anyway</b>. Your data stays on your computer and is kept when you update.",
- health:"⚕️ Not a substitute for medical advice.",web:"Web",pcP:"Windows",mob:"Mobile",news:"What’s new",capt:"Screenshots",ant:"Previous",seg:"Next",
+ health:"⚕️ Not a substitute for medical advice.",web:"Web",pcP:"Windows",mob:"Mobile",news:"What’s new",capt:"Screenshots",estr:"stars",estr1:"star",valora:"Rate it",vot:"vote",vots:"votes",baix1:"download",baix:"downloads",sense:"No votes yet: be the first!",gracies:"Thanks for your vote!",jo:"This device is yours: your vote doesn’t count.",massa:"Too many votes from this connection.",errv:"Couldn’t save your vote. Please try again.",ant:"Previous",seg:"Next",
  howTitle:"How to install a web app on your phone or computer",ios:"iPhone and iPad",ios1:"Open the app in <b>Safari</b>.",ios2:"Tap <b>Share</b> ⬆️ (the square with the arrow).",ios3:"Choose <b>Add to Home Screen</b>, then <b>Add</b>.",
  and1:"Open the app in <b>Chrome</b>.",and2:"Tap the <b>⋮</b> menu and choose <b>Install app</b> (or <b>Add to Home screen</b>).",
  pc:"Computer",pc1:"Open the app in <b>Chrome</b> or <b>Edge</b>.",pc2:"Click the install icon <b>⊕</b> in the address bar.",
@@ -377,6 +391,31 @@ function verText(v) {
 }   // id -> {versio, url, notes} llegit del versio.json
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okUrl = u => /^https:\/\//i.test(String(u || ""));
+// ---- comptador de baixades i estrelles: Worker de xoriguer.dev (/baixa/, /api/). Al mirall de GitHub no hi és. ----
+const AMB_API = /(^|\.)xoriguer\.dev$/.test(location.hostname) || location.port === "8790";   // 8790: wrangler dev (proves)
+let STATS = {};
+const baixa = (p, plat, u) => AMB_API && u ? `/baixa/${encodeURIComponent(p.id)}?p=${plat}&u=${encodeURIComponent(u)}` : u;
+const lsG = k => { try { return localStorage.getItem(k) || "" } catch (e) { return "" } };
+const lsS = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+const nf = (n, dec) => Number(n).toLocaleString(L, dec ? { minimumFractionDigits: 1, maximumFractionDigits: 1 } : {});
+function aval(p) {
+  if (!AMB_API) return "";
+  const T = TX[L], s = STATS[p.id] || {}, meu = +lsG("xv_" + p.id) || 0;
+  const est = [5, 4, 3, 2, 1].map(n => `<button type="button" data-vot="${n}"${n <= meu ? ' class="on"' : ""} aria-label="${n} ${esc(n === 1 ? T.estr1 : T.estr)}" title="${n} ${esc(n === 1 ? T.estr1 : T.estr)}">★</button>`).join("");
+  const nota = s.v ? `<span><b>★ ${nf(s.e, 1)}</b> · ${nf(s.v)} ${s.v === 1 ? T.vot : T.vots}</span>` : `<span>${T.sense}</span>`;
+  return `<div class="aval" data-aval="${esc(p.id)}"><span class="estr" role="group" aria-label="${esc(T.valora)}">${est}</span>${nota}` +
+    `${s.b ? `<span class="nb">⬇ ${nf(s.b)} ${s.b === 1 ? T.baix1 : T.baix}</span>` : ""}<span class="msg-av" aria-live="polite"></span></div>`;
+}
+function miniAval(p) {
+  const s = STATS[p.id]; if (!AMB_API || !s) return "";
+  const t = [s.v ? "★ " + nf(s.e, 1) : "", s.b ? "⬇ " + nf(s.b) : ""].filter(Boolean).join(" · ");
+  return t ? `<small class="ga">${t}</small>` : "";
+}
+function idAparell() {
+  let d = lsG("xv_disp");
+  if (!/^[\w-]{16,64}$/.test(d)) { d = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, "0")).join(""); lsS("xv_disp", d) }
+  return d;
+}
 // Icones de plataforma dels botons (agafen el color del text del botó)
 const SVG = (d, extra = "") => `<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"${extra}>${d}</svg>`;
 const ICO = {
@@ -411,13 +450,13 @@ function card(p) {
                       : `<div class="ico ini">${esc(p.inicials || p.nom[0])}</div>`;
   const chips = [win || (p.versio && !senseWin) ? T.pcP : "", mac ? "Mac" : "", linux ? "Linux" : "", apk ? "Android" : "", web ? (p.webPC ? T.web : T.web + " · " + T.mob) : ""].filter(Boolean)
     .map(c => `<span class="chip">${esc(c)}</span>`).join("");
-  const bWin = win ? `<a class="btn${isMobile ? " alt" : ""}" href="${esc(win)}" rel="noopener">${ICO.windows}${T.win}</a>`
+  const bWin = win ? `<a class="btn${isMobile ? " alt" : ""}" href="${esc(baixa(p, "win", win))}" rel="noopener">${ICO.windows}${T.win}</a>`
                    : (!senseWin && (p.versio || p.windows !== undefined) ? `<span class="btn off">${T.winSoon}</span>` : "");
   const bWeb = web ? `<a class="btn${isMobile ? "" : " alt"}" href="${esc(web)}" target="_blank" rel="noopener">${p.webPC ? "" : `<span class="pis">${ICO.apple}${ICO.android}</span>`}${T.open}</a>`
                    : (p.web !== undefined && !p.webPC ? `<span class="btn off">${T.webSoon}</span>` : "");
-  const bMac = mac ? `<a class="btn alt" href="${esc(mac)}" rel="noopener">${ICO.apple}${T.mac}</a>` : "";
-  const bLinux = linux ? `<a class="btn alt" href="${esc(linux)}" rel="noopener">${ICO.linux}${T.linux}</a>` : "";
-  const bApk = apk ? `<a class="btn alt" href="${esc(apk)}" rel="noopener">${ICO.android}${T.apk}</a>` : "";
+  const bMac = mac ? `<a class="btn alt" href="${esc(baixa(p, "mac", mac))}" rel="noopener">${ICO.apple}${T.mac}</a>` : "";
+  const bLinux = linux ? `<a class="btn alt" href="${esc(baixa(p, "linux", linux))}" rel="noopener">${ICO.linux}${T.linux}</a>` : "";
+  const bApk = apk ? `<a class="btn alt" href="${esc(baixa(p, "apk", apk))}" rel="noopener">${ICO.android}${T.apk}</a>` : "";
   // a cada aparell, primer el que hi funciona
   const acts = isMobile ? [bWeb, isAndroid ? bApk : "", bWin, bMac, bLinux] : [bWin, bMac, bLinux, bWeb, bApk];
   const notes = [];
@@ -434,7 +473,7 @@ function card(p) {
   if (apk && (!isMobile || isAndroid)) notes.push(`<p class="nota"><a href="#ajuda-apk" data-ajuda="ajuda-apk" style="color:var(--or)">${T.apkHelp}</a></p>`);
   return `<section class="card" id="p-${esc(p.id)}">${ico}
     <h2>${esc(p.nom)}${p.beta ? ` <span class="tag">${p.beta === "proves" ? T.betaTest : T.beta}</span>` : ""}${verText(v)}</h2>
-    <div><p class="desc">${esc((p.desc || {})[L] || (p.desc || {}).ca || "")}</p><div class="plat">${chips}</div></div>
+    <div><p class="desc">${esc((p.desc || {})[L] || (p.desc || {}).ca || "")}</p><div class="plat">${chips}</div>${aval(p)}</div>
     ${captures(p)}<div class="acts">${acts.filter(Boolean).join("")}</div>
     ${notes.join("")}${p.salut ? `<p class="salut">${T.health}</p>` : ""}</section>`;
 }
@@ -462,7 +501,7 @@ function gir(p, i) {
                       : `<span class="ico ini">${esc(p.inicials || p.nom[0])}</span>`;
   const vt = v ? (v.url ? v.versio : (v.apk_versio || v.versio)) : "";
   return `<button class="gir" type="button" id="p-${esc(p.id)}" data-id="${esc(p.id)}" style="--tint:${TINT[p.cat] || TINT.utils};animation-delay:${Math.min(i, 12) * 0.03}s"><span class="gir-in">` +
-    `<span class="cara davant">${p.beta ? `<span class="tag">${p.beta === "proves" ? T.betaTest : T.beta}</span>` : ""}${ico}<b>${esc(p.nom)}</b><small>${esc(plats.join(" · "))}${vt ? (plats.length ? " · " : "") + "v" + esc(vt) : ""}</small></span>` +
+    `<span class="cara davant">${p.beta ? `<span class="tag">${p.beta === "proves" ? T.betaTest : T.beta}</span>` : ""}${ico}<b>${esc(p.nom)}</b><small>${esc(plats.join(" · "))}${vt ? (plats.length ? " · " : "") + "v" + esc(vt) : ""}</small>${miniAval(p)}</span>` +
     `<span class="cara darrere"><b>${esc(p.nom)}</b><p>${esc((p.desc || {})[L] || (p.desc || {}).ca || "")}</p><span class="mira">${T.mira}</span></span></span></button>`;
 }
 let CAT = hashCat();
@@ -509,7 +548,7 @@ async function carregarVersions() {
       const r = await fetch(VERSIONS + p.versio, { cache: "no-store" });
       if (r.ok) { const d = await r.json(); if (d && typeof d === "object") VER[p.id] = d }
     } catch (e) {}
-  }));
+  }).concat(AMB_API ? [fetch("/api/stats", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(d => { if (d && typeof d === "object") STATS = d }).catch(() => {})] : []));
   render();
   obreHash();
 }
@@ -578,6 +617,16 @@ vis.querySelector(".vs").onclick = () => passaCaptura(1);
 vis.addEventListener("click", e => { if (e.target === vis || e.target.tagName === "IMG") tancaCaptura() });
 addEventListener("keydown", e => { if (!vis.classList.contains("obert")) return;
   if (e.key === "ArrowLeft") passaCaptura(-1); else if (e.key === "ArrowRight") passaCaptura(1) });
+fxc.addEventListener("click", async e => {
+  const b = e.target.closest("[data-vot]"); if (!b) return;
+  const caixa = b.closest("[data-aval]"), id = caixa.dataset.aval, n = +b.dataset.vot, T = TX[L];
+  const msg = t => { const m = fxc.querySelector(`[data-aval="${id}"] .msg-av`); if (m) m.textContent = t };
+  let r = {};
+  try { r = await (await fetch("/api/vota", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ p: id, n, d: idAparell() }) })).json() } catch (err) {}
+  if (r.ok && !r.jo) { lsS("xv_" + id, n); STATS[id] = Object.assign({}, STATS[id], { e: r.e, v: r.v }) }
+  if (r.ok) { const p = (window.PRODUCTES || []).find(x => x.id === id); caixa.outerHTML = aval(p); llista() }
+  msg(r.jo ? T.jo : r.ok ? T.gracies : r.error === "massa" ? T.massa : T.errv);
+});
 fxc.addEventListener("click", e => { const b = e.target.closest("[data-cap]"); if (b) obreCaptura(b.dataset.cap, +b.dataset.i) });
 function tancaFitxa() {
   if (!fxf.classList.contains("obert")) return;

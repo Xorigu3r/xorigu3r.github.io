@@ -13,6 +13,8 @@
 //  - webPC:   true = l'app web només és per a l'ordinador (al mòbil no surt el botó).
 //  - beta:    true = surt l'etiqueta «Beta».
 //  - salut:   true = surt l'avís «No substitueix el criteri mèdic».
+//  - captures: llista de captures { f: "img/captures/nom", t: { ca, es, fr, en } } (peu de foto). Cal nom-<idioma>.webp i
+//             nom-<idioma>-p.webp (miniatura). Surten a la fitxa del programa i s'amplien amb un clic.
 //  - cat:     categoria (jocs, utils, cuina, esport, bicicleta, salut, cotxe, agricultura). Els noms i l'ordre són a CATEGORIES (index.html).
 // =====================================================================================
 
@@ -24,6 +26,13 @@ window.PRODUCTES = [
     id: "xorigu3r", cat: "bicicleta", nom: "Xorigu3r", icona: "img/xorigu3r.png", beta: true,
     versio: "xorigu3r/versio.json",      // instal·lador de Windows (xoriguer.dev)
     web: "https://xoriguer.dev/xorigu3r/", webPC: true,   // l'editor web només a l'ordinador
+    captures: [      // img/captures/<f>-<idioma>.webp (gran) i -p.webp (petita)
+      { f: "img/captures/xorigu3r-1-plantilles", t: { ca: "47 plantilles per començar", es: "47 plantillas para empezar", fr: "47 modèles pour commencer", en: "47 templates to start from" } },
+      { f: "img/captures/xorigu3r-2-botons", t: { ca: "Caselles i botons 3D: tria una dada per a cada casella", es: "Casillas y botones 3D: elige un dato para cada casilla", fr: "Cases et boutons 3D : une donnée par case", en: "Cells and 3D buttons: pick a data field for each cell" } },
+      { f: "img/captures/xorigu3r-3-fons", t: { ca: "Fons sota les dades", es: "Fondos bajo los datos", fr: "Fonds sous les données", en: "Backgrounds under your data" } },
+      { f: "img/captures/xorigu3r-4-mitja", t: { ca: "Mitja pantalla: l’altra meitat és per als camps de Garmin", es: "Media pantalla: la otra mitad es para los campos de Garmin", fr: "Demi-écran : l’autre moitié reste aux champs Garmin", en: "Half screen: the other half is for Garmin fields" } },
+      { f: "img/captures/xorigu3r-5-edge", t: { ca: "Passa-ho a l’Edge pel cable USB o amb un codi", es: "Pásalo al Edge por cable USB o con un código", fr: "Envoyez-le à l’Edge par câble USB ou avec un code", en: "Send it to the Edge over USB or with a code" } },
+    ],
     desc: {
       ca: "Dissenya les pantalles de dades del teu Garmin Edge arrossegant amb el ratolí: caselles com les del Garmin (de 1 a 12), caselles rodones, velocímetres, arcs i barres amb colors de zona, i passa-les a l'Edge amb el cable USB, sense la botiga. 98 dades: potència, NP i TSS, pulsacions amb les zones de l'Edge, marxes Di2/AXS, llums Varia, radar, meteo, sortida i posta del sol, navegació i volta anterior. Per als 23 Edge amb Connect IQ, en 4 idiomes. Gratuït i sense anuncis.",
       es: "Diseña las pantallas de datos de tu Garmin Edge arrastrando con el ratón: casillas como las del Garmin (de 1 a 12), casillas redondas, velocímetros, arcos y barras con colores de zona, y pásalas al Edge con el cable USB, sin la tienda. 98 datos: potencia, NP y TSS, pulso con las zonas del Edge, marchas Di2/AXS, luces Varia, radar, meteo, salida y puesta del sol, navegación y vuelta anterior. Para los 23 Edge con Connect IQ, en 4 idiomas. Gratis y sin anuncios.",

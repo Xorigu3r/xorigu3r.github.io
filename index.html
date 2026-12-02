@@ -197,6 +197,21 @@ header.hero h1 .grad{background:linear-gradient(90deg,var(--or),var(--or2),var(-
 }
 @media (max-width:420px){.card{grid-template-columns:52px 1fr}.ico{width:52px;height:52px;border-radius:14px}.btn{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* captures a la fitxa i visor gran */
+.capt{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin:6px 0 2px;scrollbar-width:thin}
+.capt button{flex:0 0 min(260px,78%);scroll-snap-align:start;border:1px solid var(--gbd);border-radius:14px;background:rgba(49,64,90,.6);padding:0;overflow:hidden;cursor:zoom-in;color:var(--mut);font:inherit;font-size:12.5px;text-align:left;transition:border-color .25s,transform .35s var(--ease)}
+.capt button:hover,.capt button:focus-visible{border-color:rgba(255,168,46,.6);transform:translateY(-2px)}
+.capt img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;background:#24344A}
+.capt span{display:block;padding:7px 10px 9px;line-height:1.3}
+.vis{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:rgba(18,27,40,.88);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+.vis.obert{opacity:1;visibility:visible;pointer-events:auto}
+.vis img{max-width:100%;max-height:calc(100vh - 110px);border-radius:12px;box-shadow:0 20px 60px rgba(10,16,26,.5);background:#24344A}
+.vis p{margin:0;color:var(--fg);font-size:15px;text-align:center}
+.vis button{position:absolute;width:46px;height:46px;border-radius:14px;border:1px solid var(--gbd);background:rgba(49,64,90,.85);color:var(--fg);font-size:24px;line-height:1;cursor:pointer}
+.vis .vx{top:14px;right:14px}.vis .va{left:14px;top:50%;margin-top:-23px}.vis .vs{right:14px;top:50%;margin-top:-23px}
+.vis button:hover{border-color:var(--or)}
 </style>
 <link rel="stylesheet" href="marca/marca.css">
 </head>
@@ -261,6 +276,7 @@ header.hero h1 .grad{background:linear-gradient(90deg,var(--or),var(--or2),var(-
   <div style="text-align:center"><button class="btn alt" id="share">📤 <span data-t="share"></span></button></div>
   <footer data-t="made"></footer>
 </main>
+<div class="vis" id="vis" role="dialog" aria-modal="true"><button class="vx" type="button">×</button><button class="va" type="button">‹</button><button class="vs" type="button">›</button><img alt=""><p></p></div>
 <div class="fx-f" id="fxf" role="dialog" aria-modal="true"><div class="fx"><button class="fx-x" id="fxx" type="button">×</button><div id="fxc"></div></div></div>
 <nav class="dock vidre" id="dock" aria-label="Menú">
   <span class="pindola" aria-hidden="true"></span>
@@ -280,7 +296,7 @@ ca:{apkHelp:"Play Protect no et deixa instal·lar l’APK?",apkTitle:"Com s’in
  sub:"Programes i apps de la família Xoriguer. Gratis.",beta:"Beta",betaTest:"Beta · Fase de proves",mac:"Baixa per a Mac",linux:"Baixa per a Linux",macNote:"Mac amb xip Apple (M1 o més nou). El primer cop: <b>Configuració del Sistema → Privacitat i seguretat → Obre igualment</b>.",linuxNote:"Linux (Ubuntu 22.04 o més nou, Mint, Debian 12…): descomprimeix-lo i obre <b>XoriguerAcobert</b>.",win:"Baixa per a Windows",winSoon:"Windows: aviat",apk:"Baixa l’APK (Android)",
  open:"Obre l’app web",install:"Com s’instal·la?",webSoon:"App web: aviat",o:" o ",onlyPc:"Programa per a ordinador amb <b>Windows</b>: obre aquesta pàgina des de l’ordinador per baixar-lo.",
  smart:"Si Windows diu que «ha protegit l’equip»: <b>Més informació → Executa igualment</b>. Les dades es guarden al teu ordinador i no s’esborren en actualitzar.",
- health:"⚕️ No substitueix el criteri mèdic.",web:"Web",pcP:"Windows",mob:"Mòbil",news:"Novetats",
+ health:"⚕️ No substitueix el criteri mèdic.",web:"Web",pcP:"Windows",mob:"Mòbil",news:"Novetats",capt:"Captures",ant:"Anterior",seg:"Següent",
  howTitle:"Com s’instal·la una app web al mòbil o a l’ordinador",ios:"iPhone i iPad",ios1:"Obre l’app amb el <b>Safari</b>.",ios2:"Toca <b>Compartir</b> ⬆️ (el quadrat amb la fletxa).",ios3:"Tria <b>Afegeix a la pantalla d’inici</b> i després <b>Afegeix</b>.",
  and1:"Obre l’app amb el <b>Chrome</b>.",and2:"Toca el menú <b>⋮</b> i tria <b>Instal·la l’aplicació</b> (o <b>Afegeix a la pantalla d’inici</b>).",
  pc:"Ordinador",pc1:"Obre l’app amb el <b>Chrome</b> o l’<b>Edge</b>.",pc2:"Toca la icona d’instal·lar <b>⊕</b> de la barra d’adreces.",
@@ -291,7 +307,7 @@ es:{apkHelp:"¿Play Protect no te deja instalar el APK?",apkTitle:"Cómo se inst
  sub:"Programas y apps de la familia Xoriguer. Gratis.",beta:"Beta",betaTest:"Beta · Fase de pruebas",mac:"Descargar para Mac",linux:"Descargar para Linux",macNote:"Mac con chip Apple (M1 o posterior). La primera vez: <b>Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente</b>.",linuxNote:"Linux (Ubuntu 22.04 o posterior, Mint, Debian 12…): descomprímelo y abre <b>XoriguerAcobert</b>.",win:"Descargar para Windows",winSoon:"Windows: pronto",apk:"Descargar el APK (Android)",
  open:"Abrir la app web",install:"¿Cómo se instala?",webSoon:"App web: pronto",o:" o ",onlyPc:"Programa para ordenador con <b>Windows</b>: abre esta página desde el ordenador para descargarlo.",
  smart:"Si Windows dice que «ha protegido el equipo»: <b>Más información → Ejecutar de todas formas</b>. Los datos se guardan en tu ordenador y no se borran al actualizar.",
- health:"⚕️ No sustituye el criterio médico.",web:"Web",pcP:"Windows",mob:"Móvil",news:"Novedades",
+ health:"⚕️ No sustituye el criterio médico.",web:"Web",pcP:"Windows",mob:"Móvil",news:"Novedades",capt:"Capturas",ant:"Anterior",seg:"Siguiente",
  howTitle:"Cómo se instala una app web en el móvil o en el ordenador",ios:"iPhone y iPad",ios1:"Abre la app con <b>Safari</b>.",ios2:"Toca <b>Compartir</b> ⬆️ (el cuadrado con la flecha).",ios3:"Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.",
  and1:"Abre la app con <b>Chrome</b>.",and2:"Toca el menú <b>⋮</b> y elige <b>Instalar aplicación</b> (o <b>Añadir a pantalla de inicio</b>).",
  pc:"Ordenador",pc1:"Abre la app con <b>Chrome</b> o <b>Edge</b>.",pc2:"Toca el icono de instalar <b>⊕</b> de la barra de direcciones.",
@@ -302,7 +318,7 @@ fr:{apkHelp:"Play Protect bloque l’installation de l’APK ?",apkTitle:"Instal
  sub:"Logiciels et applis de la famille Xoriguer. Gratuits.",beta:"Bêta",betaTest:"Bêta · Phase de test",mac:"Télécharger pour Mac",linux:"Télécharger pour Linux",macNote:"Mac avec puce Apple (M1 ou plus récent). La première fois : <b>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</b>.",linuxNote:"Linux (Ubuntu 22.04 ou plus récent, Mint, Debian 12…) : décompressez-le et ouvrez <b>XoriguerAcobert</b>.",win:"Télécharger pour Windows",winSoon:"Windows : bientôt",apk:"Télécharger l’APK (Android)",
  open:"Ouvrir l’appli web",install:"Comment l’installer ?",webSoon:"Appli web : bientôt",o:" ou ",onlyPc:"Logiciel pour ordinateur <b>Windows</b> : ouvrez cette page depuis l’ordinateur pour le télécharger.",
  smart:"Si Windows affiche « Windows a protégé votre ordinateur » : <b>Informations complémentaires → Exécuter quand même</b>. Vos données restent sur votre ordinateur et ne sont pas effacées lors des mises à jour.",
- health:"⚕️ Ne remplace pas l’avis médical.",web:"Web",pcP:"Windows",mob:"Mobile",news:"Nouveautés",
+ health:"⚕️ Ne remplace pas l’avis médical.",web:"Web",pcP:"Windows",mob:"Mobile",news:"Nouveautés",capt:"Captures d’écran",ant:"Précédente",seg:"Suivante",
  howTitle:"Installer une appli web sur mobile ou ordinateur",ios:"iPhone et iPad",ios1:"Ouvrez l’appli avec <b>Safari</b>.",ios2:"Touchez <b>Partager</b> ⬆️ (le carré avec la flèche).",ios3:"Choisissez <b>Sur l’écran d’accueil</b> puis <b>Ajouter</b>.",
  and1:"Ouvrez l’appli avec <b>Chrome</b>.",and2:"Touchez le menu <b>⋮</b> et choisissez <b>Installer l’application</b>.",
  pc:"Ordinateur",pc1:"Ouvrez l’appli avec <b>Chrome</b> ou <b>Edge</b>.",pc2:"Cliquez sur l’icône d’installation <b>⊕</b> dans la barre d’adresse.",
@@ -313,7 +329,7 @@ en:{apkHelp:"Play Protect won’t let you install the APK?",apkTitle:"How to ins
  sub:"Programs and apps from the Xoriguer family. Free.",beta:"Beta",betaTest:"Beta · Testing phase",mac:"Download for Mac",linux:"Download for Linux",macNote:"Mac with Apple chip (M1 or newer). The first time: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.",linuxNote:"Linux (Ubuntu 22.04 or newer, Mint, Debian 12…): extract it and open <b>XoriguerAcobert</b>.",win:"Download for Windows",winSoon:"Windows: coming soon",apk:"Download the APK (Android)",
  open:"Open the web app",install:"How do I install it?",webSoon:"Web app: coming soon",o:" or ",onlyPc:"Desktop program for <b>Windows</b>: open this page on your computer to download it.",
  smart:"If Windows says it “protected your PC”: <b>More info → Run anyway</b>. Your data stays on your computer and is kept when you update.",
- health:"⚕️ Not a substitute for medical advice.",web:"Web",pcP:"Windows",mob:"Mobile",news:"What’s new",
+ health:"⚕️ Not a substitute for medical advice.",web:"Web",pcP:"Windows",mob:"Mobile",news:"What’s new",capt:"Screenshots",ant:"Previous",seg:"Next",
  howTitle:"How to install a web app on your phone or computer",ios:"iPhone and iPad",ios1:"Open the app in <b>Safari</b>.",ios2:"Tap <b>Share</b> ⬆️ (the square with the arrow).",ios3:"Choose <b>Add to Home Screen</b>, then <b>Add</b>.",
  and1:"Open the app in <b>Chrome</b>.",and2:"Tap the <b>⋮</b> menu and choose <b>Install app</b> (or <b>Add to Home screen</b>).",
  pc:"Computer",pc1:"Open the app in <b>Chrome</b> or <b>Edge</b>.",pc2:"Click the install icon <b>⊕</b> in the address bar.",
@@ -374,6 +390,14 @@ const ICO = {
     '<circle cx="10.6" cy="6.8" r=".8" class="ull"/><circle cx="13.4" cy="6.8" r=".8" class="ull"/>'),
 };
 
+// captures del programa (productes.js → captures): miniatures que s'amplien amb un clic
+const capSrc = (c, petita) => (FIXA ? "/" : "") + c.f + "-" + L + (petita ? "-p" : "") + ".webp";
+function captures(p) {
+  if (!p.captures || !p.captures.length) return "";
+  return `<div class="capt" role="list" aria-label="${esc(TX[L].capt)}">` + p.captures.map((c, i) => {
+    const t = (c.t || {})[L] || (c.t || {}).ca || "";
+    return `<button type="button" role="listitem" data-cap="${esc(p.id)}" data-i="${i}"><img src="${esc(capSrc(c, 1))}" alt="${esc(t)}" width="480" height="288" loading="lazy"><span>${esc(t)}</span></button>` }).join("") + `</div>`;
+}
 function card(p) {
   const T = TX[L], v = VER[p.id];
   const senseWin = p.windows === false;
@@ -411,7 +435,7 @@ function card(p) {
   return `<section class="card" id="p-${esc(p.id)}">${ico}
     <h2>${esc(p.nom)}${p.beta ? ` <span class="tag">${p.beta === "proves" ? T.betaTest : T.beta}</span>` : ""}${verText(v)}</h2>
     <div><p class="desc">${esc((p.desc || {})[L] || (p.desc || {}).ca || "")}</p><div class="plat">${chips}</div></div>
-    <div class="acts">${acts.filter(Boolean).join("")}</div>
+    ${captures(p)}<div class="acts">${acts.filter(Boolean).join("")}</div>
     ${notes.join("")}${p.salut ? `<p class="salut">${T.health}</p>` : ""}</section>`;
 }
 
@@ -536,6 +560,25 @@ function obreFitxa(id) {
   history.replaceState(null, "", "#p-" + id);
   setTimeout(() => document.getElementById("fxx").focus(), 60);
 }
+const vis = document.getElementById("vis"); let visP = null, visI = 0, visTorna = null;
+function mostraCaptura() {
+  const c = visP.captures[visI], t = (c.t || {})[L] || (c.t || {}).ca || "";
+  vis.querySelector("img").src = capSrc(c); vis.querySelector("img").alt = t; vis.querySelector("p").textContent = `${t} · ${visI + 1}/${visP.captures.length}`;
+}
+function obreCaptura(id, i) {
+  visP = (window.PRODUCTES || []).find(x => x.id === id); if (!visP) return; visI = i; mostraCaptura();
+  const T = TX[L]; vis.querySelector(".vx").setAttribute("aria-label", T.tanca); vis.querySelector(".va").setAttribute("aria-label", T.ant); vis.querySelector(".vs").setAttribute("aria-label", T.seg);
+  visTorna = document.activeElement; vis.classList.add("obert"); setTimeout(() => vis.querySelector(".vx").focus(), 60);
+}
+function tancaCaptura() { if (!vis.classList.contains("obert")) return false; vis.classList.remove("obert"); if (visTorna && visTorna.focus) visTorna.focus({ preventScroll: true }); return true }
+const passaCaptura = d => { visI = (visI + d + visP.captures.length) % visP.captures.length; mostraCaptura() };
+vis.querySelector(".vx").onclick = tancaCaptura;
+vis.querySelector(".va").onclick = () => passaCaptura(-1);
+vis.querySelector(".vs").onclick = () => passaCaptura(1);
+vis.addEventListener("click", e => { if (e.target === vis || e.target.tagName === "IMG") tancaCaptura() });
+addEventListener("keydown", e => { if (!vis.classList.contains("obert")) return;
+  if (e.key === "ArrowLeft") passaCaptura(-1); else if (e.key === "ArrowRight") passaCaptura(1) });
+fxc.addEventListener("click", e => { const b = e.target.closest("[data-cap]"); if (b) obreCaptura(b.dataset.cap, +b.dataset.i) });
 function tancaFitxa() {
   if (!fxf.classList.contains("obert")) return;
   fxf.classList.remove("obert"); history.replaceState(null, "", CAT ? "#" + CAT : location.pathname);
@@ -544,7 +587,7 @@ function tancaFitxa() {
 function obreHash() { const m = location.hash.match(/^#p-([\w-]+)/); if (m) obreFitxa(m[1]) }
 document.getElementById("fxx").onclick = tancaFitxa;
 fxf.addEventListener("click", e => { if (e.target === fxf) tancaFitxa() });
-addEventListener("keydown", e => { if (e.key === "Escape") tancaFitxa() });
+addEventListener("keydown", e => { if (e.key === "Escape" && !tancaCaptura()) tancaFitxa() });
 const llistaEl = document.getElementById("llista");
 llistaEl.addEventListener("click", e => {
   const g = e.target.closest(".gir"); if (!g) return;

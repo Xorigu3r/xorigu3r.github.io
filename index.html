@@ -176,7 +176,7 @@ header.hero h1 .grad{background:linear-gradient(90deg,var(--or),var(--or2),var(-
 @media (max-width:760px){.xifres{gap:8px}.xifra{padding:12px 6px}.xifra b{font-size:22px}
   .fx-f{align-items:flex-end;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}}
 @media (max-width:460px){.graella{grid-template-columns:1fr 1fr;gap:10px}.gir{height:230px}
-  .davant img,.davant .ini{width:70px;height:70px;border-radius:20px}.cara{padding:14px}.darrere p{-webkit-line-clamp:6}}
+  .davant img,.davant .ini{width:70px;height:70px;border-radius:20px}.cara{padding:14px}.darrere p{-webkit-line-clamp:6}.darrere:has(.ga) p{-webkit-line-clamp:5}}
 
 /* mòbil: barra inferior de vidre */
 .dock{display:none}
@@ -225,7 +225,12 @@ header.hero h1 .grad{background:linear-gradient(90deg,var(--or),var(--or2),var(-
 .aval b{color:var(--fg)}
 .nb{border:1px solid var(--gbd);border-radius:10px;padding:2px 8px}
 .msg-av{flex-basis:100%;color:var(--or);font-size:13px;min-height:0}
-.gir small.ga{color:var(--or);font-weight:700}
+.cara .ga{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 8px;font-size:12px;color:var(--mut);margin-top:-2px}
+.mini-e{font-size:15px;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,var(--or) var(--e,0%),rgba(185,178,165,.35) var(--e,0%));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cara .ga b{color:var(--fg);font-size:12px}
+.darrere .ga{justify-content:flex-start;margin-top:-4px}
+.darrere:has(.ga) p{-webkit-line-clamp:6}
 </style>
 <link rel="stylesheet" href="marca/marca.css">
 </head>
@@ -406,10 +411,12 @@ function aval(p) {
   return `<div class="aval" data-aval="${esc(p.id)}"><span class="estr" role="group" aria-label="${esc(T.valora)}">${est}</span>${nota}` +
     `${s.b ? `<span class="nb">⬇ ${nf(s.b)} ${s.b === 1 ? T.baix1 : T.baix}</span>` : ""}<span class="msg-av" aria-live="polite"></span></div>`;
 }
-function miniAval(p) {
-  const s = STATS[p.id]; if (!AMB_API || !s) return "";
-  const t = [s.v ? "★ " + nf(s.e, 1) : "", s.b ? "⬇ " + nf(s.b) : ""].filter(Boolean).join(" · ");
-  return t ? `<small class="ga">${t}</small>` : "";
+function miniAval(p) {   // a la targeta de la llista: estrelles (plenes segons la mitjana), vots i baixades
+  if (!AMB_API) return "";
+  const T = TX[L], s = STATS[p.id] || {}, v = s.v || 0, e = v ? s.e : 0;
+  const tt = v ? `★ ${nf(e, 1)} · ${nf(v)} ${v === 1 ? T.vot : T.vots}` : T.sense;
+  return `<span class="ga" title="${esc(tt)}"><span class="mini-e" style="--e:${Math.round(e / 5 * 100)}%" aria-hidden="true">★★★★★</span>` +
+    `<span>${v ? `<b>${nf(e, 1)}</b> · ` : ""}${nf(v)} ${v === 1 ? T.vot : T.vots}</span>${s.b ? `<span>⬇ ${nf(s.b)}</span>` : ""}</span>`;
 }
 function idAparell() {
   let d = lsG("xv_disp");
@@ -502,7 +509,7 @@ function gir(p, i) {
   const vt = v ? (v.url ? v.versio : (v.apk_versio || v.versio)) : "";
   return `<button class="gir" type="button" id="p-${esc(p.id)}" data-id="${esc(p.id)}" style="--tint:${TINT[p.cat] || TINT.utils};animation-delay:${Math.min(i, 12) * 0.03}s"><span class="gir-in">` +
     `<span class="cara davant">${p.beta ? `<span class="tag">${p.beta === "proves" ? T.betaTest : T.beta}</span>` : ""}${ico}<b>${esc(p.nom)}</b><small>${esc(plats.join(" · "))}${vt ? (plats.length ? " · " : "") + "v" + esc(vt) : ""}</small>${miniAval(p)}</span>` +
-    `<span class="cara darrere"><b>${esc(p.nom)}</b><p>${esc((p.desc || {})[L] || (p.desc || {}).ca || "")}</p><span class="mira">${T.mira}</span></span></span></button>`;
+    `<span class="cara darrere"><b>${esc(p.nom)}</b>${miniAval(p)}<p>${esc((p.desc || {})[L] || (p.desc || {}).ca || "")}</p><span class="mira">${T.mira}</span></span></span></button>`;
 }
 let CAT = hashCat();
 

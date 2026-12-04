@@ -1,0 +1,129 @@
+/* Xoriguer Factures — estils propis (la base de la casa és a style.css). */
+.inici-main { max-width: 900px; padding-bottom: 120px; }
+.pas { padding: 16px 18px; }
+.pas-cap { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pas-cap h2 { margin: 0; font-size: 1.08rem; }
+.pas-cap .espai { flex: 1; }
+.pas-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, var(--taronja), var(--taronja-fosc)); color: #2A1400; font: 800 .9rem var(--titol); }
+button.gran { padding: 12px 18px; font-size: 1rem; border-radius: 12px; }
+.ample-tot { width: 100%; margin-top: 6px; }
+.fila-botons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
+.compte { display: flex; align-items: center; gap: 12px; }
+.compte-txt { flex: 1; min-width: 0; }
+.compte-txt b, .compte-txt small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--fons3); border: 1px solid var(--linia); display: grid; place-items: center;
+  font: 800 1.1rem var(--titol); color: var(--taronja); flex: none; }
+.banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.banner .ic { color: var(--taronja); }
+.banner span { flex: 1; min-width: 200px; }
+input[type=date] { color-scheme: dark; min-width: 0; }
+.dues > * { min-width: 0; }
+.peu-versio { margin-top: 24px; }
+
+/* resum i pestanyes */
+.resum { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.resum div { background: var(--fons3); border: 1px solid var(--linia); border-radius: 12px; padding: 8px 12px; }
+.resum b { display: block; font: 800 1.15rem var(--titol); }
+.resum small { font-size: .78rem; }
+.pestanyes { display: flex; gap: 2px; border-bottom: 1px solid var(--linia); overflow-x: auto; scrollbar-width: none; margin: 0 -4px; }
+.pestanyes::-webkit-scrollbar { display: none; }
+.pestanyes button { background: none; border: 0; border-radius: 0; border-bottom: 3px solid transparent; padding: 9px 12px 7px; color: var(--suau); white-space: nowrap; font-weight: 600; }
+.pestanyes button:hover { color: var(--crema); }
+.pestanyes button.activa { color: var(--taronja); border-bottom-color: var(--taronja); }
+.compta { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--fons3); font-size: .75rem; color: var(--crema); }
+.pestanyes button.activa .compta { background: rgba(255,168,46,.2); color: var(--taronja); }
+.nota-pest { margin: 8px 0 4px; }
+.nota-pest:empty { display: none; }
+.eines-llista { display: flex; align-items: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.eines-llista .check { margin: 0 6px 0 2px; }
+.eines-llista input[type=search] { flex: 1; min-width: 150px; background: var(--fons3); border: 1px solid var(--linia); border-radius: 10px; padding: 8px 11px; }
+
+/* llista de factures */
+.llista { list-style: none; margin: 0; padding: 0; }
+.fact { display: flex; align-items: flex-start; gap: 10px; padding: 10px 6px; border-top: 1px solid var(--linia); }
+.fact:first-child { border-top: 0; }
+.fact.desmarcada .fact-cos { opacity: .62; }
+.fact > input[type=checkbox] { width: 21px; height: 21px; margin-top: 12px; accent-color: var(--taronja); flex: none; cursor: pointer; }
+.fact-ico { width: 38px; height: 46px; border-radius: 6px; background: #F4F1EA; flex: none; display: grid; place-items: center; overflow: hidden; cursor: pointer; border: 0; padding: 0; }
+.fact-ico span { font: 800 .6rem var(--titol); color: #C62F2F; }
+.fact-ico .ic { color: #1E6FB0; }
+.fact-cos { flex: 1; min-width: 0; cursor: pointer; }
+.fact-l1 { display: flex; align-items: baseline; gap: 8px; }
+.fact-l1 b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.fact-l1 .import { font-weight: 700; white-space: nowrap; }
+.fact-l2 { color: var(--suau); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etiquetes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.et { font-size: .72rem; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--linia); color: var(--suau); }
+.et.bona { border-color: rgba(76,195,138,.55); color: #8FE0B7; }
+.et.alerta { border-color: rgba(255,168,46,.6); color: var(--taronja); }
+.et.mala { border-color: rgba(229,72,77,.6); color: #ff9f94; }
+.fact-acc { display: flex; gap: 2px; flex: none; }
+.fact-acc .ic-boto { padding: 6px; }
+.buit { text-align: center; padding: 20px 8px; }
+.menu-flotant { position: fixed; z-index: 80; min-width: 250px; max-width: calc(100vw - 16px); background: var(--fons2); border: 1px solid var(--linia); border-radius: 14px; padding: 6px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.45); display: flex; flex-direction: column; }
+.menu-flotant button { background: none; border: 0; justify-content: flex-start; padding: 10px 12px; border-radius: 9px; gap: 12px; text-align: left; }
+.menu-flotant button:hover { background: var(--fons3); }
+
+/* barra d'accions inferior */
+.barra-accions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 8px;
+  padding: 10px max(16px, calc((100vw - 900px) / 2)) calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, var(--fons-b), #22324A); border-top: 1px solid var(--linia); box-shadow: 0 -8px 24px rgba(0,0,0,.25); }
+.ba-info { flex: 1; min-width: 0; }
+.ba-info b, .ba-info small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra-accions button { padding: 10px 14px; }
+
+/* visor */
+.visor-dlg { width: min(900px, 100vw); }
+.visor-pagines { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.visor-pagines canvas { max-width: 100%; height: auto; background: #fff; border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+
+/* diàlegs propis */
+.paquets { list-style: none; padding: 0; margin: 8px 0; }
+.paquets li { background: var(--fons3); border: 1px solid var(--linia); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; font-size: .88rem; }
+.vars { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+.vars button { font-size: .75rem; padding: 2px 8px; border-radius: 999px; font-family: Consolas, monospace; }
+.taula-hist { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.taula-hist td, .taula-hist th { padding: 7px 5px; border-top: 1px solid var(--linia); text-align: left; vertical-align: top; }
+.taula-hist th { color: var(--suau); font-weight: 600; border-top: 0; }
+.llista-edit { list-style: none; padding: 0; margin: 6px 0; max-height: 220px; overflow: auto; }
+.llista-edit li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; background: var(--fons3); border-radius: 8px; margin-bottom: 4px; font-size: .86rem; }
+.llista-edit li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.llista-edit .ic-boto { padding: 3px; }
+.llista-edit .ic-boto .ic { width: 16px; height: 16px; }
+.passos-reg { padding-left: 1.3em; }
+.passos-reg li { margin: .45em 0; }
+code.copia { background: var(--fons3); border: 1px solid var(--linia); border-radius: 6px; padding: 1px 6px; font-size: .82rem; word-break: break-all; cursor: pointer; }
+.opcions h3 { margin-top: 18px; color: var(--taronja); }
+.opcions .camp textarea { min-height: 150px; }
+
+@media (max-width: 760px) {
+  .amaga-mobil { display: none !important; }
+  .cap-falco { width: 46px; height: 46px; }
+  .marca-mot { font-size: 26px; }
+  .pas { padding: 14px; }
+  .fact-acc .no-mobil { display: none; }
+  .barra-accions { padding-left: 12px; padding-right: 12px; }
+}
+
+/* últim enviament */
+#t-ultim h2 { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+#t-ultim h2 .ic { color: var(--taronja); }
+.ultim-periode { font-size: 1.05rem; margin: 4px 0 2px; }
+.ultim-periode small { display: inline; margin-left: 4px; }
+.ultim-xifres { color: var(--suau); font-size: .88rem; margin: 2px 0 8px; }
+.proveidors { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+.proveidors li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--linia); padding: 3px 0; font-size: .9rem; }
+.proveidors li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proveidors li b { white-space: nowrap; }
+.ultim-seg { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .86rem; color: var(--suau); }
+.ultim-seg button { padding: 6px 12px; }
+.fact > input[type=checkbox]:disabled { opacity: .35; cursor: not-allowed; }
+.taula-hist .proveidors { grid-template-columns: 1fr; margin: 4px 0 0; }
+.taula-hist .proveidors li { font-size: .8rem; }
+
+/* botó destacat (vora taronja): «Com es registra l'app a Microsoft» */
+button.destacat { background: rgba(255,168,46,.08); border-color: var(--taronja); color: var(--taronja); font-weight: 600; margin-top: 4px; }
+button.destacat:hover { background: rgba(255,168,46,.18); }
+button.destacat .ic { stroke: var(--taronja); }

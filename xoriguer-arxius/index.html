@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2A3B">
+  <title>Xoriguer Arxius</title>
+  <meta name="description" content="Explorador d'arxius per a Android gratuït, sense anuncis i sense comptes: copia, mou, comprimeix, veu fotos, vídeos i documents i descobreix què t'ocupa espai.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-enrere" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-endavant" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></symbol>
+  <symbol id="i-tanca" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-inici" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-afegeix" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-retalla" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></symbol>
+  <symbol id="i-enganxa" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+  <symbol id="i-paperera" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-comparteix" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-reanomena" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></symbol>
+  <symbol id="i-extreu" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-obre" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-ordena" viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M17 10v10M14 17l3 3 3-3"/></symbol>
+  <symbol id="i-graella" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-llista" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-ull" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-grafic" viewBox="0 0 24 24"><path d="M21.2 15.9A10 10 0 1 1 8 2.8M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+  <symbol id="i-tot" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-actualitza" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></symbol>
+  <symbol id="i-opcions" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-ajuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-restaura" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5"/></symbol>
+  <symbol id="i-escut" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-mostra" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5L12 16l2.5-2.5"/></symbol>
+  <symbol id="i-desa" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-gira" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-carpeta-nova" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v6M9 13.5h6"/></symbol>
+  <symbol id="i-text-nou" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></symbol>
+  <symbol id="i-cami" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-escombra" viewBox="0 0 24 24"><path d="M14.5 3.5l-4 8M7 11.5h8.5l2.5 9.5H4.5z"/><path d="M8.5 21l.8-4.5M12.5 21v-4.5M16 21l-.8-4.5"/></symbol>
+  <symbol id="i-cadenat" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3M12 15v2.5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><path d="M17.25 13.5v7.5M13.5 17.25H21"/></symbol>
+  <symbol id="i-empremta" viewBox="0 0 24 24"><path d="M7 4.6A9 9 0 0 1 21 12v1M3 12a9 9 0 0 1 1.5-5M6 19a12 12 0 0 1-1-4.5V12a7 7 0 0 1 14 0v2.5M9.5 21a10 10 0 0 1-1.5-5.5V12a4 4 0 0 1 8 0v3.5M13 21.5a7 7 0 0 1-1-3.5v-6"/></symbol>
+  <symbol id="i-doble" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16"/></symbol>
+  <!-- tipus d'arxiu (cada un amb el seu color a style.css) -->
+  <symbol id="t-carpeta" viewBox="0 0 24 24"><path d="M2.5 6.5a2 2 0 0 1 2-2h4.3l2 2.2h8.7a2 2 0 0 1 2 2v9.8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.6 9.2h18.8"/></symbol>
+  <symbol id="t-full" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M14 2v5h5"/></symbol>
+  <symbol id="t-imatge" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><circle fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" cx="8.5" cy="9" r="2"/><path fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3.5 18l5-5 3.5 3.5 3-3 5.5 5.5"/></symbol>
+  <symbol id="t-video" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 9v6l5-3z"/></symbol>
+  <symbol id="t-audio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 16.5V8l6-1.5v8"/><circle fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" cx="8.6" cy="16.6" r="1.6"/><circle fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" cx="14.6" cy="15" r="1.6"/></symbol>
+  <symbol id="t-zip" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 3v2h2v2h-2v2h2v2h-2v2M9.5 15h3v3h-3z"/></symbol>
+  <symbol id="t-recent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12l3.5 2.5" fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="t-apk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path fill="none" stroke="#1A2533" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7.5 15.5a4.5 4.5 0 0 1 9 0zM8.5 10.5l1 1.5M15.5 10.5l-1 1.5"/></symbol>
+</svg>
+
+<!-- ============ Capçalera ============ -->
+<header class="cap" id="cap">
+  <div class="cap-fila" id="cap-normal">
+    <button type="button" class="ic-boto" id="b-enrere" aria-label="Enrere" hidden><svg class="ic"><use href="#i-enrere"/></svg></button>
+    <img class="cap-logo" id="cap-logo" src="icons/simbol.png" alt="">
+    <div class="cap-titol">
+      <h1 id="titol" data-no-t>Xoriguer <span>Arxius</span></h1>
+      <nav id="molles" class="molles" data-no-t hidden></nav>
+    </div>
+    <button type="button" class="ic-boto" id="b-cerca" aria-label="Cerca"><svg class="ic"><use href="#i-cerca"/></svg></button>
+    <button type="button" class="ic-boto" id="b-menu" aria-label="Més opcions"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="cap-fila" id="cap-cerca" hidden>
+    <button type="button" class="ic-boto" id="b-cerca-tanca" aria-label="Tanca la cerca"><svg class="ic"><use href="#i-enrere"/></svg></button>
+    <input id="cerca" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cerca per nom…">
+    <button type="button" class="ic-boto" id="b-cerca-fes" aria-label="Cerca a les subcarpetes"><svg class="ic"><use href="#i-cerca"/></svg></button>
+  </div>
+  <div class="cap-fila sel" id="cap-sel" hidden>
+    <button type="button" class="ic-boto" id="b-sel-tanca" aria-label="Deixa de seleccionar"><svg class="ic"><use href="#i-tanca"/></svg></button>
+    <span id="sel-n" class="sel-n" data-no-t></span>
+    <button type="button" class="ic-boto" id="b-sel-tot" aria-label="Selecciona-ho tot"><svg class="ic"><use href="#i-tot"/></svg></button>
+  </div>
+</header>
+
+<nav id="pestanyes" class="pestanyes" data-no-t hidden></nav>
+<div id="panells" class="panells">
+  <main id="vista" class="vista" data-panell="0"></main>
+  <main id="vista2" class="vista" data-panell="1" hidden></main>
+</div>
+
+<!-- ============ Barres de baix ============ -->
+<div id="barra-enganxa" class="barra enganxa" hidden>
+  <span id="enganxa-text" class="barra-text" data-no-t></span>
+  <button type="button" class="discret" id="b-enganxa-no">Cancel·la</button>
+  <button type="button" class="primari" id="b-enganxa"><svg class="ic"><use href="#i-enganxa"/></svg> <span>Enganxa aquí</span></button>
+</div>
+<nav id="barra-sel" class="barra accions" hidden></nav>
+<button type="button" id="fab" class="fab" aria-label="Nou" hidden><svg class="ic"><use href="#i-afegeix"/></svg></button>
+
+<!-- ============ Permís ============ -->
+<section id="permis" class="pantalla permis" hidden>
+  <img class="permis-logo" src="icons/simbol.png" alt="">
+  <h1 data-no-t>Xoriguer <span>Arxius</span></h1>
+  <p>Per veure i organitzar els arxius del mòbil, l'app necessita el permís <b>«Accés a tots els fitxers»</b>.</p>
+  <p class="suau petit">Els teus arxius no surten mai del mòbil: l'app no té anuncis, no té comptes i no envia res a Internet.</p>
+  <button type="button" class="primari gros" id="b-permis">Dona el permís</button>
+  <p class="suau petit">S'obriran els ajustos d'Android: activa «Permet l'accés per gestionar tots els fitxers» i torna enrere.</p>
+</section>
+
+<!-- ============ Visor ============ -->
+<section id="visor" class="visor" hidden>
+  <header class="visor-cap">
+    <button type="button" class="ic-boto" id="v-tanca" aria-label="Tanca"><svg class="ic"><use href="#i-enrere"/></svg></button>
+    <div class="visor-titol"><b id="v-nom" data-no-t></b><span id="v-sub" class="suau petit" data-no-t></span></div>
+    <span id="v-accions" class="visor-accions"></span>
+  </header>
+  <div id="v-cos" class="visor-cos"></div>
+  <button type="button" class="v-fletxa esq" id="v-ant" aria-label="Anterior" hidden><svg class="ic"><use href="#i-enrere"/></svg></button>
+  <button type="button" class="v-fletxa dre" id="v-seg" aria-label="Següent" hidden><svg class="ic"><use href="#i-endavant"/></svg></button>
+</section>
+
+<!-- ============ Progrés ============ -->
+<div id="progres" class="dialeg-fons" hidden>
+  <div class="dialeg progres-caixa" role="alertdialog" aria-modal="true" aria-labelledby="pr-titol">
+    <h2 id="pr-titol" data-no-t></h2>
+    <p id="pr-nom" class="suau petit pr-nom" data-no-t></p>
+    <div class="pr-barra"><div id="pr-ple"></div></div>
+    <p id="pr-xifres" class="petit" data-no-t></p>
+    <p id="pr-nota" class="suau petit" hidden>Pots deixar l'app: continuarà i veuràs el progrés a la notificació.</p>
+    <footer class="dialeg-peu"><button type="button" id="pr-cancela">Cancel·la</button></footer>
+  </div>
+</div>
+
+<!-- ============ Diàleg i full d'accions ============ -->
+<div id="dialeg" class="dialeg-fons" hidden>
+  <div class="dialeg" role="dialog" aria-modal="true" aria-labelledby="dialeg-titol">
+    <header class="dialeg-cap">
+      <h2 id="dialeg-titol" data-no-t></h2>
+      <button type="button" class="ic-boto" id="dialeg-tanca" aria-label="Tanca"><svg class="ic"><use href="#i-tanca"/></svg></button>
+    </header>
+    <div class="dialeg-cos" id="dialeg-cos"></div>
+    <footer class="dialeg-peu" id="dialeg-peu"></footer>
+  </div>
+</div>
+<div id="fulla" class="fulla-fons" hidden>
+  <div class="fulla" role="menu">
+    <div class="fulla-cap" id="fulla-cap" data-no-t></div>
+    <div class="fulla-ops" id="fulla-ops"></div>
+  </div>
+</div>
+
+<div id="avis" class="avis" role="status" hidden></div>
+
+<script src="i18n.js"></script>
+<script src="traduccions.js"></script>
+<script src="capacitor.js" onerror="void 0"></script>
+<script src="xoriguer-actualitza.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -396,15 +396,23 @@ function verText(v) {
 }   // id -> {versio, url, notes} llegit del versio.json
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okUrl = u => /^https:\/\//i.test(String(u || ""));
-// ---- comptador de baixades i estrelles: Worker de xoriguer.dev (/baixa/, /api/). Al mirall de GitHub no hi és. ----
-const AMB_API = /(^|\.)xoriguer\.dev$/.test(location.hostname) || location.port === "8790";   // 8790: wrangler dev (proves)
+// ---- comptador de baixades i estrelles: Worker a https://api.xoriguer.dev (Cloudflare) ----
+// La pàgina la pot servir GitHub Pages (xoriguer.dev o el mirall xorigu3r.github.io): els botons baixen directament el
+// fitxer i, alhora, s'avisa el comptador amb sendBeacon. Si Cloudflare està bloquejat (LaLiga), tot funciona igual:
+// no surten les estrelles i aquelles baixades no es compten.
+const API = location.port === "8790" ? "" : "https://api.xoriguer.dev";   // 8790: wrangler dev (proves)
+let AMB_API = false;   // es posa a true quan /api/stats respon
 let STATS = {};
-const baixa = (p, plat, u) => AMB_API && u ? `/baixa/${encodeURIComponent(p.id)}?p=${plat}&u=${encodeURIComponent(u)}` : u;
+const baixa = (p, plat, u) => `href="${esc(u)}" data-baixa="${esc(p.id + "|" + plat)}"`;
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[data-baixa]"); if (!a) return;
+  try { navigator.sendBeacon(API + "/api/baixa", new Blob([a.dataset.baixa], { type: "text/plain" })) } catch (err) {}
+});
 const lsG = k => { try { return localStorage.getItem(k) || "" } catch (e) { return "" } };
 const lsS = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
 const nf = (n, dec) => Number(n).toLocaleString(L, dec ? { minimumFractionDigits: 1, maximumFractionDigits: 1 } : {});
 function aval(p) {
-  if (!AMB_API) return "";
+  if (!AMB_API) return `<span data-aval="${esc(p.id)}"></span>`;   // s'omple quan arriben les estrelles
   const T = TX[L], s = STATS[p.id] || {}, meu = +lsG("xv_" + p.id) || 0;
   const est = [5, 4, 3, 2, 1].map(n => `<button type="button" data-vot="${n}"${n <= meu ? ' class="on"' : ""} aria-label="${n} ${esc(n === 1 ? T.estr1 : T.estr)}" title="${n} ${esc(n === 1 ? T.estr1 : T.estr)}">★</button>`).join("");
   const nota = s.v ? `<span><b>★ ${nf(s.e, 1)}</b> · ${nf(s.v)} ${s.v === 1 ? T.vot : T.vots}</span>` : `<span>${T.sense}</span>`;
@@ -457,13 +465,13 @@ function card(p) {
                       : `<div class="ico ini">${esc(p.inicials || p.nom[0])}</div>`;
   const chips = [win || (p.versio && !senseWin) ? T.pcP : "", mac ? "Mac" : "", linux ? "Linux" : "", apk ? "Android" : "", web ? (p.webPC ? T.web : T.web + " · " + T.mob) : ""].filter(Boolean)
     .map(c => `<span class="chip">${esc(c)}</span>`).join("");
-  const bWin = win ? `<a class="btn${isMobile ? " alt" : ""}" href="${esc(baixa(p, "win", win))}" rel="noopener">${ICO.windows}${T.win}</a>`
+  const bWin = win ? `<a class="btn${isMobile ? " alt" : ""}" ${baixa(p, "win", win)} rel="noopener">${ICO.windows}${T.win}</a>`
                    : (!senseWin && (p.versio || p.windows !== undefined) ? `<span class="btn off">${T.winSoon}</span>` : "");
   const bWeb = web ? `<a class="btn${isMobile ? "" : " alt"}" href="${esc(web)}" target="_blank" rel="noopener">${p.webPC ? "" : `<span class="pis">${ICO.apple}${ICO.android}</span>`}${T.open}</a>`
                    : (p.web !== undefined && !p.webPC ? `<span class="btn off">${T.webSoon}</span>` : "");
-  const bMac = mac ? `<a class="btn alt" href="${esc(baixa(p, "mac", mac))}" rel="noopener">${ICO.apple}${T.mac}</a>` : "";
-  const bLinux = linux ? `<a class="btn alt" href="${esc(baixa(p, "linux", linux))}" rel="noopener">${ICO.linux}${T.linux}</a>` : "";
-  const bApk = apk ? `<a class="btn alt" href="${esc(baixa(p, "apk", apk))}" rel="noopener">${ICO.android}${T.apk}</a>` : "";
+  const bMac = mac ? `<a class="btn alt" ${baixa(p, "mac", mac)} rel="noopener">${ICO.apple}${T.mac}</a>` : "";
+  const bLinux = linux ? `<a class="btn alt" ${baixa(p, "linux", linux)} rel="noopener">${ICO.linux}${T.linux}</a>` : "";
+  const bApk = apk ? `<a class="btn alt" ${baixa(p, "apk", apk)} rel="noopener">${ICO.android}${T.apk}</a>` : "";
   // a cada aparell, primer el que hi funciona
   const acts = isMobile ? [bWeb, isAndroid ? bApk : "", bWin, bMac, bLinux] : [bWin, bMac, bLinux, bWeb, bApk];
   const notes = [];
@@ -555,9 +563,21 @@ async function carregarVersions() {
       const r = await fetch(VERSIONS + p.versio, { cache: "no-store" });
       if (r.ok) { const d = await r.json(); if (d && typeof d === "object") VER[p.id] = d }
     } catch (e) {}
-  }).concat(AMB_API ? [fetch("/api/stats", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(d => { if (d && typeof d === "object") STATS = d }).catch(() => {})] : []));
+  }));
   render();
   obreHash();
+  carregarStats();
+}
+// estrelles i baixades: a part, perquè si api.xoriguer.dev està bloquejat la pàgina no s'esperi
+async function carregarStats() {
+  try {
+    const r = await fetch(API + "/api/stats", { cache: "no-store", credentials: "include" });
+    const d = r.ok ? await r.json() : null;
+    if (!d || typeof d !== "object") return;
+    STATS = d; AMB_API = true;
+  } catch (e) { return }
+  llista();
+  fxc.querySelectorAll("[data-aval]").forEach(c => { const p = (window.PRODUCTES || []).find(x => x.id === c.dataset.aval); if (p) c.outerHTML = aval(p) });
 }
 
 document.getElementById("share").onclick = async () => {
@@ -629,7 +649,7 @@ fxc.addEventListener("click", async e => {
   const caixa = b.closest("[data-aval]"), id = caixa.dataset.aval, n = +b.dataset.vot, T = TX[L];
   const msg = t => { const m = fxc.querySelector(`[data-aval="${id}"] .msg-av`); if (m) m.textContent = t };
   let r = {};
-  try { r = await (await fetch("/api/vota", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ p: id, n, d: idAparell() }) })).json() } catch (err) {}
+  try { r = await (await fetch(API + "/api/vota", { method: "POST", credentials: "include", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ p: id, n, d: idAparell() }) })).json() } catch (err) {}
   if (r.ok && !r.jo) { lsS("xv_" + id, n); STATS[id] = Object.assign({}, STATS[id], { e: r.e, v: r.v }) }
   if (r.ok) { const p = (window.PRODUCTES || []).find(x => x.id === id); caixa.outerHTML = aval(p); llista() }
   msg(r.jo ? T.jo : r.ok ? T.gracies : r.error === "massa" ? T.massa : T.errv);

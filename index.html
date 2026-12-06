@@ -401,7 +401,9 @@ const okUrl = u => /^https:\/\//i.test(String(u || ""));
 // fitxer i, alhora, s'avisa el comptador amb sendBeacon. Si Cloudflare està bloquejat (LaLiga), tot funciona igual:
 // no surten les estrelles i aquelles baixades no es compten.
 const API = location.port === "8790" ? "" : "https://api.xoriguer.dev";   // 8790: wrangler dev (proves)
-let AMB_API = false;   // es posa a true quan /api/stats respon
+let AMB_API = false;   // es posa a true quan hi ha estadístiques (de l'API o de la còpia)
+let COPIA = false;     // true: són de la còpia horària de GitHub (l'API no respon): es veuen, però no es pot votar
+const STATS_COPIA = "https://raw.githubusercontent.com/Xorigu3r/xorigu3r.github.io/stats/stats.json";   // .github/workflows/stats.yml
 let STATS = {};
 const baixa = (p, plat, u) => `href="${esc(u)}" data-baixa="${esc(p.id + "|" + plat)}"`;
 document.addEventListener("click", e => {
@@ -414,8 +416,8 @@ const nf = (n, dec) => Number(n).toLocaleString(L, dec ? { minimumFractionDigits
 function aval(p) {
   if (!AMB_API) return `<span data-aval="${esc(p.id)}"></span>`;   // s'omple quan arriben les estrelles
   const T = TX[L], s = STATS[p.id] || {}, meu = +lsG("xv_" + p.id) || 0;
-  const est = [5, 4, 3, 2, 1].map(n => `<button type="button" data-vot="${n}"${n <= meu ? ' class="on"' : ""} aria-label="${n} ${esc(n === 1 ? T.estr1 : T.estr)}" title="${n} ${esc(n === 1 ? T.estr1 : T.estr)}">★</button>`).join("");
-  const nota = s.v ? `<span><b>★ ${nf(s.e, 1)}</b> · ${nf(s.v)} ${s.v === 1 ? T.vot : T.vots}</span>` : `<span>${T.sense}</span>`;
+  const est = COPIA ? "" : [5, 4, 3, 2, 1].map(n => `<button type="button" data-vot="${n}"${n <= meu ? ' class="on"' : ""} aria-label="${n} ${esc(n === 1 ? T.estr1 : T.estr)}" title="${n} ${esc(n === 1 ? T.estr1 : T.estr)}">★</button>`).join("");
+  const nota = s.v ? `<span><b>★ ${nf(s.e, 1)}</b> · ${nf(s.v)} ${s.v === 1 ? T.vot : T.vots}</span>` : COPIA ? "" : `<span>${T.sense}</span>`;
   return `<div class="aval" data-aval="${esc(p.id)}"><span class="estr" role="group" aria-label="${esc(T.valora)}">${est}</span>${nota}` +
     `${s.b ? `<span class="nb">⬇ ${nf(s.b)} ${s.b === 1 ? T.baix1 : T.baix}</span>` : ""}<span class="msg-av" aria-live="polite"></span></div>`;
 }
@@ -568,14 +570,27 @@ async function carregarVersions() {
   obreHash();
   carregarStats();
 }
-// estrelles i baixades: a part, perquè si api.xoriguer.dev està bloquejat la pàgina no s'esperi
+// estrelles i baixades: a part, perquè si api.xoriguer.dev està bloquejat la pàgina no s'esperi.
+// Si l'API no respon en 5 s (o falla), es mostra la còpia horària de GitHub; si després respon, la substitueix.
 async function carregarStats() {
+  let viu = false, copiaFeta = false;
+  const copia = async () => {
+    if (viu || copiaFeta) return; copiaFeta = true;
+    try {
+      const d = await (await fetch(STATS_COPIA, { cache: "no-store" })).json();
+      if (!viu && d && d.stats && typeof d.stats === "object") { STATS = d.stats; COPIA = true; mostraStats() }
+    } catch (e) {}
+  };
+  const espera = setTimeout(copia, 5000);
   try {
     const r = await fetch(API + "/api/stats", { cache: "no-store", credentials: "include" });
     const d = r.ok ? await r.json() : null;
-    if (!d || typeof d !== "object") return;
-    STATS = d; AMB_API = true;
-  } catch (e) { return }
+    if (d && typeof d === "object") { viu = true; clearTimeout(espera); STATS = d; COPIA = false; mostraStats(); return }
+  } catch (e) {}
+  clearTimeout(espera); copia();
+}
+function mostraStats() {
+  AMB_API = true;
   llista();
   fxc.querySelectorAll("[data-aval]").forEach(c => { const p = (window.PRODUCTES || []).find(x => x.id === c.dataset.aval); if (p) c.outerHTML = aval(p) });
 }

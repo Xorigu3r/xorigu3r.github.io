@@ -1,0 +1,34 @@
+# Còpia de les estadístiques (06/12/2026): cada hora llegeix https://api.xoriguer.dev/api/stats (Worker de Cloudflare)
+# i la desa a la branca «stats» (stats.json). Quan LaLiga fa bloquejar Cloudflare, la web (xoriguer.dev, GitHub Pages)
+# no pot arribar a l'API i mostra aquesta còpia: https://raw.githubusercontent.com/Xorigu3r/xorigu3r.github.io/stats/stats.json
+# Els servidors de GitHub no són a Espanya: a ells el bloqueig no els afecta.
+name: Còpia de les estadístiques
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: stats
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llegeix l'API i desa stats.json a la branca stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if ! curl -fsS -m 30 --retry 3 https://api.xoriguer.dev/api/stats -o nou.json; then echo "L'API no respon: es manté la còpia d'abans"; exit 0; fi
+          if ! jq -e 'type == "object"' nou.json > /dev/null; then echo "Resposta no vàlida"; exit 0; fi
+          ara=$(jq -cS . nou.json)
+          abans=$(curl -fsS -m 30 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/stats/stats.json?$(date +%s)" | jq -cS .stats 2>/dev/null || true)
+          if [ "$ara" = "$abans" ]; then echo "Sense canvis"; exit 0; fi
+          mkdir d && cd d
+          git init -q -b stats
+          jq -c --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{t: $t, stats: .}' ../nou.json > stats.json
+          git add stats.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Estadístiques $(date -u '+%Y-%m-%d %H:%M')"
+          # un sol commit (orphan + force): la branca no creix
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:stats
+          echo "Còpia desada"

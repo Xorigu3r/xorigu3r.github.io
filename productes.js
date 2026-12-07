@@ -174,6 +174,17 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "fit", cat: "bicicleta", nom: "Xoriguer FIT", icona: "img/fit.png", beta: true,
+    windows: false,                    // app web (PWA)
+    web: "https://xorigu3r.github.io/xoriguer-fit/",
+    desc: {
+      ca: "Repara sortides corruptes (FIT, GPX, TCX, .zip...) i analitza-les: gràfica de W′bal, zones de potència i pulsacions, i ports.",
+      es: "Repara salidas corruptas (FIT, GPX, TCX, .zip...) y analízalas: gráfica de W′bal, zonas de potencia y pulsaciones, y puertos.",
+      fr: "Répare les sorties corrompues (FIT, GPX, TCX, .zip...) et analyse-les : courbe W′bal, zones de puissance et de fréquence cardiaque, et cols.",
+      en: "Repairs corrupted rides (FIT, GPX, TCX, .zip...) and analyses them: W′bal chart, power and heart-rate zones, and climbs.",
+    },
+  },
+  {
     id: "placardiac", cat: "salut", nom: "Pla Cardíac", icona: "img/placardiac.png", salut: true,
     versio: "placardiac/versio.json",
     web: "https://xorigu3r.github.io/pla-cardiac/",

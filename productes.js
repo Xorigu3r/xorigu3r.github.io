@@ -175,7 +175,7 @@ window.PRODUCTES = [
   },
   {
     id: "fit", cat: "bicicleta", nom: "Xoriguer FIT", icona: "img/fit.png", beta: true,
-    windows: false,                    // app web (PWA)
+    versio: "fit/versio.json",         // instal·lador de Windows + APK (xoriguer.dev/versions/fit/)
     web: "https://xorigu3r.github.io/xoriguer-fit/",
     desc: {
       ca: "Repara sortides corruptes (FIT, GPX, TCX, .zip...) i analitza-les: gràfica de W′bal, zones de potència i pulsacions, i ports.",

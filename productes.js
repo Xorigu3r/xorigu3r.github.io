@@ -438,6 +438,17 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "caducitats", cat: "utils", nom: "Xoriguer Caducitats", icona: "img/caducitats.png", beta: true,
+    windows: false,                    // APK d'Android (caducitats/versio.json): avisos diaris amb el mòbil
+    versio: "caducitats/versio.json",
+    desc: {
+      ca: "Perquè no se’t passi res de data: aliments de la nevera, medicaments, el DNI, el passaport, l’ITV, l’assegurança... Apunta quan caduca cada cosa i el mòbil t’avisa uns dies abans, cada dia a l’hora que triïs. Funciona sense Internet, en 4 idiomes, sense anuncis i res surt del mòbil.",
+      es: "Para que no se te pase nada de fecha: alimentos de la nevera, medicamentos, el DNI, el pasaporte, la ITV, el seguro... Apunta cuándo caduca cada cosa y el móvil te avisa unos días antes, cada día a la hora que elijas. Funciona sin Internet, en 4 idiomas, sin anuncios y nada sale del móvil.",
+      fr: "Pour ne plus rien laisser périmer : aliments du frigo, médicaments, carte d’identité, passeport, contrôle technique, assurance... Notez la date d’expiration de chaque chose et le téléphone vous prévient quelques jours avant, chaque jour à l’heure choisie. Fonctionne sans Internet, en 4 langues, sans publicité et rien ne quitte le téléphone.",
+      en: "So nothing slips past its date: food in the fridge, medicines, your ID card, passport, MOT, insurance... Note when each thing expires and your phone reminds you a few days before, every day at the time you choose. Works offline, in 4 languages, with no ads, and nothing leaves your phone.",
+    },
+  },
+  {
     id: "xoriweb", cat: "utils", nom: "XoriWeb", icona: "img/xoriweb.png", beta: true,
     windows: false,                    // APK d'Android (xoriweb/versio.json; 92 MB, a baixades.xoriguer.dev)
     versio: "xoriweb/versio.json",

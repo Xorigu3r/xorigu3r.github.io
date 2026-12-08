@@ -58,6 +58,16 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "rumb", cat: "bicicleta", nom: "Rumb", icona: "img/rumb.png", beta: "proves",   // «Beta · Fase de proves»
+    versio: "rumb/versio.json",       // APK per al Karoo (xoriguer.dev); paquets de país a baixades.xoriguer.dev/rumb/
+    desc: {
+      ca: "Per al Hammerhead Karoo (2 i 3). Altitud que encerta: el camp «Altitud corregida» treu la deriva del baròmetre amb els teus punts coneguts, el relleu del país i la ruta que segueixes, i també es desa al FIT. Cerca d'adreces sense connexió: un carrer i número, un poble, una font o un cim, i hi vas. Paquets per país que es baixen des del Karoo: Espanya (amb Andorra i les Canàries), França i Itàlia. L'APK és per al Karoo: al mòbil, comparteix-ne l'enllaç amb l'app Hammerhead Companion. En 4 idiomes. Gratuït i sense anuncis.",
+      es: "Para el Hammerhead Karoo (2 y 3). Altitud que acierta: el campo «Altitud corregida» quita la deriva del barómetro con tus puntos conocidos, el relieve del país y la ruta que sigues, y también se guarda en el FIT. Búsqueda de direcciones sin conexión: una calle y número, un pueblo, una fuente o una cima, y vas. Paquetes por país que se descargan desde el Karoo: España (con Andorra y Canarias), Francia e Italia. El APK es para el Karoo: en el móvil, comparte su enlace con la app Hammerhead Companion. En 4 idiomas. Gratis y sin anuncios.",
+      fr: "Pour le Hammerhead Karoo (2 et 3). Une altitude juste : le champ « Altitude corrigée » supprime la dérive du baromètre grâce à vos points connus, au relief du pays et à votre itinéraire, et elle est aussi enregistrée dans le FIT. Recherche d’adresses hors connexion : une rue et un numéro, un village, une source ou un sommet, et vous y allez. Paquets par pays à télécharger depuis le Karoo : Espagne (avec Andorre et les Canaries), France et Italie. L’APK est pour le Karoo : sur le téléphone, partagez son lien avec l’app Hammerhead Companion. En 4 langues. Gratuit et sans publicité.",
+      en: "For the Hammerhead Karoo (2 and 3). Altitude that is right: the “Corrected altitude” field removes barometer drift using your known points, the country’s terrain and the route you follow, and it is also saved to the FIT file. Offline address search: a street and number, a village, a spring or a summit, and ride there. Country packs you download from the Karoo: Spain (with Andorra and the Canaries), France and Italy. The APK is for the Karoo: on your phone, share its link with the Hammerhead Companion app. In 4 languages. Free and ad-free.",
+    },
+  },
+  {
     id: "pressio", cat: "salut", nom: "XoriguerPressió", icona: "img/pressio.png", salut: true,
     versio: "pressio/versio.json",
     web: "https://xorigu3r.github.io/xoriguer-pressio/",

@@ -11,7 +11,7 @@
 //  - web:     adreça de l'app web (PWA). Es pot obrir al navegador i instal·lar al mòbil.
 //  - apk:     enllaç a l'APK d'Android (opcional). Si el versio.json porta "apk", té prioritat.
 //  - webPC:   true = l'app web només és per a l'ordinador (al mòbil no surt el botó).
-//  - beta:    true = surt l'etiqueta «Beta»; "proves" = «Beta · Fase de proves». (Des del 08/12/2026 cap app no en porta.)
+//  - beta:    true = surt l'etiqueta «Beta»; "proves" = «Beta · Fase de proves». (08/12/2026: només Pàdel i Futbol, que comencen.)
 //  - salut:   true = surt l'avís «No substitueix el criteri mèdic».
 //  - captures: llista de captures { f: "img/captures/nom", t: { ca, es, fr, en } } (peu de foto). Cal nom-<idioma>.webp i
 //             nom-<idioma>-p.webp (miniatura). Surten a la fitxa del programa i s'amplien amb un clic.
@@ -489,6 +489,30 @@ window.PRODUCTES = [
       es: "Calendario claro y completo: mes, semana, día y agenda; eventos que se repiten como quieras, avisos, resumen del día, calendarios de colores, festivos de Cataluña, edad en los cumpleaños, búsqueda, widget para el escritorio e importar o exportar .ics (Google Calendar, Outlook, iPhone). Sin cuentas ni anuncios: todo queda en el móvil.",
       fr: "Un calendrier clair et complet : mois, semaine, jour et agenda ; événements répétés à votre guise, rappels, résumé du jour, calendriers en couleurs, jours fériés, âge pour les anniversaires, recherche, widget d’écran d’accueil et import ou export .ics (Google Agenda, Outlook, iPhone). Sans compte ni publicité : tout reste sur le téléphone.",
       en: "A clear, complete calendar: month, week, day and agenda views; events that repeat however you like, reminders, a daily summary, colour-coded calendars, public holidays, ages on birthdays, search, a home-screen widget and .ics import/export (Google Calendar, Outlook, iPhone). No accounts, no ads: everything stays on your phone.",
+    },
+  },
+  {
+    id: "padel", cat: "esport", nom: "Xoriguer Pàdel", icona: "img/padel.png", beta: true,
+    windows: false,                    // APK d'Android + web (padel/versio.json)
+    versio: "padel/versio.json",
+    web: "https://xoriguer.dev/xoriguer-padel/",
+    desc: {
+      ca: "Pàdel entre amics: americanes, mexicanes i lligues de parelles fixes amb el calendari fet sol (ningú no repeteix parella), resultat tocant la pantalla, compte enrere per ronda i classificació per compartir al grup. Marcador de partit amb punt d'or, tie-break i super tie-break. Nivell de l'1 al 7 que explica per què puja o baixa, i amb qui guanyes més. Sense compte, sense anuncis i sense connexió.",
+      es: "Pádel entre amigos: americanas, mexicanas y ligas de parejas fijas con el calendario hecho solo (nadie repite pareja), resultado tocando la pantalla, cuenta atrás por ronda y clasificación para compartir en el grupo. Marcador de partido con punto de oro, tie-break y super tie-break. Nivel del 1 al 7 que explica por qué sube o baja, y con quién ganas más. Sin cuenta, sin anuncios y sin conexión.",
+      fr: "Le padel entre amis : américaines, mexicaines et ligues de paires fixes avec le calendrier fait tout seul (personne ne refait équipe avec le même partenaire), score en touchant l'écran, compte à rebours par tour et classement à partager au groupe. Tableau de score avec point en or, tie-break et super tie-break. Niveau de 1 à 7 qui explique pourquoi il monte ou baisse, et avec qui vous gagnez le plus. Sans compte, sans publicité et hors connexion.",
+      en: "Padel with friends: Americano, Mexicano and fixed-pair leagues with the schedule made for you (nobody repeats a partner), scores entered with a tap, a countdown per round and standings to share with the group. Match scoreboard with golden point, tie-break and super tie-break. A 1–7 level that explains why it goes up or down, and who you win most with. No account, no ads, works offline.",
+    },
+  },
+  {
+    id: "futbol", cat: "esport", nom: "Xoriguer Futbol", icona: "img/futbol.png", beta: true,
+    windows: false,                    // APK d'Android + web (futbol/versio.json)
+    versio: "futbol/versio.json",
+    web: "https://xoriguer.dev/xoriguer-futbol/",
+    desc: {
+      ca: "Per a entrenadors de futbol base: plantilla, calendari i convocatòries per enviar al grup de famílies, partit en directe amb rellotge, el camp dibuixat i els minuts de cada jugador, i canvis proposats perquè tothom jugui semblant. Gols, assistències, assistència als entrenaments, quotes i la temporada exportada a Excel. Les dades dels nens no surten mai del mòbil. Sense compte i sense anuncis.",
+      es: "Para entrenadores de fútbol base: plantilla, calendario y convocatorias para enviar al grupo de familias, partido en directo con reloj, el campo dibujado y los minutos de cada jugador, y cambios propuestos para que todos jueguen parecido. Goles, asistencias, asistencia a los entrenamientos, cuotas y la temporada exportada a Excel. Los datos de los niños nunca salen del móvil. Sin cuenta y sin anuncios.",
+      fr: "Pour les éducateurs de foot jeunes : effectif, calendrier et convocations à envoyer au groupe des familles, match en direct avec chrono, terrain dessiné et temps de jeu de chaque joueur, et changements proposés pour que tout le monde joue autant. Buts, passes décisives, présence aux entraînements, cotisations et saison exportée vers Excel. Les données des enfants ne quittent jamais le téléphone. Sans compte et sans publicité.",
+      en: "For grassroots football coaches: squad, calendar and call-ups to send to the parents' group, live match with a clock, the pitch drawn with every player's minutes, and suggested subs so everyone plays about the same. Goals, assists, training attendance, fees and the season exported to Excel. The children's data never leaves the phone. No account, no ads.",
     },
   },
   {

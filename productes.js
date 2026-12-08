@@ -11,7 +11,7 @@
 //  - web:     adreça de l'app web (PWA). Es pot obrir al navegador i instal·lar al mòbil.
 //  - apk:     enllaç a l'APK d'Android (opcional). Si el versio.json porta "apk", té prioritat.
 //  - webPC:   true = l'app web només és per a l'ordinador (al mòbil no surt el botó).
-//  - beta:    true = surt l'etiqueta «Beta».
+//  - beta:    true = surt l'etiqueta «Beta»; "proves" = «Beta · Fase de proves». (Des del 08/12/2026 cap app no en porta.)
 //  - salut:   true = surt l'avís «No substitueix el criteri mèdic».
 //  - captures: llista de captures { f: "img/captures/nom", t: { ca, es, fr, en } } (peu de foto). Cal nom-<idioma>.webp i
 //             nom-<idioma>-p.webp (miniatura). Surten a la fitxa del programa i s'amplien amb un clic.
@@ -23,7 +23,7 @@ const DRIVE = id => `https://drive.usercontent.google.com/download?id=${id}&expo
 
 window.PRODUCTES = [
   {
-    id: "xorigu3r", cat: "bicicleta", nom: "Xorigu3r", icona: "img/xorigu3r.png", beta: true,
+    id: "xorigu3r", cat: "bicicleta", nom: "Xorigu3r", icona: "img/xorigu3r.png",
     versio: "xorigu3r/versio.json",      // instal·lador de Windows (xoriguer.dev)
     web: "https://xoriguer.dev/xorigu3r/", webPC: true,   // l'editor web només a l'ordinador
     captures: [      // img/captures/<f>-<idioma>.webp (gran) i -p.webp (petita)
@@ -41,7 +41,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "karoo", cat: "bicicleta", nom: "Xoriguer Karoo", icona: "img/karoo.png", beta: "proves",   // «Beta · Fase de proves»
+    id: "karoo", cat: "bicicleta", nom: "Xoriguer Karoo", icona: "img/karoo.png",
     versio: "karoo/versio.json",      // instal·lador de Windows (editor) + APK per al Karoo (xoriguer.dev)
     captures: [
       { f: "img/captures/karoo-1-plantilles", t: { ca: "47 plantilles per començar", es: "47 plantillas para empezar", fr: "47 modèles pour commencer", en: "47 templates to start from" } },
@@ -58,7 +58,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "rumb", cat: "bicicleta", nom: "Rumb", icona: "img/rumb.png", beta: "proves",   // «Beta · Fase de proves»
+    id: "rumb", cat: "bicicleta", nom: "Rumb", icona: "img/rumb.png",
     versio: "rumb/versio.json",       // APK per al Karoo (xoriguer.dev); paquets de país a baixades.xoriguer.dev/rumb/
     desc: {
       ca: "Per al Hammerhead Karoo (2 i 3). Altitud que encerta: el camp «Altitud corregida» treu la deriva del baròmetre amb els teus punts coneguts, el relleu del país i la ruta que segueixes, i també es desa al FIT. Cerca d'adreces sense connexió: un carrer i número, un poble, una font o un cim, i hi vas. Paquets per país que es baixen des del Karoo: Espanya (amb Andorra i les Canàries), França i Itàlia. L'APK és per al Karoo: al mòbil, comparteix-ne l'enllaç amb l'app Hammerhead Companion. En 4 idiomes. Gratuït i sense anuncis.",
@@ -149,7 +149,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "lectura", cat: "utils", nom: "Lectura · Xoriguer", icona: "img/lectura.png", beta: true,
+    id: "lectura", cat: "utils", nom: "Lectura · Xoriguer", icona: "img/lectura.png",
     versio: "lectura/versio.json",      // versió (i baixades) des de xoriguer.dev/versions
     // Windows: instal·lador MSI (a la Release també hi ha el ZIP portable). Codi: https://github.com/Xorigu3r/xoriguer-lectura
     windows: "https://github.com/Xorigu3r/xoriguer-lectura/releases/download/v0.7.0/LecturaXoriguer-Instalador.msi",
@@ -162,7 +162,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "plans", cat: "esport", nom: "XoriguerPlans", icona: "img/plans.png", beta: true,
+    id: "plans", cat: "esport", nom: "XoriguerPlans", icona: "img/plans.png",
     versio: "Xoriguer/versio.json",
     web: "https://xorigu3r.github.io/plans/",
     apk: "https://github.com/Xorigu3r/xoriguer-versions/releases/download/plans-apk-v1.0.0/XoriguerAPPplans.apk",
@@ -174,7 +174,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "acobert", cat: "bicicleta", nom: "Xoriguer Acobert", icona: "img/acobert.png", beta: "proves",   // «Beta · Fase de proves»
+    id: "acobert", cat: "bicicleta", nom: "Xoriguer Acobert", icona: "img/acobert.png",
     versio: "acobert/versio.json",
     desc: {
       ca: "Entrenament a casa amb rodet intel·ligent: sessions guiades, rutes virtuals i potència.",
@@ -184,7 +184,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "fit", cat: "bicicleta", nom: "Xoriguer FIT", icona: "img/fit.png", beta: true,
+    id: "fit", cat: "bicicleta", nom: "Xoriguer FIT", icona: "img/fit.png",
     versio: "fit/versio.json",         // instal·lador de Windows + APK (xoriguer.dev/versions/fit/)
     web: "https://xorigu3r.github.io/xoriguer-fit/",
     desc: {
@@ -245,7 +245,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "salut", cat: "salut", nom: "Xoriguer Salut", icona: "img/salut.png", beta: true, salut: true,
+    id: "salut", cat: "salut", nom: "Xoriguer Salut", icona: "img/salut.png", salut: true,
     versio: "salut/versio.json",       // instal·lador de Windows (R2) + APK d'Android (xoriguer.dev)
     desc: {
       ca: "Desa els PDF de les teves analítiques, informes i receptes. Llegeix els valors de les analítiques (colesterol, glucosa, ferro, tiroide...), et diu quins surten alts o baixos i quin és el rang normal, i te’n mostra l’evolució amb gràfics. Explica les paraules tècniques dels informes i, amb un botó, prepara la pregunta perquè Claude t’ho expliqui amb paraules senzilles. Per a Android i Windows; tot es queda al teu aparell.",
@@ -255,7 +255,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "sos", cat: "salut", nom: "Xoriguer SOS", icona: "img/sos.png", beta: true,
+    id: "sos", cat: "salut", nom: "Xoriguer SOS", icona: "img/sos.png",
     windows: false,                    // app web (PWA, també per a iPhone) + APK d'Android (sos/versio.json)
     versio: "sos/versio.json",
     web: "https://xorigu3r.github.io/xoriguer-sos/",
@@ -267,7 +267,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "radars", cat: "cotxe", nom: "Xoriguer Radars", icona: "img/radars.png", beta: true,
+    id: "radars", cat: "cotxe", nom: "Xoriguer Radars", icona: "img/radars.png",
     versio: "radars/versio.json",      // versió (i baixades) des de xoriguer.dev/versions
     windows: false,                    // app web (PWA) + APK d'Android
     web: "https://xorigu3r.github.io/xoriguer-radars/",
@@ -280,7 +280,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "soci", cat: "utils", nom: "Xoriguer Soci", icona: "img/soci.png", beta: true,
+    id: "soci", cat: "utils", nom: "Xoriguer Soci", icona: "img/soci.png",
     versio: "soci/versio.json",      // versió i APK (65 MB, a baixades.xoriguer.dev) des de xoriguer.dev/versions
     windows: false,                    // APK d'Android (la web només avisa amb la pàgina oberta)
     web: "https://xorigu3r.github.io/xoriguer-soci/",
@@ -293,7 +293,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "notificacions", cat: "utils", nom: "Xoriguer Notificacions", icona: "img/notificacions.png", beta: true,
+    id: "notificacions", cat: "utils", nom: "Xoriguer Notificacions", icona: "img/notificacions.png",
     versio: "notificacions/versio.json",      // versió (i baixades) des de xoriguer.dev/versions
     windows: false,                    // APK d'Android (la web només ensenya l'app: no pot llegir notificacions)
     web: "https://xorigu3r.github.io/xoriguer-notificacions/",
@@ -306,7 +306,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "onsoc", cat: "utils", nom: "Xoriguer On Sóc", icona: "img/onsoc.png", beta: true,
+    id: "onsoc", cat: "utils", nom: "Xoriguer On Sóc", icona: "img/onsoc.png",
     versio: "onsoc/versio.json",      // versió (i baixades) des de xoriguer.dev/versions
     windows: false,                    // app web (PWA, també per a iPhone) + APK d'Android
     web: "https://xorigu3r.github.io/xoriguer-onsoc/",
@@ -319,7 +319,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "dvdusb", cat: "utils", nom: "Xoriguer DVD·USB", icona: "img/dvdusb.png", beta: true,
+    id: "dvdusb", cat: "utils", nom: "Xoriguer DVD·USB", icona: "img/dvdusb.png",
     versio: "dvdusb/versio.json",       // instal·lador de Windows (xoriguer.dev)
     desc: {
       ca: "Passa la música d'un CD i el vídeo d'un DVD, Blu-ray o Vídeo CD a una carpeta o directament al USB, en tres passos. Noms i caràtules d'Internet, FLAC i MP3, MKV i MP4, rescat de fotos i vídeos de discos fets malbé i imatges ISO, BIN/CUE i NRG. Gratuït i sense anuncis.",
@@ -329,7 +329,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "compactador", cat: "utils", nom: "Xoriguer Compactador", icona: "img/compactador.png", beta: true,
+    id: "compactador", cat: "utils", nom: "Xoriguer Compactador", icona: "img/compactador.png",
     versio: "compactador/versio.json",      // versió (i baixades) des de xoriguer.dev/versions
     windows: "https://github.com/Xorigu3r/xoriguer-compactador/releases/download/v1.0/XoriguerCompactador-Instalador.exe",
     web: "https://xorigu3r.github.io/xoriguer-compactador/",
@@ -342,7 +342,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "pdf", cat: "utils", nom: "Xoriguer PDF", icona: "img/pdf.png", beta: true,
+    id: "pdf", cat: "utils", nom: "Xoriguer PDF", icona: "img/pdf.png",
     versio: "pdf/versio.json",          // instal·lador de Windows, AppImage de Linux i APK (xoriguer.dev)
     web: "https://xorigu3r.github.io/xoriguer-pdf/",
     desc: {
@@ -370,7 +370,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "facturacio", cat: "utils", nom: "Xoriguer Facturació", icona: "img/facturacio.png", beta: true,
+    id: "facturacio", cat: "utils", nom: "Xoriguer Facturació", icona: "img/facturacio.png",
     versio: "facturacio/versio.json",     // instal·lador de Windows (xoriguer.dev)
     web: "https://xorigu3r.github.io/xoriguer-facturacio/",
     desc: {
@@ -381,7 +381,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "factures", cat: "utils", nom: "Xoriguer Factures", icona: "img/factures.png", beta: true,
+    id: "factures", cat: "utils", nom: "Xoriguer Factures", icona: "img/factures.png",
     versio: "factures/versio.json",     // instal·lador de Windows + APK (xoriguer.dev)
     web: "https://xorigu3r.github.io/xoriguer-factures/",
     desc: {
@@ -392,7 +392,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "musica", cat: "utils", nom: "Xoriguer Música", icona: "img/musica.png", beta: true,
+    id: "musica", cat: "utils", nom: "Xoriguer Música", icona: "img/musica.png",
     versio: "musica/versio.json",       // instal·lador de Windows + APK (xoriguer.dev)
     web: "https://xorigu3r.github.io/xoriguer-musica/",
     desc: {
@@ -403,7 +403,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "arxius", cat: "utils", nom: "Xoriguer Arxius", icona: "img/arxius.png", beta: true,
+    id: "arxius", cat: "utils", nom: "Xoriguer Arxius", icona: "img/arxius.png",
     windows: false,                    // APK d'Android (arxius/versio.json); la web és una demostració amb arxius d'exemple
     versio: "arxius/versio.json",
     web: "https://xorigu3r.github.io/xoriguer-arxius/",
@@ -415,7 +415,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "galeria", cat: "utils", nom: "Xoriguer Galeria", icona: "img/galeria.png", beta: true,
+    id: "galeria", cat: "utils", nom: "Xoriguer Galeria", icona: "img/galeria.png",
     windows: false,                    // APK d'Android (galeria/versio.json); la web és una demostració amb fotos d'exemple
     versio: "galeria/versio.json",
     web: "https://xorigu3r.github.io/xoriguer-galeria/",
@@ -427,7 +427,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "trucades", cat: "utils", nom: "Xoriguer Trucades", icona: "img/trucades.png", beta: true,
+    id: "trucades", cat: "utils", nom: "Xoriguer Trucades", icona: "img/trucades.png",
     windows: false,                    // APK d'Android (trucades/versio.json): telèfon predeterminat
     versio: "trucades/versio.json",
     desc: {
@@ -438,7 +438,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "caducitats", cat: "utils", nom: "Xoriguer Caducitats", icona: "img/caducitats.png", beta: true,
+    id: "caducitats", cat: "utils", nom: "Xoriguer Caducitats", icona: "img/caducitats.png",
     windows: false,                    // APK d'Android (caducitats/versio.json): avisos diaris amb el mòbil
     versio: "caducitats/versio.json",
     desc: {
@@ -449,7 +449,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "xoriweb", cat: "utils", nom: "XoriWeb", icona: "img/xoriweb.png", beta: true,
+    id: "xoriweb", cat: "utils", nom: "XoriWeb", icona: "img/xoriweb.png",
     windows: false,                    // APK d'Android (xoriweb/versio.json; 92 MB, a baixades.xoriguer.dev)
     versio: "xoriweb/versio.json",
     desc: {
@@ -460,7 +460,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "temps", cat: "utils", nom: "Xoriguer Temps", icona: "img/temps.png", beta: true,
+    id: "temps", cat: "utils", nom: "Xoriguer Temps", icona: "img/temps.png",
     windows: false,                    // APK d'Android (temps/versio.json)
     versio: "temps/versio.json",
     desc: {
@@ -471,7 +471,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "pages", cat: "agricultura", nom: "Xoriguer APàges", icona: "img/pages.png", beta: true,
+    id: "pages", cat: "agricultura", nom: "Xoriguer APàges", icona: "img/pages.png",
     versio: "pages/versio.json",        // instal·lador de Windows i APK d'Android (xoriguer.dev)
     desc: {
       ca: "El quadern del pagès: què toca sembrar, plantar i collir cada mes a Catalunya (litoral, interior i muntanya), si cal regar segons la pluja prevista i l’evaporació, quan és bon moment per tractar, avisos de glaçada i les llunes. Registre de finques, sembres amb rotació, collites, tractaments fitosanitaris (quadern de camp), despeses (taller, fitosanitaris, gasoil, sous...) i comptes per finca i per hectàrea, amb exportació a Excel. Sense comptes ni anuncis.",
@@ -481,7 +481,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "calendari", cat: "utils", nom: "Xoriguer Calendari", icona: "img/calendari.png", beta: true,
+    id: "calendari", cat: "utils", nom: "Xoriguer Calendari", icona: "img/calendari.png",
     windows: false,                    // APK d'Android (calendari/versio.json)
     versio: "calendari/versio.json",
     desc: {
@@ -492,7 +492,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "esport", cat: "esport", nom: "Xoriguer Esport", icona: "img/esport.png", beta: true,
+    id: "esport", cat: "esport", nom: "Xoriguer Esport", icona: "img/esport.png",
     windows: false,                    // APK d'Android (esport/versio.json)
     versio: "esport/versio.json",
     desc: {
@@ -513,7 +513,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "pconfigurador", cat: "utils", nom: "Xoriguer PConfigurador", icona: "img/pconfigurador.png", beta: true,
+    id: "pconfigurador", cat: "utils", nom: "Xoriguer PConfigurador", icona: "img/pconfigurador.png",
     versio: "pconfigurador/versio.json",   // .exe portable + AppImage de Linux + APK (xoriguer.dev); codi: https://github.com/Xorigu3r/xoriguer-pconfigurador
     web: "https://xorigu3r.github.io/xoriguer-pconfigurador/",
     desc: {
@@ -530,7 +530,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "gastro", cat: "cuina", nom: "Xoriguer Gastro", icona: "img/gastro.png", beta: true,
+    id: "gastro", cat: "cuina", nom: "Xoriguer Gastro", icona: "img/gastro.png",
     versio: "gastro/versio.json",       // Windows + APK (tauletes) + Linux (xoriguer.dev); codi: https://github.com/Xorigu3r/xoriguer-gastro
     notaLinux: {
       ca: "Linux (Ubuntu, Mint, Debian, Fedora…): descomprimeix-lo i obre <b>xoriguer-gastro</b> (o <b>instal-la.sh</b> per posar-lo al menú). Cal Python 3. A Debian, Ubuntu i Mint també hi ha el <a href=\"https://baixades.xoriguer.dev/xoriguer-gastro_3.5_all.deb\" style=\"color:var(--or)\">paquet .deb</a>.",
@@ -546,7 +546,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "receptes", cat: "cuina", nom: "Xoriguer Receptes", icona: "img/receptes.png", beta: true,
+    id: "receptes", cat: "cuina", nom: "Xoriguer Receptes", icona: "img/receptes.png",
     versio: "receptes/versio.json",     // instal·lador de Windows + APK (xoriguer.dev); sense versió web
     desc: {
       ca: "Les teves receptes amb fotos, ingredients que s’ajusten a les racions, mode cuina pas a pas amb temporitzadors, menú de la setmana i llista de la compra. Importa receptes de webs o de text enganxat. Sense comptes ni anuncis: res surt del teu aparell.",
@@ -556,7 +556,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "papers", cat: "utils", nom: "Xoriguer Papers", icona: "img/papers.png", beta: true,
+    id: "papers", cat: "utils", nom: "Xoriguer Papers", icona: "img/papers.png",
     versio: "papers/versio.json",      // versió (i baixades) des de xoriguer.dev/versions
     windows: false,                    // app web (PWA) + APK d'Android
     web: "https://xorigu3r.github.io/xoriguer-papers/",

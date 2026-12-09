@@ -41,7 +41,7 @@ window.PRODUCTES = [
     },
   },
   {
-    id: "coldetector", cat: "bicicleta", nom: "Xoriguer ColDetector", icona: "img/coldetector.png",
+    id: "coldetector", cat: "bicicleta", nom: "Xoriguer ColDetector", icona: "img/coldetector.png", beta: true,
     versio: "coldetector/versio.json",      // instal·lador de Windows (xoriguer.dev)
     captures: [      // img/captures/<f>-<idioma>.webp (gran) i -p.webp (petita)
       { f: "img/captures/coldetector-1-instal", t: { ca: "Connecta l’Edge, tria la zona i instal·la-la", es: "Conecta el Edge, elige la zona e instálala", fr: "Branchez l’Edge, choisissez la zone et installez-la", en: "Connect the Edge, pick the zone and install it" } },

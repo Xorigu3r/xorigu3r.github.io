@@ -41,6 +41,21 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "coldetector", cat: "bicicleta", nom: "Xoriguer ColDetector", icona: "img/coldetector.png",
+    versio: "coldetector/versio.json",      // instal·lador de Windows (xoriguer.dev)
+    captures: [      // img/captures/<f>-<idioma>.webp (gran) i -p.webp (petita)
+      { f: "img/captures/coldetector-1-instal", t: { ca: "Connecta l’Edge, tria la zona i instal·la-la", es: "Conecta el Edge, elige la zona e instálala", fr: "Branchez l’Edge, choisissez la zone et installez-la", en: "Connect the Edge, pick the zone and install it" } },
+      { f: "img/captures/coldetector-2-edge", t: { ca: "El coll que puges, amb el perfil i el que en queda", es: "El puerto que subes, con el perfil y lo que falta", fr: "Le col que vous grimpez, avec son profil et ce qu’il reste", en: "The climb you’re on, with its profile and what’s left" } },
+      { f: "img/captures/coldetector-3-sense-ruta", t: { ca: "Sense carregar cap ruta", es: "Sin cargar ninguna ruta", fr: "Sans charger de parcours", en: "No route needed" } },
+    ],
+    desc: {
+      ca: "Camp de dades per al Garmin Edge que reconeix sol el coll que comences a pujar i et mostra el nom, el perfil pintat per trams de pendent, els km i el desnivell que queden, la VAM i el temps fins al cim, i el teu rècord. Funciona SENSE carregar cap ruta: pedala per on vulguis. Més de 49.000 colls i pujades d’Espanya i França, en 11 zones (a l’Edge n’hi cap una; el programa de Windows la hi instal·la pel cable USB i reconeix el model sol). Per a 19 Edge: 520 Plus, 530, 820, 830, 840, 850, 540, 550, 1000, 1030 (i Plus i Bontrager), 1040, 1050, 1060, Explore 2, Explore 3 (i Plus) i MTB. Amb botó per tornar l’Edge a l’estat original. Gratuït i sense anuncis.",
+      es: "Campo de datos para Garmin Edge que reconoce solo el puerto que empiezas a subir y te muestra el nombre, el perfil pintado por tramos de pendiente, los km y el desnivel que faltan, la VAM y el tiempo hasta la cima, y tu récord. Funciona SIN cargar ninguna ruta: pedalea por donde quieras. Más de 49.000 puertos y subidas de España y Francia, en 11 zonas (en el Edge cabe una; el programa de Windows la instala por cable USB y reconoce el modelo solo). Para 19 Edge: 520 Plus, 530, 820, 830, 840, 850, 540, 550, 1000, 1030 (y Plus y Bontrager), 1040, 1050, 1060, Explore 2, Explore 3 (y Plus) y MTB. Con botón para devolver el Edge al estado original. Gratis y sin anuncios.",
+      fr: "Champ de données pour Garmin Edge qui reconnaît tout seul le col que vous commencez à grimper et affiche son nom, son profil coloré par pente, les km et le dénivelé restants, la VAM et le temps jusqu’au sommet, et votre record. Il fonctionne SANS charger de parcours : roulez où vous voulez. Plus de 49 000 cols et montées d’Espagne et de France, en 11 zones (l’Edge en contient une ; le programme Windows l’installe par câble USB et reconnaît le modèle tout seul). Pour 19 Edge : 520 Plus, 530, 820, 830, 840, 850, 540, 550, 1000, 1030 (et Plus et Bontrager), 1040, 1050, 1060, Explore 2, Explore 3 (et Plus) et MTB. Avec un bouton pour remettre l’Edge à son état d’origine. Gratuit et sans publicité.",
+      en: "Data field for Garmin Edge that recognises by itself the climb you start riding and shows its name, the profile coloured by gradient, the km and elevation left, VAM and time to the top, and your record. It works WITHOUT loading a route: ride wherever you like. Over 49,000 climbs in Spain and France, in 11 zones (one fits on the Edge; the Windows program installs it over USB and recognises the model by itself). For 19 Edge models: 520 Plus, 530, 820, 830, 840, 850, 540, 550, 1000, 1030 (plus Plus and Bontrager), 1040, 1050, 1060, Explore 2, Explore 3 (and Plus) and MTB. With a button to restore the Edge to its original state. Free and ad-free.",
+    },
+  },
+  {
     id: "karoo", cat: "bicicleta", nom: "Xoriguer Karoo", icona: "img/karoo.png",
     versio: "karoo/versio.json",      // instal·lador de Windows (editor) + APK per al Karoo (xoriguer.dev)
     captures: [

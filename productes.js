@@ -519,6 +519,19 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "entrenador", cat: "esport", nom: "Xoriguer Entrenador", icona: "img/entrenador.png",
+    // l'app dels entrenadors d'un club amb Xoriguer Futbol (10/12/2026): APK d'Android + web (entrenador/versio.json)
+    windows: false,
+    versio: "entrenador/versio.json",
+    web: "https://xoriguer.dev/xoriguer-futbol/entrenador/",
+    desc: {
+      ca: "L'app dels entrenadors d'un club que fa servir Xoriguer Futbol, com la PDA d'un cambrer: el mòbil es vincula al club escanejant el QR que dona la junta i l'entrenador només hi veu els seus equips. Convocatòries, partit en directe amb els minuts de cada jugador, resultats, targetes, assistència als entrenaments, classificació i estadístiques; tot arriba sol al club, i sense cobertura es desa al mòbil fins que n'hi torna a haver. Les dades que no li calen no hi són, es pot posar un PIN i, si el club li retira l'accés, el mòbil s'esborra sol. Sense anuncis.",
+      es: "La app de los entrenadores de un club que usa Xoriguer Futbol, como la PDA de un camarero: el móvil se vincula al club escaneando el QR que da la junta y el entrenador solo ve sus equipos. Convocatorias, partido en directo con los minutos de cada jugador, resultados, tarjetas, asistencia a los entrenamientos, clasificación y estadísticas; todo llega solo al club, y sin cobertura se guarda en el móvil hasta que vuelve a haberla. Los datos que no necesita no están, se puede poner un PIN y, si el club le retira el acceso, el móvil se borra solo. Sin anuncios.",
+      fr: "L'app des entraîneurs d'un club qui utilise Xoriguer Futbol, comme le terminal d'un serveur : le téléphone s'associe au club en scannant le QR donné par le bureau et l'entraîneur ne voit que ses équipes. Convocations, match en direct avec le temps de jeu de chaque joueur, scores, cartons, présence aux entraînements, classement et statistiques ; tout arrive tout seul au club, et sans réseau c'est gardé sur le téléphone jusqu'à son retour. Les données inutiles n'y sont pas, on peut mettre un code et, si le club retire l'accès, le téléphone s'efface tout seul. Sans publicité.",
+      en: "The coaches' app for a club that uses Xoriguer Futbol, like a waiter's handheld: the phone links to the club by scanning the QR the board provides, and the coach only sees their own teams. Call-ups, live match with every player's minutes, scores, cards, training attendance, standings and stats; everything reaches the club by itself, and without signal it is kept on the phone until signal returns. Data the coach doesn't need isn't there, you can set a PIN and, if the club removes access, the phone erases itself. No ads.",
+    },
+  },
+  {
     id: "futbol", cat: "esport", nom: "Xoriguer Futbol", icona: "img/futbol.png",
     // instal·lador de Windows + APK d'Android + web (futbol/versio.json)
     versio: "futbol/versio.json",

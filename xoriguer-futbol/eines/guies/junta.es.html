@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Plantilla de la guia (eines/guies). Les captures surten de captures.mjs; el PDF, de fes.mjs. -->
+<head>
+<meta charset="utf-8">
+<title>Xoriguer Futbol · Guía para la junta</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1E2A3B; font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pag { width: 210mm; height: 297mm; padding: 15mm 16mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF8F2; }
+  .pag:last-child { page-break-after: auto; }
+  .peu { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7A8494; border-top: 1px solid #E3DCCD; padding-top: 2.5mm; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 18pt; margin: 0 0 1mm; font-weight: 800; }
+  h2 small { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2650F; margin-bottom: 1mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.2mm; font-weight: 700; }
+  p { margin: 0 0 2.2mm; }
+  .intro { font-size: 11pt; color: #41506A; margin-bottom: 5mm; }
+  ul, ol { margin: 0 0 2.2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+
+  .portada { background: linear-gradient(160deg, #24344A 0%, #1E2A3B 55%, #1A2533 100%); color: #F6EFE2; padding: 0; }
+  .portada .dalt { padding: 18mm 18mm 0; display: flex; gap: 8mm; align-items: center; }
+  .portada .dalt img { width: 30mm; height: 30mm; border-radius: 7mm; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .portada .marca { font-size: 11pt; letter-spacing: 4px; color: #FFA82E; font-weight: 700; }
+  .portada h1 { color: #F6EFE2; font-size: 34pt; margin-top: 2mm; }
+  .portada .sub { font-size: 14pt; color: #B9B2A5; margin: 0; }
+  .portada .lema { margin: 11mm 18mm 0; font-size: 14pt; line-height: 1.4; max-width: 160mm; }
+  .portada .lema b { color: #FFA82E; }
+  .pantalla { margin: 9mm 18mm 0; border-radius: 3mm; overflow: hidden; border: 1px solid #41506A; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .pantalla img { display: block; width: 100%; }
+  .instal { margin: 8mm 18mm 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .instal div { background: #27354A; border: 1px solid #41506A; border-radius: 3.5mm; padding: 4mm 4.5mm; font-size: 9pt; color: #B9B2A5; }
+  .instal b { display: block; color: #F6EFE2; font-size: 10.5pt; margin-bottom: 1mm; }
+  .instal code { color: #FFA82E; font-family: Consolas, monospace; font-size: 8.5pt; }
+
+  .fila { display: grid; grid-template-columns: 50mm 1fr; gap: 7mm; align-items: start; margin-bottom: 6mm; }
+  .fila.inv { grid-template-columns: 1fr 50mm; }
+  .mobil { border-radius: 4.5mm; border: 1.2mm solid #1E2A3B; overflow: hidden; background: #1E2A3B; box-shadow: 0 2mm 5mm rgba(30,42,59,.18); }
+  .mobil { position: relative; }
+  .mobil img { display: block; width: 100%; }
+  .mobil.r { aspect-ratio: 780 / 1500; }
+  .mobil.r.curt { aspect-ratio: 780 / 1150; }
+  .mobil.r.cf img { margin-top: -46%; }
+  .exemple { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) rotate(-14deg); background: #F2650F; color: #fff; font-weight: 800; font-size: 9pt; letter-spacing: 2px; padding: 1mm 4mm; border-radius: 1mm; }
+  .ample { border-radius: 2.5mm; overflow: hidden; border: 1px solid #C9C1B0; box-shadow: 0 2mm 5mm rgba(30,42,59,.15); margin-bottom: 4mm; }
+  .ample img { display: block; width: 100%; }
+  .caixa { background: #fff; border: 1px solid #E3DCCD; border-left: 1.5mm solid #FFA82E; border-radius: 2.5mm; padding: 3.2mm 4.5mm; margin-bottom: 3.5mm; }
+  .caixa.blau { border-left-color: #1E2A3B; }
+  .caixa h3 { font-size: 10.5pt; }
+  .caixa p:last-child, .caixa ul:last-child, .caixa ol:last-child { margin-bottom: 0; }
+  .dues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .tecla { display: inline-block; background: #1E2A3B; color: #F6EFE2; border-radius: 1.2mm; padding: 0 1.6mm; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .num { display: inline-flex; width: 6mm; height: 6mm; border-radius: 50%; background: linear-gradient(#FFA82E, #F2650F); color: #1E2A3B; font-weight: 800; align-items: center; justify-content: center; font-size: 9pt; margin-right: 1.5mm; }
+  table.rols { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 4mm; background: #fff; border-radius: 2.5mm; overflow: hidden; }
+  table.rols th, table.rols td { text-align: left; padding: 2.2mm 3mm; border-bottom: 1px solid #EDE5D5; vertical-align: top; }
+  table.rols th { background: #1E2A3B; color: #F6EFE2; font-weight: 700; }
+  .preg h3 { font-size: 10pt; margin-bottom: .6mm; }
+  .preg p { font-size: 9.3pt; color: #41506A; margin-bottom: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pag portada">
+  <div class="dalt">
+    <img src="../../icons/icon-512.png" alt="">
+    <div>
+      <div class="marca">XORIGUER</div>
+      <h1>Futbol</h1>
+      <p class="sub">Guía para la junta y la dirección del club</p>
+    </div>
+  </div>
+  <p class="lema">Todo el club en un solo programa: <b>equipos, jugadores, familias, cuotas, documentos y resultados</b>. Los entrenadores llevan su equipo desde la app Entrenador y todo llega solo aquí.</p>
+  <div class="pantalla"><img src="captures/@L@/j-inici-ordinador.png" alt=""></div>
+  <div class="instal">
+    <div><b>Windows</b>Instalador en <code>xoriguer.dev</code>, ficha «Xoriguer Futbol». La mejor opción para la secretaría.</div>
+    <div><b>Android</b>APK en <code>xoriguer.dev</code>. En el móvil sale con el nombre «Futbol».</div>
+    <div><b>Web</b><code>xoriguer.dev/xoriguer-futbol</code> desde cualquier navegador, también en el iPhone.</div>
+  </div>
+</section>
+
+<!-- 2 · POSAR EL CLUB EN MARXA -->
+<section class="pag">
+  <h2><small>Lo primero</small>Poner el club en marcha</h2>
+  <p class="intro">Lo hace una persona de la junta, una sola vez. Cuenta con una hora. Mejor desde el ordenador con la app de Windows.</p>
+  <div class="fila">
+    <div><div class="mobil r"><img src="captures/@L@/j-importa.png" alt=""></div></div>
+    <div>
+      <h3><span class="num">1</span>Los equipos y los jugadores, de la FCF</h3>
+      <p>En <span class="tecla">Club → Equipos → De la FCF</span>. En fcf.cat, abre la página del club y la de cada equipo y guárdalas con <b>Ctrl+S</b>. Después ábrelas todas a la vez en el programa. Se crean los equipos con los jugadores, el cuerpo técnico, la directiva, las equipaciones y los horarios.</p>
+      <p>La FCF solo publica los nombres. El dorsal, la fecha de nacimiento y el teléfono de la familia se añaden en la ficha de cada jugador (o llegan solos con las inscripciones en línea).</p>
+      <h3><span class="num">2</span>La ficha del club</h3>
+      <p>En <span class="tecla">Ajustes</span>: nombre, escudo, NIF, dirección, teléfono y correo. Salen en los recibos, en los mandatos y en la página de las familias.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3><span class="num">3</span>El servidor del club</h3>
+      <p>Para que la junta, los entrenadores y las familias trabajen juntos, el club necesita su servidor. <b>Es gratuito y es del club</b>: va en una cuenta de Cloudflare a nombre del club.</p>
+      <ol>
+        <li>Crea una cuenta gratuita en cloudflare.com con el <b>correo del club</b> (no el personal: las juntas cambian).</li>
+        <li>Crea un «token» siguiendo los pasos que salen en la pantalla.</li>
+        <li>En <span class="tecla">Ajustes → Crea el servidor del club</span> pega el token. El programa lo monta todo solo (desde la app de Windows o de Android, no desde la web).</li>
+        <li>Pon tu nombre, tu usuario y una contraseña. Eres el primer <b>administrador</b>.</li>
+      </ol>
+      <div class="caixa">
+        <h3>Nadie más puede leer los datos</h3>
+        <p>Todo se guarda cifrado. Ni Cloudflare ni Xoriguer pueden ver nombres, teléfonos ni IBAN.</p>
+      </div>
+    </div>
+    <div><div class="mobil r cf"><img src="captures/@L@/j-cloudflare.png" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Guía para la junta</span><span>2</span></div>
+</section>
+
+<!-- 3 · USUARIS I ENTRENADORS -->
+<section class="pag">
+  <h2><small>Quién entra</small>Usuarios, junta y entrenadores</h2>
+  <p class="intro">Cada persona con su usuario y su contraseña. Se gestionan en <span class="tecla">Ajustes → Usuarios</span> (solo los administradores).</p>
+  <table class="rols">
+    <tr><th style="width:28mm">Rol</th><th>Qué puede hacer</th><th style="width:44mm">Qué app usa</th></tr>
+    <tr><td><b>Administrador</b></td><td>Todo, y además crea usuarios, cambia contraseñas y hace las copias de seguridad.</td><td>Xoriguer Futbol</td></tr>
+    <tr><td><b>Junta</b></td><td>Ve y cambia todos los equipos, la tesorería, los documentos y las familias.</td><td>Xoriguer Futbol</td></tr>
+    <tr><td><b>Entrenador</b></td><td>Solo sus equipos: convocatorias, partidos, resultados, entrenamientos y estadísticas.</td><td>Xoriguer Entrenador (o Futbol)</td></tr>
+  </table>
+  <div class="fila">
+    <div><div class="mobil r curt"><img src="captures/@L@/j-qr.png" alt=""><span class="exemple">EJEMPLO</span></div></div>
+    <div>
+      <h3>Dar de alta a un entrenador</h3>
+      <ol>
+        <li><span class="tecla">Usuario nuevo</span>: nombre, usuario (p. ej. <i>joan.alevi</i>), rol <b>Entrenador</b> y los equipos que lleva.</li>
+        <li>Sale un <b>código QR</b> y la <b>contraseña</b>. El entrenador abre la app Entrenador, escanea el QR y escribe la contraseña.</li>
+        <li>Si no estáis juntos, envíale el enlace con <span class="tecla">Compartir</span> y la contraseña por otra vía (en persona o por teléfono).</li>
+      </ol>
+      <p>Para volver a ver el QR: abre el usuario y pulsa <span class="tecla">QR para la app</span>. Hay una guía aparte para los entrenadores.</p>
+      <div class="caixa blau">
+        <h3>Si un entrenador lo deja o pierde el móvil</h3>
+        <p>Abre su usuario, desmarca <b>Activo</b> y guarda. El móvil se bloquea y los datos del club se borran solos. Lo que había hecho sigue en el club.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Qué ven los entrenadores</h3>
+      <p>Ven el nombre, el dorsal, la fecha de nacimiento y la licencia de sus jugadores. <b>El correo, el sexo, el municipio, las tallas, los IBAN y los mandatos</b> van cifrados con una clave que solo tiene la junta: no llegan nunca a sus móviles.</p>
+      <p>El <b>contacto de la familia y la salud</b> (alergias, medicación) los ven por si hay una urgencia en el campo. Si el club lo prefiere, se puede quitar con una casilla en la misma página de Usuarios.</p>
+      <div class="caixa">
+        <h3>Tened dos administradores</h3>
+        <p>Las contraseñas no se pueden recuperar: si un administrador olvida la suya, otro le pone una nueva.</p>
+      </div>
+    </div>
+    <div><div class="mobil r curt"><img src="captures/@L@/j-usuaris.png" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Guía para la junta</span><span>3</span></div>
+</section>
+
+<!-- 4 · EL DIA A DIA -->
+<section class="pag">
+  <h2><small>Cada semana</small>El día a día del club</h2>
+  <p class="intro">El menú tiene cuatro partes: <b>Equipo</b> (lo que lleva cada entrenador), <b>Club</b> (equipos, documentos, instalaciones, equipaciones), <b>Gestión</b> (inscripciones y tesorería) y <b>Ajustes</b>.</p>
+  <div class="fila">
+    <div><div class="mobil r"><img src="captures/@L@/j-inici.png" alt=""></div></div>
+    <div>
+      <h3>Inicio: lo que hay que mirar</h3>
+      <ul>
+        <li><b>Resultados de la jornada:</b> los partidos de todos los equipos, con el marcador en directo de los que se están jugando. Los ponen los entrenadores desde el campo.</li>
+        <li><b>Qué hay que hacer:</b> partidos de la semana, conflictos de campo, familias que no han respondido, partidos jugados sin resultado, documentos y revisiones que caducan, el delegado de protección...</li>
+        <li><b>Últimos cambios:</b> quién ha cambiado qué y cuándo (un partido, una ficha, una cuota).</li>
+      </ul>
+      <h3>Equipos</h3>
+      <p>En <span class="tecla">Club → Equipos</span>: todos los equipos con el entrenador, los jugadores, los documentos pendientes, la posición en la clasificación y el próximo partido. Toca uno para abrirlo.</p>
+    </div>
+  </div>
+  <div class="dues">
+    <div>
+      <div class="caixa blau">
+        <h3>Resultados y actas de la FCF</h3>
+        <p>Si un entrenador no ha llevado el partido con la app, el resultado se puede poner a mano (<b>Goles y tarjetas</b>) o leer del <b>acta</b> de fcf.cat guardada con Ctrl+S: <span class="tecla">Club → Equipos → Actas</span>. Puedes abrir muchas a la vez.</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Calendario y clasificación</h3>
+        <p>Los partidos de la temporada salen del archivo <b>.ics</b> de la página de cada equipo en fcf.cat (puedes abrir muchos a la vez). La clasificación, de la página del grupo guardada con Ctrl+S.</p>
+      </div>
+    </div>
+    <div>
+      <div class="caixa">
+        <h3>Recordatorios automáticos</h3>
+        <p>En <span class="tecla">Ajustes → Recordatorios automáticos</span>. El servidor envía solo la convocatoria unos días antes si el entrenador no lo ha hecho, recuerda a las familias que no han respondido, avisa de las autorizaciones por firmar, de las cuotas y de las revisiones médicas, y envía a la junta un resumen cada lunes.</p>
+      </div>
+      <div class="caixa">
+        <h3>Instalaciones</h3>
+        <p>En <span class="tecla">Club → Instalaciones</span>: el cuadrante de campos y vestuarios para entrenamientos y partidos. Si a una hora hay más partidos en casa que campos, sale en «Qué hay que hacer» (uno de fútbol 7 ocupa medio campo, y en el «Lugar» del partido se puede elegir el campo).</p>
+      </div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Guía para la junta</span><span>4</span></div>
+</section>
+
+<!-- 5 · FAMÍLIES -->
+<section class="pag">
+  <h2><small>Las familias</small>Enlaces, comunicados e inscripciones</h2>
+  <p class="intro">Las familias no instalan nada ni tienen contraseña: cada una recibe un <b>enlace personal</b> que solo muestra a su hijo o hija.</p>
+  <div class="fila">
+    <div><div class="mobil r"><img src="captures/@L@/j-enllacos.png" alt=""></div></div>
+    <div>
+      <h3>Enlaces para las familias</h3>
+      <p>En <span class="tecla">Club → Equipos → Más → Enlaces de familias</span> se crean todos de una vez, con un botón de WhatsApp para cada uno. No los envíes al grupo: cada enlace es personal. Si hace falta, el acceso de una familia se quita desde la ficha del jugador.</p>
+      <h3>Qué ve la familia</h3>
+      <ul>
+        <li>Las convocatorias y los entrenamientos, y responde si va. También puede ofrecer o pedir coche.</li>
+        <li>El marcador en directo de los partidos.</li>
+        <li>Los comunicados del club y las autorizaciones, que puede firmar desde el móvil.</li>
+        <li>Las cuotas pagadas y pendientes, los documentos que faltan y el informe de final de temporada.</li>
+        <li>Si quiere, avisos en el móvil (elige cuáles).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Comunicados y autorizaciones</h3>
+      <p>Con <span class="tecla">Comunicado al club</span> (en Inicio) envías un aviso a todo el club o a un equipo. Hay plantillas para los más habituales. Marca «Pide una autorización firmada»: verás quién lo ha leído y quién la ha firmado, y las puedes imprimir.</p>
+      <h3>Inscripciones en línea</h3>
+      <p>En <span class="tecla">Gestión → Inscripciones → Inscripción nueva</span> se crea un formulario para la temporada, un campus o un torneo (con plazas y lista de espera). La familia lo rellena desde el móvil, y tú las aceptas todas de una vez: cada jugador va al equipo de su año.</p>
+      <div class="caixa blau">
+        <h3>Voluntarios</h3>
+        <p>En un partido o un entrenamiento puedes pedir ayuda (taquilla, bar, transporte) y las familias se apuntan desde su enlace.</p>
+      </div>
+    </div>
+    <div><div class="mobil r"><img src="captures/@L@/j-inscripcions.png" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Guía para la junta</span><span>5</span></div>
+</section>
+
+<!-- 6 · DINERS I PAPERS -->
+<section class="pag">
+  <h2><small>Gestión</small>Dinero y papeles</h2>
+  <p class="intro">La tesorería y los documentos solo los ve la junta.</p>
+  <div class="fila">
+    <div><div class="mobil r"><img src="captures/@L@/j-tresoreria.png" alt=""></div></div>
+    <div>
+      <h3>Tesorería</h3>
+      <ul>
+        <li><b>Cuotas:</b> cada equipo tiene las suyas (mensualidades, equipación, salidas). Se marca quién ha pagado, se hacen recibos y se recuerda a los que faltan.</li>
+        <li><b>Domiciliaciones (SEPA):</b> el IBAN de cada familia se pone en la ficha del jugador. Imprime los <b>mandatos</b> para que los firmen y haz una <span class="tecla">Remesa nueva</span>: el programa hace el archivo para subir al banco.</li>
+        <li><b>Cuentas:</b> ingresos y gastos por categorías y el presupuesto de la temporada.</li>
+        <li><b>Lotería de Navidad:</b> talonarios por familia, lo que han vendido y lo que han pagado.</li>
+      </ul>
+      <h3>Equipaciones</h3>
+      <p>En <span class="tecla">Club → Equipaciones</span>: el catálogo con las tallas, el pedido para el proveedor y quién ya la ha recibido.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Documentos de los jugadores</h3>
+      <p>En <span class="tecla">Club → Documentos</span>: licencia, revisión médica (con la fecha de caducidad), ficha firmada, DNI o libro de familia y autorización de imagen. Se ve de un vistazo qué falta en cada equipo. Si una familia no autoriza las fotos, el jugador no sale con foto en los informes.</p>
+      <h3>Protección de la infancia (LOPIVI)</h3>
+      <p>En <span class="tecla">Documentos → Personal y protección</span>: el delegado o delegada de protección, el protocolo y todo el personal con la fecha del certificado de delitos sexuales, la titulación y los primeros auxilios. Avisa cuando un certificado caduca. Las familias ven el contacto del delegado.</p>
+      <h3>Subvenciones y temporada nueva</h3>
+      <p>En <span class="tecla">Club → Equipos → Más</span>: el <b>Informe para subvenciones</b> (jugadores por sexo, edad y empadronados en el municipio) y <b>Pasar a la temporada nueva</b> (cada jugador sube al equipo que le toca y se guarda una copia de la temporada).</p>
+    </div>
+    <div><div class="mobil r"><img src="captures/@L@/j-documents.png" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Guía para la junta</span><span>6</span></div>
+</section>
+
+<!-- 7 · SEGURETAT -->
+<section class="pag">
+  <h2><small>Tranquilidad</small>Seguridad, copias y preguntas</h2>
+  <p class="intro">El club tiene datos de menores. El programa está hecho para que estén protegidos, pero también depende de cómo lo usemos.</p>
+  <div class="fila">
+    <div><div class="mobil r"><img src="captures/@L@/j-copies.png" alt=""></div></div>
+    <div>
+      <div class="caixa blau">
+        <h3>Dónde están los datos</h3>
+        <ul>
+          <li>En el <b>servidor del club</b>, en la cuenta de Cloudflare del club, siempre <b>cifrados</b>. Ni Cloudflare ni Xoriguer los pueden leer.</li>
+          <li>En cada aparato solo está lo que esa persona puede ver. Los datos bancarios y privados de las familias solo están en los aparatos de la junta.</li>
+        </ul>
+      </div>
+      <div class="caixa">
+        <h3>Copias de seguridad</h3>
+        <p>El servidor hace una cada día, solo. En <span class="tecla">Ajustes → Copias de seguridad</span> (administradores) se puede hacer una al momento o volver a una anterior. Además, <span class="tecla">Ajustes → Copia de seguridad</span> descarga un archivo con todo el club en el ordenador, cifrado con una contraseña que eliges tú.</p>
+      </div>
+      <div class="caixa">
+        <h3>Buenas prácticas</h3>
+        <ul>
+          <li>Una contraseña por persona; nunca usuarios compartidos.</li>
+          <li>Cuando alguien deja la junta o un equipo, desactivad su usuario el mismo día.</li>
+          <li>Usad el correo del club para la cuenta de Cloudflare, y guardad su contraseña en un lugar seguro.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="dues preg">
+    <div>
+      <h3>¿Tenemos que sincronizar algo?</h3>
+      <p>No. Se hace solo cada medio minuto, al guardar y al volver al programa. Sin internet se trabaja igual y se envía cuando vuelve la conexión.</p>
+      <h3>Dos personas cambian lo mismo a la vez.</h3>
+      <p>Cada ficha, partido o cuota va por separado, así que rara vez chocan. Si pasa, se queda el último cambio; lo veréis en «Últimos cambios».</p>
+      <h3>¿Cómo se actualiza?</h3>
+      <p>Solo: al abrir el programa avisa si hay versión nueva. De vez en cuando también hay que actualizar el servidor del club; se lo dice al administrador y se hace con el mismo token.</p>
+    </div>
+    <div>
+      <h3>Un entrenador no ve a un jugador.</h3>
+      <p>Mirad que el jugador esté en su equipo y que el usuario del entrenador tenga el equipo marcado en <span class="tecla">Usuarios</span>.</p>
+      <h3>Una familia dice que no le funciona el enlace.</h3>
+      <p>Abrid la ficha del jugador → <b>Acceso de la familia</b>: quitad el acceso y cread un enlace nuevo.</p>
+      <h3>¿Podemos usarlo sin servidor?</h3>
+      <p>Sí, pero todo queda en un solo aparato: sin entrenadores conectados, familias ni copias en la nube. Para un club, recomendamos el servidor.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · xoriguer.dev</span><span>7</span></div>
+</section>
+</body>
+</html>

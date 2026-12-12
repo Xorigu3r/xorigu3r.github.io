@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<!-- CSP: només el codi del joc; Firebase (SDK de gstatic amb versió fixa i la BD de la Botifarra) per al mode online; Viquidiccionari/Wikcionario per a les definicions -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/10.12.2/ https://*.europe-west1.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.europe-west1.firebasedatabase.app wss://*.europe-west1.firebasedatabase.app https://ca.wiktionary.org https://es.wiktionary.org; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Paraules · Xoriguer</title>
+<link rel="icon" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1E2A3B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+:root{
+  --gold:#f7931e; --cream:#faf4e8; --bg:#1E2A3B;
+  --ui:#27354A; --ui2:#31405A; --ui3:#41506A; --txt:#f3ece2; --mut:#B9B2A5;
+  --rt:clamp(34px,min(12vw,7.4vh),56px);
+  --feltre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --spot:radial-gradient(ellipse 52% 42% at 50% 45%,rgba(255,236,190,.26) 0%,rgba(255,236,190,.10) 40%,rgba(255,236,190,0) 70%);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh;background:radial-gradient(ellipse at 50% 40%,#2E3F57 0%,#1A2533 70%);user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- Capçalera ---------- */
+header{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1A2533;border-bottom:2px solid var(--gold);flex:none;padding-top:max(6px,env(safe-area-inset-top))}
+header img{width:32px;height:32px;border-radius:7px}
+header .ttl{font-family:var(--xm-titol);font-weight:800;font-style:normal;font-size:19px;letter-spacing:.5px;color:var(--cream)}
+header .ttl small{display:block;font-family:var(--xm-text);font-style:normal;font-weight:700;font-size:9px;letter-spacing:3px;color:var(--gold);margin-top:-3px}
+.tools{display:flex;gap:4px;margin-left:auto}
+.tools button{background:#27354A;border:1px solid #41506A;border-radius:8px;width:36px;height:36px;font-size:17px;display:grid;place-items:center}
+.tools button:hover{border-color:var(--gold)}
+.tools button.on{border-color:var(--gold);background:#3a2410}
+
+/* ---------- Tapet i tauler ---------- */
+#table{position:relative;flex:1;min-height:0;margin:6px 6px 0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:inset 0 0 0 3px #3a2412,inset 0 0 0 7px #5b3a1e,inset 0 0 40px rgba(0,0,0,.6),0 6px 20px rgba(0,0,0,.6)}
+#table::before{content:"";position:absolute;inset:0;background:var(--feltre);opacity:.55;pointer-events:none;mix-blend-mode:multiply}
+body[data-tapet=verd] #table{background:var(--spot),radial-gradient(ellipse at 50% 45%,#23864d,#14603a 55%,#0b3d24)}
+body[data-tapet=blau] #table{background:var(--spot),radial-gradient(ellipse at 50% 45%,#2a6aa8,#1b4b7d 55%,#0f2c4d)}
+body[data-tapet=vermell] #table{background:var(--spot),radial-gradient(ellipse at 50% 45%,#a33232,#7a1f22 55%,#4a1013)}
+/* taula de fusta (img/fusta.jpg, de empaquetar/fusta.py), amb el mateix focus de llum càlida */
+body[data-tapet=fusta] #table{background:var(--spot),radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(20,10,4,.45) 100%),url(img/fusta.jpg) center/cover;
+  box-shadow:inset 0 0 0 3px #2a180b,inset 0 0 0 6px #4a2e17,inset 0 0 30px rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.6)}
+body[data-tapet=fusta] #table::before{display:none}
+#players{position:relative;z-index:3;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px 4px;flex:none}
+.pc{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:2px 10px;display:flex;align-items:center;gap:7px;font-size:13px;font-variant-numeric:tabular-nums}
+.pc b{font-size:17px;color:var(--cream)}
+.pc .nm{font-weight:600;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .nm i{font-style:normal;color:var(--mut);font-weight:400;font-size:11px;margin-left:3px}
+.pc.me b{color:var(--gold)}
+.pc.turn{border-color:var(--gold);color:#fff;animation:glow 1.2s ease-in-out infinite alternate}
+.pc.bag{color:var(--mut);background:rgba(0,0,0,.35)}
+@keyframes glow{from{box-shadow:0 0 0 rgba(247,147,30,0)}to{box-shadow:0 0 14px rgba(247,147,30,.9)}}
+#bwrap{position:relative;z-index:2;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 10px 10px}
+#bwrap.zoom{overflow:auto;display:block;padding:8px}
+#deco{display:none}
+/* Tauler gris pedra clar, amb el falcó en colors al mig (mateixa intensitat que a la Botifarra i el Dòmino;
+   amb un contorn fosc perquè el cap blanc es vegi sobre el gris, com sobre el marbre del Dòmino) */
+#board{position:relative;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);gap:1px;padding:3px;border-radius:9px;flex:none;margin:auto;
+  background:linear-gradient(160deg,#ddd8cf,#cbc5ba 60%,#bfb8ac);
+  box-shadow:0 0 0 2px #6d5a45,0 0 0 4px #3a2a1b,0 10px 26px rgba(0,0,0,.55)}
+#board::before{content:"";position:absolute;inset:6%;pointer-events:none;background:url(img/deco.png) center/contain no-repeat;opacity:.85;
+  filter:saturate(1.25) drop-shadow(0 0 1px rgba(70,45,20,.9)) drop-shadow(0 0 1px rgba(70,45,20,.6)) drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.cell{position:relative;border-radius:14%;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(90,75,60,.16);display:grid;place-items:center;overflow:visible;
+  font:800 calc(var(--cs)*.27)/1 "Segoe UI",system-ui,sans-serif;color:rgba(255,255,255,.95);letter-spacing:-.3px}
+.cell.p1{background:rgba(56,160,150,.88)} .cell.p2{background:rgba(42,100,190,.90)}
+.cell.p3{background:rgba(196,66,98,.90)} .cell.p4{background:rgba(230,112,36,.95)}
+.cell.cen{font-size:calc(var(--cs)*.62);color:#fff3d6}
+.cell.sel{outline:2px solid var(--gold);outline-offset:-1px}
+#board.drop .cell:not(:has(.tl)):hover{outline:2px dashed var(--cream);outline-offset:-2px}
+
+/* ---------- Fitxes ---------- */
+.tl{--sz:var(--cs);position:absolute;inset:0;border-radius:14%;display:grid;place-items:center;color:#2b1d12;
+  background:linear-gradient(145deg,#fffaf0,#efe3cb 70%,#e2d2b3);box-shadow:inset 0 -2px 0 rgba(90,60,30,.28),inset 0 1px 0 #fff,0 0 0 1px rgba(70,48,26,.45),0 2px 3px rgba(0,0,0,.45);
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;touch-action:none}
+.tl .lt{font-size:calc(var(--sz)*.62);line-height:1;margin-top:-6%}
+.tl .lt.dg{font-size:calc(var(--sz)*.36);letter-spacing:-.04em}
+.tl .pt{position:absolute;right:9%;bottom:5%;font:700 calc(var(--sz)*.25)/1 "Segoe UI",system-ui,sans-serif;color:#6b4a2a}
+.tl.bl .lt{color:#c4661a}
+.tl.pend{background:linear-gradient(145deg,#fff6d8,#f6d796);box-shadow:0 0 0 2px var(--gold),0 2px 5px rgba(0,0,0,.5);cursor:grab;z-index:2}
+.tl.last{background:linear-gradient(145deg,#fffdf4,#f3e5c4 70%,#e8cf9f);box-shadow:inset 0 0 0 2px rgba(247,147,30,.9),0 0 0 1px rgba(70,48,26,.45),0 2px 3px rgba(0,0,0,.45)}
+.tl.new{animation:drop .45s ease-out}
+@keyframes drop{0%{opacity:0;transform:scale(1.6)}70%{opacity:1;transform:scale(.94)}100%{transform:scale(1)}}
+.tl.hint{box-shadow:0 0 0 2px #7cf,0 0 10px #7cf}
+.tl.ghost{position:fixed;z-index:50;pointer-events:none;inset:auto;width:var(--sz);height:var(--sz);transform:translate(-50%,-70%) scale(1.15);opacity:.95;box-shadow:0 8px 18px rgba(0,0,0,.6)}
+#badge{position:absolute;z-index:4;pointer-events:none;background:var(--gold);color:#1a1006;font:800 13px/1 "Segoe UI",system-ui,sans-serif;border-radius:10px;padding:3px 6px;box-shadow:0 2px 6px rgba(0,0,0,.5);transform:translate(-30%,-60%);display:none}
+#badge.bad{background:#6b5f55;color:#fff}
+
+/* ---------- Faristol ---------- */
+#me{flex:none;padding:6px 8px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px}
+#status{font-size:14px;color:var(--cream);min-height:19px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#status.err{color:#ffb08f}
+#rack{display:flex;gap:5px;justify-content:center;padding:6px 10px 8px;border-radius:12px;min-height:calc(var(--rt) + 16px);min-width:min(92vw,calc(var(--rt)*7 + 66px));
+  background:linear-gradient(#6b4423,#4a2d15);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.6)}
+.slot{position:relative;width:var(--rt);height:var(--rt);flex:none;transition:transform .15s}
+.slot .tl{--sz:var(--rt);cursor:pointer}
+.slot.sel{transform:translateY(-8px)} .slot.sel .tl{box-shadow:0 0 0 2px var(--gold),0 0 12px rgba(247,147,30,.8)}
+.slot.used{visibility:hidden}
+#ctrl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#ctrl .btn{padding:7px 12px;font-size:14px}
+#ctrl .btn.pri{min-width:110px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{translate:-6px}50%{translate:6px}75%{translate:-3px}}
+
+/* ---------- Finestres ---------- */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+#modal.on{display:flex}
+.box{background:var(--ui);border:1px solid #41506A;border-top:3px solid var(--gold);border-radius:14px;max-width:560px;width:100%;max-height:92dvh;overflow:auto;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.7);user-select:text}
+.box h2{margin:0 0 10px;color:var(--gold);font-size:20px}
+.box h3{margin:14px 0 6px;color:var(--gold);font-size:16px}
+.box .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.btn{background:var(--ui3);border:1px solid #4E5F7A;border-radius:10px;padding:8px 16px;font-weight:600}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#1a1006}
+.btn:hover{filter:brightness(1.1)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{background:var(--ui2);border:1px solid #41506A;border-radius:8px;padding:5px 10px;font-size:13px}
+.seg button.on{background:var(--gold);color:#1a1006;border-color:var(--gold);font-weight:700}
+.opt{display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:8px 10px;align-items:center;margin:8px 0}
+.opt label{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:4px;margin-bottom:8px;border-bottom:1px solid #41506A;flex-wrap:wrap}
+.tabs button{background:none;border:none;padding:6px 10px;color:var(--mut);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold)}
+table.h{width:100%;border-collapse:collapse;font-size:14px}
+table.h td,table.h th{padding:4px 6px;border-bottom:1px solid #3e342b;text-align:center}
+table.h th{color:var(--mut);font-weight:600}
+table.h td.w{text-align:left;font-weight:600;letter-spacing:.5px}
+.codebig{font-size:42px;font-weight:900;letter-spacing:10px;text-align:center;color:var(--gold);margin:2px 0 6px}
+input:not([type]),input[type=text]{background:var(--ui2);border:1px solid #4E5F7A;border-radius:8px;color:var(--txt);padding:8px 10px;font:inherit;width:100%}
+input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.err{color:#ff9c7a;min-height:1.2em;margin:6px 0 0;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+.big{font-size:22px;font-weight:800;color:var(--cream);text-align:center;margin:4px 0}
+.mutd{color:var(--mut);font-size:13px}
+.wd{cursor:pointer;border-bottom:1px dotted currentColor}
+.wd:hover{color:var(--gold)}
+#status .wd{font-weight:700}
+.def h3{margin:12px 0 2px;font-size:18px}
+.def .pos{margin:6px 0 2px;color:var(--gold);font-style:italic;font-size:14px}
+.def ol{margin:2px 0 6px;padding-left:22px} .def li{margin:3px 0}
+.def .dlinks{font-size:13px;color:var(--mut);margin:6px 0 4px} .def a{color:var(--gold)}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.letters .slot{--rt:48px;width:48px;height:48px;cursor:pointer}
+.xch{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.xch .slot{--rt:46px;cursor:pointer;opacity:.55}
+.xch .slot.on{opacity:1;transform:translateY(-6px)} .xch .slot.on .tl{box-shadow:0 0 0 2px var(--gold)}
+.rooms{display:grid;gap:6px;margin:6px 0}
+.rooms .rm{display:flex;align-items:center;gap:8px;background:var(--ui2);border-radius:8px;padding:6px 8px}
+.rooms .rm b{letter-spacing:2px;color:var(--gold)}
+.rooms .rm .inf{flex:1;font-size:13px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rooms .rm .inf.go{color:var(--cream);font-weight:700}
+.rooms .rm .btn{padding:4px 10px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:4px}
+
+/* ---------- Pantalla d'inici ---------- */
+#start{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:radial-gradient(ellipse at 50% 35%,#2E3F57 0%,#1A2533 70%);overflow:auto}
+#start.off{display:none}
+#start img.logo{width:min(70vw,40vh,340px);border-radius:16px}
+#start .menu{display:flex;flex-direction:column;gap:8px;width:min(320px,90vw)}
+#start .menu .btn{padding:12px;font-size:16px}
+#start .cr{font-size:11px;color:var(--mut);text-align:center;max-width:420px}
+#start .box{max-width:420px}
+
+@media (max-width:560px){
+  header .ttl{display:none}
+  .tools button{width:34px;height:34px;font-size:15px}
+  #ctrl .btn{padding:6px 9px;font-size:13px}
+  #ctrl .btn.pri{min-width:92px}
+  .pc{padding:1px 7px;font-size:12px} .pc b{font-size:15px}
+  #bwrap{padding:2px 4px 6px}
+}
+</style>
+<link rel="stylesheet" href="marca/marca.css">
+</head>
+<body data-tapet="verd">
+
+<header>
+  <img src="img/icona.png" alt="">
+  <div class="ttl"><span class="xm-cursiva">Paraules</span><small>XORIGUER</small></div>
+  <div class="tools">
+    <button id="bZoom" data-tt="Ampliar el tauler" title="Ampliar el tauler">🔍</button>
+    <button id="bHist" data-tt="Jugades" title="Jugades">📜</button>
+    <button id="bRules" data-tt="Regles" title="Regles">❓</button>
+    <button id="bOpt" data-tt="Opcions" title="Opcions">⚙</button>
+    <button id="bMenu" data-tt="Menú" title="Menú">☰</button>
+  </div>
+</header>
+
+<div id="table">
+  <div id="deco"><img src="img/deco.png" alt=""></div>
+  <div id="players"></div>
+  <div id="bwrap"><div id="board"></div><div id="badge"></div></div>
+</div>
+
+<div id="me">
+  <div id="status"></div>
+  <div id="rack"></div>
+  <div id="ctrl">
+    <button class="btn" id="cShuffle" data-tt="Barrejar" title="Barrejar">🔀</button>
+    <button class="btn" id="cHint" data-tt="Pista" title="Pista">💡</button>
+    <button class="btn" id="cSwap"><span data-t="Canviar">Canviar</span></button>
+    <button class="btn" id="cPass"><span data-t="Passar">Passar</span></button>
+    <button class="btn" id="cRecall" data-tt="Recollir les fitxes" title="Recollir les fitxes">↩</button>
+    <button class="btn pri" id="cPlay"></button>
+  </div>
+</div>
+
+<div id="start"></div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+
+<script src="motor.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ca">
+<!-- Plantilla de la guia (eines/guies). Les captures surten de captures.mjs; el PDF, de fes.mjs. -->
+<head>
+<meta charset="utf-8">
+<title>Xoriguer Entrenador · Guia per als entrenadors</title>
+<script src="../../vendor/qrcode.js"></script>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1E2A3B; font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pag { width: 210mm; height: 297mm; padding: 16mm 16mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF8F2; }
+  .pag:last-child { page-break-after: auto; }
+  .peu { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7A8494; border-top: 1px solid #E3DCCD; padding-top: 2.5mm; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 18pt; margin: 0 0 1mm; font-weight: 800; }
+  h2 small { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2650F; margin-bottom: 1mm; }
+  h3 { font-size: 12pt; margin: 0 0 1.5mm; font-weight: 700; }
+  p { margin: 0 0 2.5mm; }
+  .intro { font-size: 11.5pt; color: #41506A; margin-bottom: 6mm; }
+  .taronja { color: #F2650F; }
+
+  /* portada */
+  .portada { background: linear-gradient(160deg, #24344A 0%, #1E2A3B 55%, #1A2533 100%); color: #F6EFE2; padding: 0; }
+  .portada .dalt { padding: 20mm 18mm 0; display: flex; gap: 8mm; align-items: center; }
+  .portada .dalt img { width: 34mm; height: 34mm; border-radius: 8mm; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .portada .marca { font-size: 11pt; letter-spacing: 4px; color: #FFA82E; font-weight: 700; }
+  .portada h1 { color: #F6EFE2; font-size: 36pt; margin-top: 2mm; }
+  .portada .sub { font-size: 14pt; color: #B9B2A5; margin: 0; }
+  .portada .lema { margin: 22mm 18mm 0; font-size: 15pt; line-height: 1.4; color: #F6EFE2; max-width: 150mm; }
+  .portada .lema b { color: #FFA82E; }
+  .avantatges { margin: 14mm 18mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .avantatges div { background: #27354A; border: 1px solid #41506A; border-radius: 4mm; padding: 6mm 6mm; font-size: 10pt; color: #B9B2A5; }
+  .avantatges b { display: block; color: #F6EFE2; font-size: 11pt; margin-bottom: 1mm; }
+  .baixa { margin: 16mm 18mm 0; background: #F6EFE2; color: #1E2A3B; border-radius: 5mm; padding: 6mm; display: flex; gap: 6mm; align-items: center; }
+  .baixa .qr { width: 34mm; height: 34mm; flex: none; }
+  .baixa .qr svg { width: 100%; height: 100%; }
+  .baixa h3 { font-size: 13pt; }
+  .baixa p { font-size: 9.5pt; margin: 0 0 1.5mm; color: #41506A; }
+  .baixa code { font-family: Consolas, monospace; font-size: 9pt; color: #1E2A3B; background: #EDE5D5; padding: .3mm 1.5mm; border-radius: 1mm; }
+
+  /* passos */
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 4mm; }
+  .pas { display: flex; flex-direction: column; }
+  .pas .num { width: 8mm; height: 8mm; border-radius: 50%; background: linear-gradient(#FFA82E, #F2650F); color: #1E2A3B; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 2mm; }
+  .pas p { font-size: 9.5pt; color: #41506A; min-height: 18mm; }
+  .mobil { border-radius: 4.5mm; border: 1.2mm solid #1E2A3B; overflow: hidden; background: #1E2A3B; box-shadow: 0 2mm 5mm rgba(30,42,59,.18); position: relative; }
+  .mobil img { display: block; width: 100%; }
+  .mobil.retall img { height: 100%; object-fit: cover; object-position: top; }
+  .mobil .exemple { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%) rotate(-14deg); background: #F2650F; color: #fff; font-weight: 800; font-size: 9pt; letter-spacing: 2px; padding: 1mm 4mm; border-radius: 1mm; }
+  .peu-img { font-size: 8.5pt; color: #7A8494; margin-top: 1.5mm; text-align: center; }
+
+  .fila { display: grid; grid-template-columns: 52mm 1fr; gap: 8mm; align-items: start; margin-bottom: 7mm; }
+  .fila.inv { grid-template-columns: 1fr 52mm; }
+  ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  .caixa { background: #fff; border: 1px solid #E3DCCD; border-left: 1.5mm solid #FFA82E; border-radius: 2.5mm; padding: 3.5mm 4.5mm; margin-bottom: 4mm; }
+  .caixa.blau { border-left-color: #1E2A3B; }
+  .caixa h3 { font-size: 11pt; }
+  .caixa p:last-child, .caixa ul:last-child { margin-bottom: 0; }
+  .dues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .tecla { display: inline-block; background: #1E2A3B; color: #F6EFE2; border-radius: 1.2mm; padding: 0 1.8mm; font-size: 9pt; font-weight: 600; white-space: nowrap; }
+  .preg h3 { font-size: 10.5pt; margin-bottom: .8mm; }
+  .preg p { font-size: 9.5pt; color: #41506A; margin-bottom: 3.5mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pag portada">
+  <div class="dalt">
+    <img src="../../icons/entrenador-512.png" alt="">
+    <div>
+      <div class="marca">XORIGUER</div>
+      <h1>Entrenador</h1>
+      <p class="sub">Guia per als entrenadors del club</p>
+    </div>
+  </div>
+  <p class="lema">L'app per portar <b>el teu equip</b> des del mòbil: convocatòries, partit en directe, resultats i entrenaments. Tot el que fas <b>arriba sol al club</b>.</p>
+  <div class="avantatges">
+    <div><b>Només el teu equip</b>Veus els teus jugadors, el teu calendari i les teves estadístiques. Res més.</div>
+    <div><b>Partit en directe</b>Minuts de cada jugador, canvis, gols i targetes. El club veu el marcador al moment.</div>
+    <div><b>Funciona sense cobertura</b>Al camp sense senyal ho desa al mòbil i ho envia quan torna la cobertura.</div>
+    <div><b>Dades protegides</b>Tot va xifrat. Les dades privades de les famílies només les té la junta.</div>
+  </div>
+  <div class="baixa">
+    <div class="qr" id="qr-apk"></div>
+    <div>
+      <h3>Instal·la-la</h3>
+      <p><b>Android:</b> escaneja aquest codi amb la càmera, o descarrega-la de <code>xoriguer.dev</code> (fitxa «Xoriguer Entrenador»). Al mòbil surt amb el nom <b>Entrenador</b>.</p>
+      <p><b>iPhone o ordinador:</b> obre <code>xoriguer.dev/xoriguer-futbol/entrenador</code> al navegador i afegeix-la a la pantalla d'inici.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · POSAR-LA EN MARXA -->
+<section class="pag">
+  <h2><small>Primer pas</small>Vincula el mòbil amb el club</h2>
+  <p class="intro">Ho fas un sol cop. Necessites el <b>codi QR</b> i la <b>contrasenya</b> que et donarà la junta del club.</p>
+  <div class="passos">
+    <div class="pas">
+      <div class="num">1</div>
+      <h3>Obre l'app</h3>
+      <p>Surt la pantalla per vincular. Prem <span class="tecla">Escaneja el QR</span>.</p>
+      <div class="mobil"><img src="captures/@L@/e-vincula.png" alt=""></div>
+    </div>
+    <div class="pas">
+      <div class="num">2</div>
+      <h3>Escaneja el QR de la junta</h3>
+      <p>La junta te'l mostra des de la seva app. Si no sou junts, t'envia un enllaç: prem <span class="tecla">Enganxa l'enllaç</span>.</p>
+      <div class="mobil"><img src="captures/@L@/j-qr.png" alt=""><span class="exemple">EXEMPLE</span></div>
+    </div>
+    <div class="pas">
+      <div class="num">3</div>
+      <h3>Escriu la contrasenya</h3>
+      <p>I ja hi ets: veuràs el calendari del teu equip. Si portes més d'un equip, tria'l a dalt.</p>
+      <div class="mobil"><img src="captures/@L@/e-calendari.png" alt=""></div>
+    </div>
+  </div>
+  <div class="caixa" style="margin-top:7mm">
+    <h3>La contrasenya és personal</h3>
+    <p>No la comparteixis. Si l'oblides, demana a la junta que te'n posi una de nova. Després la pots canviar a <span class="tecla">Més → Ajustos → Canvia la contrasenya</span>.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · Guia per als entrenadors</span><span>2</span></div>
+</section>
+
+<!-- 3 · DIA DE PARTIT -->
+<section class="pag">
+  <h2><small>Cada setmana</small>Convocatòria i partit</h2>
+  <p class="intro">El menú de baix té el que fas servir més: <b>Partit</b>, <b>Calendari</b>, <b>Plantilla</b> i <b>Estadístiques</b>. A <b>Més</b> hi ha la classificació, els entrenaments i els ajustos.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/e-partit-nou.png" alt=""></div></div>
+    <div>
+      <h3>1. Crea el partit i convoca</h3>
+      <ul>
+        <li>A <span class="tecla">Calendari</span> prem <span class="tecla">+ Partit</span>: rival, dia, hora i lloc. Si el club té el calendari de la FCF, els partits ja hi són.</li>
+        <li>Obre el partit i marca els <b>convocats</b>. Els lesionats i sancionats ja surten a part.</li>
+        <li>Comparteix la convocatòria amb les famílies (WhatsApp). Si el club té l'accés de famílies activat, elles responen si hi van i tu ho veus al moment. Si jugueu a fora, la convocatòria porta l'enllaç de Google Maps del camp.</li>
+      </ul>
+      <h3>2. Abans de començar</h3>
+      <ul>
+        <li>A <span class="tecla">Partit</span> prem <span class="tecla">Comença el partit</span> i tria l'onze inicial.</li>
+        <li>Si vols, fes el <b>pla de rotació</b>: l'app reparteix els minuts i t'avisa quan toca cada canvi.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>3. Durant el partit</h3>
+      <ul>
+        <li><span class="tecla">Xiulet inicial</span> engega el rellotge. Cada jugador suma els seus minuts.</li>
+        <li><b>Canvis:</b> toca un jugador del camp i després un de la banqueta.</li>
+        <li><span class="tecla">Gol nostre</span>, <span class="tecla">Gol rival</span> i <span class="tecla">Targeta</span>: tria qui ha estat.</li>
+        <li><span class="tecla">Fi de la part</span> i, al final, <span class="tecla">Final del partit</span>. El resultat i les estadístiques es desen sols.</li>
+      </ul>
+      <div class="caixa blau">
+        <h3>El club ho veu en directe</h3>
+        <p>A la pantalla d'inici del club surt el marcador del teu partit «En directe». No cal que truquis ningú per dir el resultat.</p>
+      </div>
+      <div class="caixa">
+        <h3>Si se t'acaba la bateria</h3>
+        <p>Un altre mòbil amb l'app Entrenador i un usuari d'aquest equip (un segon entrenador, per exemple) pot continuar el partit des d'on l'has deixat, amb el botó «Porta'l des d'aquí». La junta només el segueix.</p>
+      </div>
+    </div>
+    <div><div class="mobil"><img src="captures/@L@/e-partit.png" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · Guia per als entrenadors</span><span>3</span></div>
+</section>
+
+<!-- 4 · L'EQUIP -->
+<section class="pag">
+  <h2><small>El teu equip</small>Plantilla, entrenaments i números</h2>
+  <p class="intro">Tot el que hi apuntes es guarda a l'historial del jugador i surt a les estadístiques i als informes de final de temporada.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/e-fitxa.png" alt=""></div></div>
+    <div>
+      <h3>Plantilla i fitxa del jugador</h3>
+      <ul>
+        <li>Toca un jugador per veure'n els partits, els minuts, els gols i les assistències.</li>
+        <li>Pots canviar-ne el <b>dorsal</b>, la <b>posició</b>, la <b>foto</b> i si està <b>lesionat o sancionat</b> (i fins quan). Si està de baixa, surt sol de les convocatòries.</li>
+        <li><b>Altes, baixes i dades de la família</b> les porta el club. Si en falta algun o hi ha una dada malament, digues-ho a la junta.</li>
+        <li><span class="tecla">Avaluació</span> i <span class="tecla">Informe</span>: valoració del jugador i informe per a la família.</li>
+      </ul>
+      <div class="caixa">
+        <h3>Telèfon i salut</h3>
+        <p>Si el club ho permet, a la fitxa hi veus el contacte de la família i les al·lèrgies o la medicació, per si hi ha una urgència al camp. Només es poden mirar.</p>
+      </div>
+    </div>
+  </div>
+  <div class="tres">
+    <div class="caixa blau">
+      <h3>Entrenaments</h3>
+      <p>A <span class="tecla">Més → Entrenaments</span> marca qui ha vingut i prepara la sessió amb els exercicis del club.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Estadístiques</h3>
+      <p>Golejadors, assistències, minuts i assistència als entrenaments. Ordena la taula tocant cada columna. Mira tota la temporada o els darrers partits.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Classificació</h3>
+      <p>A <span class="tecla">Més → Classificació</span> hi ha la taula del grup, els golejadors i el balanç del teu equip.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · Guia per als entrenadors</span><span>4</span></div>
+</section>
+
+<!-- 5 · SEGURETAT I PREGUNTES -->
+<section class="pag">
+  <h2><small>Tranquil·litat</small>Seguretat i preguntes</h2>
+  <p class="intro">Al mòbil hi tens dades de nens i nenes. L'app les protegeix, però també depèn de tu.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/e-pin.png" alt=""></div><div class="peu-img">El PIN, en obrir l'app</div></div>
+    <div>
+      <div class="caixa">
+        <h3>Posa-hi un PIN</h3>
+        <p>A <span class="tecla">Més → Ajustos → Posa un PIN</span> (de 4 a 8 xifres). L'app el demana en obrir-la i en tornar-hi després de 5 minuts. Si l'oblides, prem «He oblidat el PIN»: es desvincula el mòbil i el tornes a vincular amb el QR.</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Què hi ha i què no hi ha al teu mòbil</h3>
+        <ul>
+          <li><b>Hi ha:</b> els teus equips, els partits, els entrenaments i les dades esportives dels jugadors.</li>
+          <li><b>No hi ha:</b> els altres equips, les quotes, els comptes del club, els IBAN ni el correu, l'adreça o les talles de les famílies. Van xifrats amb una clau que només té la junta.</li>
+        </ul>
+      </div>
+      <div class="caixa">
+        <h3>Si perds el mòbil o deixes l'equip</h3>
+        <p>Avisa la junta: desactivarà el teu usuari i les dades del club s'esborraran soles del mòbil quan l'app es connecti. El que has fet continua al club.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dues preg">
+    <div>
+      <h3>He de sincronitzar?</h3>
+      <p>No. Es fa sol cada mig minut, en desar i en tornar a l'app. Si vols, a <span class="tecla">Més → Ajustos → Sincronitza ara</span>.</p>
+      <h3>Al camp no hi ha cobertura.</h3>
+      <p>Cap problema: porta el partit igualment. Tot s'envia quan el mòbil torna a tenir senyal.</p>
+      <h3>Canvio de mòbil.</h3>
+      <p>Al vell, <span class="tecla">Ajustos → Desvincula aquest mòbil</span>. Al nou, instal·la l'app i demana el QR a la junta.</p>
+    </div>
+    <div>
+      <h3>Dos entrenadors del mateix equip?</h3>
+      <p>Cadascú amb el seu usuari. Tots dos ho veuen tot, però el partit en directe el porta un sol mòbil.</p>
+      <h3>Falta un jugador o hi ha una dada malament.</h3>
+      <p>Les altes, les baixes i les dades de les famílies les porta el club: digues-ho a la junta.</p>
+      <h3>Soc de la junta.</h3>
+      <p>Aquesta app és només per a entrenadors. La junta fa servir <b>Xoriguer Futbol</b>, que ho té tot.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · xoriguer.dev</span><span>5</span></div>
+</section>
+
+<script>
+  const q = qrcode(0, 'M'); q.addData('https://xoriguer.dev/baixades/XoriguerEntrenador.apk'); q.make();
+  document.getElementById('qr-apk').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+</script>
+</body>
+</html>

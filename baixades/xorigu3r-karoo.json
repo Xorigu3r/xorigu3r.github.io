@@ -1,0 +1,14 @@
+{
+  "label": "Xorigu3r",
+  "packageName": "cat.xoriguer.xorigu3r",
+  "iconUrl": "https://xoriguer.dev/xorigu3r/icona.png",
+  "latestApkUrl": "https://xoriguer.dev/baixades/Xorigu3r-Karoo.apk",
+  "latestVersion": "0.13.1",
+  "latestVersionCode": 13,
+  "developer": "Xoriguer",
+  "description": "Your own data screens for the Karoo, designed at xoriguer.dev/xorigu3r: big numbers, gauges, zone colours and bars. Adds the graphical fields Xorigu3r 1, 2 and 3.",
+  "releaseNotes": "Fix: getting a design with a 6-letter code works again (the code service moved to codis.xoriguer.dev). Also: colours by value with ranges (from X to Y), and in cells they can change the background.",
+  "tags": [
+    "training"
+  ]
+}

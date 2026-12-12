@@ -1,0 +1,50 @@
+{
+  "name": "xoriguer-padel",
+  "version": "1.4.2",
+  "description": "Xoriguer Pàdel",
+  "author": "Xoriguer",
+  "main": "main.js",
+  "private": true,
+  "build": {
+    "appId": "cat.xoriguer.padel",
+    "productName": "XoriguerPadel",
+    "copyright": "Xoriguer",
+    "directories": {
+      "output": "../../dist/escriptori"
+    },
+    "files": [
+      "main.js",
+      "icona.png",
+      "www/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icona.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xoriguer Pàdel",
+      "uninstallDisplayName": "Xoriguer Pàdel",
+      "installerIcon": "icona.ico",
+      "uninstallerIcon": "icona.ico",
+      "installerHeaderIcon": "icona.ico",
+      "language": "1027",
+      "installerLanguages": [
+        "ca_ES"
+      ],
+      "warningsAsErrors": false,
+      "include": "installer.nsh",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "XoriguerPadel-Instalador.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

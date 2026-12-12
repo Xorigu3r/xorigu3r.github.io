@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Plantilla de la guia del pont (eines/manual), sense captures. El PDF surt de: node eines/manual/fes.mjs pont en -->
+<head>
+<meta charset="utf-8">
+<title>Xoriguer Club · The club relay</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1E2A3B; font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pag { width: 210mm; height: 297mm; padding: 15mm 16mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF8F2; }
+  .pag:last-child { page-break-after: auto; }
+  .peu { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7A8494; border-top: 1px solid #E3DCCD; padding-top: 2.5mm; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 18pt; margin: 0 0 1mm; font-weight: 800; }
+  h2 small { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2650F; margin-bottom: 1mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.2mm; font-weight: 700; }
+  p { margin: 0 0 2.2mm; }
+  .intro { font-size: 11pt; color: #41506A; margin-bottom: 5mm; }
+  ul, ol { margin: 0 0 2.2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+
+  .portada { background: linear-gradient(160deg, #24344A 0%, #1E2A3B 55%, #1A2533 100%); color: #F6EFE2; padding: 0; }
+  .portada .dalt { padding: 18mm 18mm 0; display: flex; gap: 8mm; align-items: center; }
+  .portada .dalt img { width: 30mm; height: 30mm; border-radius: 7mm; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .portada .marca { font-size: 11pt; letter-spacing: 4px; color: #FFA82E; font-weight: 700; }
+  .portada h1 { color: #F6EFE2; font-size: 34pt; margin-top: 2mm; }
+  .portada .sub { font-size: 14pt; color: #B9B2A5; margin: 0; }
+  .portada .lema { margin: 11mm 18mm 0; font-size: 14pt; line-height: 1.4; max-width: 160mm; }
+  .portada .lema b { color: #FFA82E; }
+  .portada-caixes { margin: 12mm 18mm 0; }
+  .portada-caixes div { background: #27354A; border: 1px solid #41506A; border-radius: 3.5mm; padding: 4.5mm; font-size: 9.5pt; color: #B9B2A5; }
+  .portada-caixes b { display: block; color: #F6EFE2; font-size: 12pt; margin-bottom: 1.5mm; }
+  .portada-caixes span { display: block; margin-top: 2mm; color: #FFA82E; font-size: 8.5pt; font-weight: 700; }
+  .portada .lema.petit { font-size: 10pt; color: #B9B2A5; position: absolute; bottom: 14mm; }
+
+  .caixa { background: #fff; border: 1px solid #E3DCCD; border-left: 1.5mm solid #FFA82E; border-radius: 2.5mm; padding: 3.2mm 4.5mm; margin-bottom: 3.5mm; }
+  .caixa.blau { border-left-color: #1E2A3B; }
+  .caixa h3 { font-size: 10.5pt; }
+  .caixa p:last-child, .caixa ul:last-child, .caixa ol:last-child { margin-bottom: 0; }
+  .dues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .tecla { display: inline-block; background: #1E2A3B; color: #F6EFE2; border-radius: 1.2mm; padding: 0 1.6mm; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .num { display: inline-flex; width: 6mm; height: 6mm; border-radius: 50%; background: linear-gradient(#FFA82E, #F2650F); color: #1E2A3B; font-weight: 800; align-items: center; justify-content: center; font-size: 9pt; margin-right: 1.5mm; }
+  table.rols { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 4mm; background: #fff; border-radius: 2.5mm; overflow: hidden; }
+  table.rols th, table.rols td { text-align: left; padding: 2.2mm 3mm; border-bottom: 1px solid #EDE5D5; vertical-align: top; }
+  table.rols th { background: #1E2A3B; color: #F6EFE2; font-weight: 700; }
+  table.opcions tr.reco td { background: #FFF4E3; }
+  table.opcions td { font-size: 9.2pt; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pag portada">
+  <div class="dalt">
+    <img src="../../icons/icon-512.png" alt="">
+    <div>
+      <div class="marca">XORIGUER</div>
+      <h1>Club</h1>
+      <p class="sub">Cloudflare blocks on football weekends: the club relay and all the options</p>
+    </div>
+  </div>
+  <p class="lema">On LaLiga match weekends, Spanish carriers block Cloudflare addresses and the club's server may stop answering, <b>just when the club goes out riding</b>. With a <b>relay</b> on the club's Google account, the app still gets through. It is <b>free</b>, it is done <b>once</b> in about 15 minutes and <b>the data does not go through any Xoriguer account</b>.</p>
+  <div class="tres portada-caixes">
+    <div><b>What happens</b>Why, when and what stops working.<span>page 2</span></div>
+    <div><b>The options</b>Relay, own domain, VPN... and what we think.<span>page 3</span></div>
+    <div><b>Step by step</b>How to make the relay and check it works.<span>pages 4 and 5</span></div>
+  </div>
+  <p class="lema petit">For the club administrator. Requires version 1.2.0 of the app or later.</p>
+</section>
+
+<!-- 2 · QUÈ PASSA -->
+<section class="pag">
+  <h2><small>The problem</small>What happens at weekends</h2>
+  <p class="intro">Since February 2025, a Spanish court has allowed LaLiga to ask carriers (Movistar, O2, Digi, Vodafone, Orange...) to block, while football matches are on, the Cloudflare addresses used to stream them without permission. Those addresses are shared by thousands of unrelated websites, which go down too.</p>
+  <div class="dues">
+    <div class="caixa">
+      <h3>Why it affects the club</h3>
+      <p>The club's server is a <b>Cloudflare Worker</b> (the address looks like <code>xoriguer-club-servidor.….workers.dev</code>). If the block hits the address it sits on, phones on that carrier cannot reach it.</p>
+      <p>The app's website (<b>xoriguer.dev</b>) is no longer on Cloudflare: it always opens.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>When and who</h3>
+      <p>Saturday and Sunday, while matches are on: exactly the days the club rides. It depends on each person's carrier and on which addresses are blocked that day: some weekends nothing happens, others half the group is cut off.</p>
+    </div>
+  </div>
+  <table class="rols">
+    <tr><th style="width:50%">Still works (without a relay)</th><th>Stops working (without a relay)</th></tr>
+    <tr><td>Opening the app (the xoriguer.dev website is no longer on Cloudflare).</td><td>What a ride leader or the committee does reaching the other devices.</td></tr>
+    <tr><td>Seeing the rides, routes and members already there.</td><td>Members' "I'm in" from their link.</td></tr>
+    <tr><td>Taking attendance: it is saved on the device and sent when the block ends.</td><td>Votes in polls.</td></tr>
+    <tr><td>When the block ends, everything is sent automatically.</td><td>Phone notifications and joining the club for the first time.</td></tr>
+  </table>
+  <div class="caixa">
+    <h3>With the relay</h3>
+    <p>If the server does not answer within 10 seconds (20 when saving), the app tries again through the relay, which is on Google (not Cloudflare) and gets through fine. For 20 minutes it goes straight there, then it tries the normal route again. Through the relay it syncs every 2 minutes (instead of every 30 seconds).</p>
+    <p>The club card in [[Ajustos]] says <b>"… · via the relay"</b>. It all happens by itself: nobody needs to touch anything on their phone.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Club · The club relay</span><span>2</span></div>
+</section>
+
+<!-- 3 · LES OPCIONS -->
+<section class="pag">
+  <h2><small>What can be done</small>All the options</h2>
+  <p class="intro">We looked at them all. The one we recommend is number 2: the relay on Google Apps Script.</p>
+  <table class="rols opcions">
+    <tr><th style="width:36mm">Option</th><th>What it is</th><th style="width:40mm">Our view</th></tr>
+    <tr><td><b>1. Do nothing</b></td><td>You can still take attendance and everything is sent when the block ends. But members cannot say "I'm in" or see last-minute changes on the very day of the ride.</td><td>Only if it never happens to your club.</td></tr>
+    <tr class="reco"><td><b>2. Relay on Google Apps Script</b></td><td>A small program on the club's Google account that passes requests on to the server. Free, about 15 minutes, once. Data goes through encrypted and is not stored.</td><td><b>Recommended.</b> Pages 4 and 5.</td></tr>
+    <tr class="reco"><td><b>2b. Relay on the club's website (PHP)</b></td><td>The same relay, in a file uploaded to the club's web hosting, if it is not on Cloudflare.</td><td><b>Good alternative.</b> Page 6.</td></tr>
+    <tr><td><b>3. The club's own domain</b></td><td>Putting the server on <i>server.yourclub.org</i>. If the domain goes through Cloudflare (and the server always does), it is blocked just the same.</td><td>Does not avoid the block. Page 7.</td></tr>
+    <tr><td><b>4. VPN or another connection</b></td><td>Each person turns on a VPN or uses another carrier or a wifi that does not block.</td><td>Up to each person. You cannot ask it of members.</td></tr>
+    <tr><td><b>5. Server outside Cloudflare</b></td><td>The club's server is a Cloudflare Worker: today it cannot be put anywhere else.</td><td>Not available.</td></tr>
+  </table>
+  <div class="dues">
+    <div class="caixa blau">
+      <h3>Why Google Apps Script</h3>
+      <ul>
+        <li>It is Google: its addresses are not blocked.</li>
+        <li>It is free and a Google account (the club's) is enough.</li>
+        <li>Nothing to install and no programming: just copy and paste.</li>
+        <li>It belongs to the club: Xoriguer has no access.</li>
+      </ul>
+    </div>
+    <div class="caixa">
+      <h3>Who has to do it</h3>
+      <p>The club administrator, once: there is one relay per club and it serves everyone. Only the administrator sees the [[Pont contra bloquejos]] button. The committee, ride leaders and members do not have to do anything.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · The club relay</span><span>3</span></div>
+</section>
+
+<!-- 4 · PAS A PAS (1) -->
+<section class="pag">
+  <h2><small>Step by step</small>Making the relay (1): the code at Google</h2>
+  <p class="intro">Do it from a computer. You will need the Xoriguer Club app (as administrator) and the club's Google account.</p>
+  <div class="caixa blau">
+    <h3>Which Google account?</h3>
+    <p>The club's, not a personal one: committees change and the relay has to keep working. If the club has Google Workspace (including the free one for non-profits), the domain administrator must allow web apps open to "Anyone".</p>
+  </div>
+  <h3><span class="num">1</span>Copy the code from the app</h3>
+  <p>In [[Ajustos]] → [[Club sincronitzat]] → [[Pont contra bloquejos]], tap [[Copia el codi del pont]]. The code already contains your club's server address: it only leads there.</p>
+  <h3><span class="num">2</span>Create the project</h3>
+  <p>Go to <b>script.google.com</b> with the club's account and tap <span class="tecla">New project</span>. If you like, rename it (at the top, "Untitled project") to <b>Xoriguer Club relay</b>.</p>
+  <h3><span class="num">3</span>Paste the code</h3>
+  <p>In <b>Code.gs</b> delete everything (<b>Ctrl+A</b>, <b>Delete</b>), paste the code (<b>Ctrl+V</b>) and save (<b>Ctrl+S</b> or the disk icon).</p>
+  <h3><span class="num">4</span>Publish it as a web app</h3>
+  <ol>
+    <li>Top right: <span class="tecla">Deploy</span> → <span class="tecla">New deployment</span>.</li>
+    <li>On the cog next to "Select type", choose <span class="tecla">Web app</span>.</li>
+    <li>Description: anything (e.g. "relay"). <b>Execute as</b>: <span class="tecla">Me</span>. <b>Who has access</b>: <span class="tecla">Anyone</span>.</li>
+    <li>Tap <span class="tecla">Deploy</span>.</li>
+  </ol>
+  <div class="caixa">
+    <h3>Does "Anyone" mean it is open?</h3>
+    <p>Anyone can reach the relay, but it only leads to your server, which asks for username and password (or the member's personal link) as always. Nothing can be done through the relay that cannot be done by going straight to the server.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Club · The club relay</span><span>4</span></div>
+</section>
+
+<!-- 5 · PAS A PAS (2) -->
+<section class="pag">
+  <h2><small>Step by step</small>Making the relay (2): authorise and save</h2>
+  <h3><span class="num">5</span>Authorise access</h3>
+  <p>The first time, Google asks permission for the code to connect to the internet (to the club's server):</p>
+  <ol>
+    <li><span class="tecla">Authorize access</span> and choose the club's account.</li>
+    <li>You will see "Google hasn't verified this app". That is normal: the app is yours and you have not sent it for review. Tap <span class="tecla">Advanced</span> and then <span class="tecla">Go to Xoriguer Club relay (unsafe)</span>.</li>
+    <li>Tap <span class="tecla">Allow</span>. The permission it asks for is "Connect to an external service".</li>
+  </ol>
+  <h3><span class="num">6</span>Copy the address</h3>
+  <p>Google shows the <b>Web app URL</b>. It looks like <b>https://script.google.com/macros/s/AKfy…/exec</b>. Copy all of it (with the <span class="tecla">Copy</span> button).</p>
+  <h3><span class="num">7</span>Paste it in the app and save</h3>
+  <p>Go back to [[Pont contra bloquejos]], paste the address in <b>{{Adreça del pont}}</b> and tap [[Desa]]. The app checks that the relay answers, that it is your server's and that it gets through. If all is well you will see [[Pont desat. Funciona i porta al servidor del club.]]</p>
+  <div class="dues">
+    <div class="caixa blau">
+      <h3>What happens next</h3>
+      <ul>
+        <li>All the club's devices (committee and ride leaders) get it at the next sync.</li>
+        <li>Members get it with the club's data the next time they open their link without a block.</li>
+        <li>New member links and user invitations already include it: they work even the first time, in the middle of a block.</li>
+        <li>The Android app also uses it for background notifications.</li>
+      </ul>
+    </div>
+    <div class="caixa">
+      <h3>If the app will not save it</h3>
+      <ul>
+        <li><b>"Could not open the relay…"</b>: the address must end in <b>/exec</b> and access must be "Anyone". Also check you authorised it (step 5).</li>
+        <li><b>"This address is not this club's relay…"</b>: the code is for another server. Copy it again from the app (step 1).</li>
+        <li><b>"The relay works, but it does not reach the club's server…"</b>: try again in a while.</li>
+        <li><b>"This hosting is behind Cloudflare…"</b>: only with <b>pont.php</b> (page 6). Make the relay on Google instead.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · The club relay</span><span>5</span></div>
+</section>
+
+<!-- 6 · PONT PHP -->
+<section class="pag">
+  <h2><small>Another way</small>The relay on the club's website (PHP)</h2>
+  <p class="intro">If the club has its website on its own hosting <b>that is not on Cloudflare</b> (Hostinger, OVH, IONOS, your domain provider's...), you can put the relay there instead of Google. It does the same and the data does not leave the club's hands either.</p>
+  <div class="caixa blau">
+    <h3>What you need</h3>
+    <ul><li>Hosting with <b>PHP 7 or newer</b> (almost all have it).</li><li>A way to upload files: by FTP or with the panel's "file manager".</li><li>The website opening with <b>https://</b>.</li><li><b>No Cloudflare in front of it</b>. If there is, the app detects it and will not save it.</li></ul>
+  </div>
+  <h3>Step by step</h3>
+  <ol>
+    <li>In [[Pont contra bloquejos]], tap [[Baixa pont.php]]. The file already contains your club's server address.</li>
+    <li>Upload <b>pont.php</b> to the website's public folder (often <b>public_html</b> or <b>www</b>). You can rename it if you like.</li>
+    <li>Open its address in the browser (e.g. <b>https://yourclub.org/pont.php</b>): you should see text starting with <b>{"ok":true</b>.</li>
+    <li>Paste that address in <b>{{Adreça del pont}}</b> and tap [[Desa]]. The app checks that it works, as with Google.</li>
+  </ol>
+  <div class="dues">
+    <div class="caixa">
+      <h3>Which one?</h3>
+      <p>If you have no hosting of your own or do not know whether it is behind Cloudflare, use Google: it is simpler. If your website is already on hosting outside Cloudflare, PHP is just as good and does not depend on Google. One relay is enough: do not make two.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>How to tell if the hosting is behind Cloudflare</h3>
+      <p>Ask your provider or check in the panel whether "Cloudflare", "CDN" or "accelerator" is turned on. You will also see it when saving: the app says "This hosting is behind Cloudflare…". If only the domain's DNS is at Cloudflare and the website is on another server with the "grey cloud", that is fine.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · The club relay</span><span>6</span></div>
+</section>
+
+<!-- 7 · DOMINI PROPI -->
+<section class="pag">
+  <h2><small>Questions</small>What if the club already has its own domain?</h2>
+  <p class="intro">Many clubs have <i>yourclub.org</i> for the website and email. Good question, but the domain does not avoid the block: what counts is where the address ends up, not what it is called.</p>
+  <table class="rols">
+    <tr><th style="width:52mm">If the club...</th><th>What happens</th><th style="width:40mm">What to do</th></tr>
+    <tr><td>...puts the server on its own domain (e.g. <i>server.yourclub.org</i>, on Cloudflare)</td><td>It is still a Cloudflare Worker on the same addresses: it is blocked just the same. Only the name changes.</td><td>Make the relay anyway. If you change the server address, copy the relay code again.</td></tr>
+    <tr><td>...has its domain on Cloudflare with the "orange cloud" (website, email...)</td><td>The club's website may also go down at weekends. The app does not depend on it.</td><td>Nothing for the app.</td></tr>
+    <tr><td>...has its domain with another provider (no Cloudflare)</td><td>The club's server cannot go there: it has to be a Cloudflare Worker. But the hosting can act as the relay.</td><td>Put <b>pont.php</b> there (page 6).</td></tr>
+    <tr><td>...wants the relay to carry the club's name</td><td>Apps Script does not allow a custom domain. Nor is it needed: nobody sees that address, only the app uses it.</td><td>Nothing.</td></tr>
+  </table>
+  <div class="caixa blau">
+    <h3>Changing the server address</h3>
+    <p>If one day the server changes address (an own domain, a new Cloudflare account...), the old relay no longer works: it leads to the old address. Copy the new code from the app, paste it into the same Apps Script project and update the deployment (page 8). If you make a new deployment, the address changes and you have to save it in the app again.</p>
+  </div>
+  <div class="caixa">
+    <h3>And a VPN?</h3>
+    <p>A VPN (or another carrier's wifi) means that phone does not see the block. It works, but it is up to each person and you cannot ask it of members, least of all at the start of a ride. The relay solves it for everyone at once.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Club · The club relay</span><span>7</span></div>
+</section>
+
+<!-- 8 · MANTENIMENT -->
+<section class="pag">
+  <h2><small>Once done</small>Upkeep, limits and privacy</h2>
+  <div class="dues">
+    <div>
+      <div class="caixa">
+        <h3>What it costs and its limits</h3>
+        <p>It is free. Google allows <b>20,000 calls a day</b> with a normal account (100,000 with Google Workspace). It is only used during a block, and meanwhile the app syncs every 2 minutes instead of every 30 seconds. A club with a few hundred members has plenty to spare.</p>
+        <p>Through the relay, each request takes a little longer (1–2 seconds).</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Privacy</h3>
+        <p>Data leaves the device encrypted and passes through the relay as is: neither Google nor the relay can read it, and nothing is stored. Google sees the IP address of whoever connects, like any website. Everything is on the club's accounts (Cloudflare and Google): nothing goes through Xoriguer.</p>
+      </div>
+      <div class="caixa">
+        <h3>How to tell it works</h3>
+        <p>The app already checks it when saving. During a block, the club card in [[Ajustos]] says <b>"… · via the relay"</b>.</p>
+      </div>
+    </div>
+    <div>
+      <div class="caixa">
+        <h3>Updating the relay code</h3>
+        <p>If a new version of the app asks for it, or if the server address changes (with <b>pont.php</b>, download it again and replace it):</p>
+        <ol>
+          <li>Copy the new code from the app and paste it into Code.gs (replacing the old one). Save.</li>
+          <li><span class="tecla">Deploy → Manage deployments</span>, the pencil (<i>Edit</i>), <b>Version</b>: <span class="tecla">New version</span> → <span class="tecla">Deploy</span>.</li>
+        </ol>
+        <p>That way the address does not change and nothing needs touching in the app.</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Removing the relay</h3>
+        <p>In the app, [[Pont contra bloquejos]] → [[Treu el pont]]. Then, if you like, delete the project at script.google.com.</p>
+      </div>
+      <div class="caixa">
+        <h3>If the administrator changes</h3>
+        <p>The relay is on the club's Google account, not on that of the person who made it: when the committee or the administrator changes, there is no need to redo it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · The club relay</span><span>8</span></div>
+</section>
+
+</body>
+</html>

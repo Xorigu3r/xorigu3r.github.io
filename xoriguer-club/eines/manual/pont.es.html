@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Plantilla de la guia del pont (eines/manual), sense captures. El PDF surt de: node eines/manual/fes.mjs pont es -->
+<head>
+<meta charset="utf-8">
+<title>Xoriguer Club · El puente del club</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1E2A3B; font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pag { width: 210mm; height: 297mm; padding: 15mm 16mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF8F2; }
+  .pag:last-child { page-break-after: auto; }
+  .peu { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7A8494; border-top: 1px solid #E3DCCD; padding-top: 2.5mm; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 18pt; margin: 0 0 1mm; font-weight: 800; }
+  h2 small { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2650F; margin-bottom: 1mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.2mm; font-weight: 700; }
+  p { margin: 0 0 2.2mm; }
+  .intro { font-size: 11pt; color: #41506A; margin-bottom: 5mm; }
+  ul, ol { margin: 0 0 2.2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+
+  .portada { background: linear-gradient(160deg, #24344A 0%, #1E2A3B 55%, #1A2533 100%); color: #F6EFE2; padding: 0; }
+  .portada .dalt { padding: 18mm 18mm 0; display: flex; gap: 8mm; align-items: center; }
+  .portada .dalt img { width: 30mm; height: 30mm; border-radius: 7mm; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .portada .marca { font-size: 11pt; letter-spacing: 4px; color: #FFA82E; font-weight: 700; }
+  .portada h1 { color: #F6EFE2; font-size: 34pt; margin-top: 2mm; }
+  .portada .sub { font-size: 14pt; color: #B9B2A5; margin: 0; }
+  .portada .lema { margin: 11mm 18mm 0; font-size: 14pt; line-height: 1.4; max-width: 160mm; }
+  .portada .lema b { color: #FFA82E; }
+  .portada-caixes { margin: 12mm 18mm 0; }
+  .portada-caixes div { background: #27354A; border: 1px solid #41506A; border-radius: 3.5mm; padding: 4.5mm; font-size: 9.5pt; color: #B9B2A5; }
+  .portada-caixes b { display: block; color: #F6EFE2; font-size: 12pt; margin-bottom: 1.5mm; }
+  .portada-caixes span { display: block; margin-top: 2mm; color: #FFA82E; font-size: 8.5pt; font-weight: 700; }
+  .portada .lema.petit { font-size: 10pt; color: #B9B2A5; position: absolute; bottom: 14mm; }
+
+  .caixa { background: #fff; border: 1px solid #E3DCCD; border-left: 1.5mm solid #FFA82E; border-radius: 2.5mm; padding: 3.2mm 4.5mm; margin-bottom: 3.5mm; }
+  .caixa.blau { border-left-color: #1E2A3B; }
+  .caixa h3 { font-size: 10.5pt; }
+  .caixa p:last-child, .caixa ul:last-child, .caixa ol:last-child { margin-bottom: 0; }
+  .dues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .tecla { display: inline-block; background: #1E2A3B; color: #F6EFE2; border-radius: 1.2mm; padding: 0 1.6mm; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .num { display: inline-flex; width: 6mm; height: 6mm; border-radius: 50%; background: linear-gradient(#FFA82E, #F2650F); color: #1E2A3B; font-weight: 800; align-items: center; justify-content: center; font-size: 9pt; margin-right: 1.5mm; }
+  table.rols { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 4mm; background: #fff; border-radius: 2.5mm; overflow: hidden; }
+  table.rols th, table.rols td { text-align: left; padding: 2.2mm 3mm; border-bottom: 1px solid #EDE5D5; vertical-align: top; }
+  table.rols th { background: #1E2A3B; color: #F6EFE2; font-weight: 700; }
+  table.opcions tr.reco td { background: #FFF4E3; }
+  table.opcions td { font-size: 9.2pt; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pag portada">
+  <div class="dalt">
+    <img src="../../icons/icon-512.png" alt="">
+    <div>
+      <div class="marca">XORIGUER</div>
+      <h1>Club</h1>
+      <p class="sub">Bloqueos de Cloudflare los fines de semana de fútbol: el puente del club y todas las opciones</p>
+    </div>
+  </div>
+  <p class="lema">Los fines de semana con partidos de LaLiga, las operadoras bloquean direcciones de Cloudflare y el servidor del club puede dejar de responder, <b>justo cuando sale el club</b>. Con un <b>puente</b> en la cuenta de Google del club, la app sigue llegando a él. Es <b>gratuito</b>, se hace <b>una sola vez</b> en unos 15 minutos y <b>los datos no pasan por ninguna cuenta de Xoriguer</b>.</p>
+  <div class="tres portada-caixes">
+    <div><b>Qué pasa</b>Por qué, cuándo y qué deja de funcionar.<span>página 2</span></div>
+    <div><b>Las opciones</b>Puente, dominio propio, VPN... y qué opinamos.<span>página 3</span></div>
+    <div><b>Paso a paso</b>Cómo hacer el puente y comprobar que funciona.<span>páginas 4 y 5</span></div>
+  </div>
+  <p class="lema petit">Para el administrador del club. Hace falta la versión 1.2.0 de la app o una posterior.</p>
+</section>
+
+<!-- 2 · QUÈ PASSA -->
+<section class="pag">
+  <h2><small>El problema</small>Qué pasa los fines de semana</h2>
+  <p class="intro">Desde febrero de 2025, un juzgado permite a LaLiga pedir a las operadoras (Movistar, O2, Digi, Vodafone, Orange...) que bloqueen, mientras hay partidos de fútbol, las direcciones de Cloudflare desde donde se retransmiten sin permiso. Esas direcciones las comparten miles de webs que no tienen nada que ver, y también caen.</p>
+  <div class="dues">
+    <div class="caixa">
+      <h3>Por qué afecta al club</h3>
+      <p>El servidor del club es un <b>Worker de Cloudflare</b> (la dirección es como <code>xoriguer-club-servidor.….workers.dev</code>). Si el bloqueo toca la dirección donde está, los móviles de esa operadora no llegan a él.</p>
+      <p>La web de la app (<b>xoriguer.dev</b>) ya no está en Cloudflare: se abre siempre.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Cuándo y a quién</h3>
+      <p>Sábado y domingo, mientras hay partidos: justo los días que sale el club. Depende de la operadora de cada persona y de qué direcciones se bloquean ese día: hay fines de semana en que no pasa nada y otros en que falla a medio grupo.</p>
+    </div>
+  </div>
+  <table class="rols">
+    <tr><th style="width:50%">Sigue funcionando (sin puente)</th><th>Deja de funcionar (sin puente)</th></tr>
+    <tr><td>Abrir la app (la web xoriguer.dev ya no está en Cloudflare).</td><td>Que lo que hace un jefe de grupo o la junta llegue a los demás dispositivos.</td></tr>
+    <tr><td>Ver las salidas, las rutas y los socios que ya había.</td><td>Los «Voy» de los socios desde su enlace.</td></tr>
+    <tr><td>Pasar lista: se guarda en el dispositivo y se envía cuando acaba el bloqueo.</td><td>Los votos de las encuestas.</td></tr>
+    <tr><td>Cuando acaba el bloqueo, todo se envía solo.</td><td>Los avisos en el móvil y entrar en el club por primera vez.</td></tr>
+  </table>
+  <div class="caixa">
+    <h3>Con el puente</h3>
+    <p>Si el servidor no responde en 10 segundos (20 al guardar), la app lo vuelve a intentar por el puente, que está en Google (no en Cloudflare) y llega sin problema. Durante 20 minutos va directamente por él y después vuelve a probar el camino normal. Por el puente sincroniza cada 2 minutos (en lugar de cada 30 segundos).</p>
+    <p>La tarjeta del club en [[Ajustos]] dice <b>«… · por el puente»</b>. Todo el mundo lo hace solo: nadie tiene que tocar nada en los móviles.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Club · El puente del club</span><span>2</span></div>
+</section>
+
+<!-- 3 · LES OPCIONS -->
+<section class="pag">
+  <h2><small>Qué se puede hacer</small>Todas las opciones</h2>
+  <p class="intro">Las hemos mirado todas. La que recomendamos es la 2: el puente en Google Apps Script.</p>
+  <table class="rols opcions">
+    <tr><th style="width:36mm">Opción</th><th>Cómo es</th><th style="width:40mm">Valoración</th></tr>
+    <tr><td><b>1. No hacer nada</b></td><td>Se puede pasar lista igual y todo se envía cuando acaba el bloqueo. Pero los socios no pueden decir «Voy» ni ver los cambios de última hora justo el día de la salida.</td><td>Solo si en vuestro club no pasa nunca.</td></tr>
+    <tr class="reco"><td><b>2. Puente en Google Apps Script</b></td><td>Un pequeño programa en la cuenta de Google del club que pasa las peticiones al servidor. Gratuito, unos 15 minutos una sola vez. Los datos van cifrados y no se guardan.</td><td><b>Recomendada.</b> Páginas 4 y 5.</td></tr>
+    <tr class="reco"><td><b>2b. Puente en la web del club (PHP)</b></td><td>El mismo puente, en un archivo que se sube al alojamiento web del club, si no está en Cloudflare.</td><td><b>Buena alternativa.</b> Página 6.</td></tr>
+    <tr><td><b>3. Dominio propio del club</b></td><td>Poner el servidor en <i>servidor.vuestroclub.es</i>. Si el dominio pasa por Cloudflare (y el servidor siempre pasa), se bloquea igual.</td><td>No evita el bloqueo. Página 7.</td></tr>
+    <tr><td><b>4. VPN u otra conexión</b></td><td>Cada persona activa una VPN o se conecta con otra operadora o una wifi que no bloquee.</td><td>Depende de cada uno. No se lo podéis pedir a los socios.</td></tr>
+    <tr><td><b>5. Servidor fuera de Cloudflare</b></td><td>El servidor del club es un Worker de Cloudflare: hoy no se puede poner en otro sitio.</td><td>No disponible.</td></tr>
+  </table>
+  <div class="dues">
+    <div class="caixa blau">
+      <h3>Por qué Google Apps Script</h3>
+      <ul>
+        <li>Es de Google: sus direcciones no se bloquean.</li>
+        <li>Es gratuito y basta con una cuenta de Google (la del club).</li>
+        <li>No hay que instalar nada ni saber programar: se copia y se pega.</li>
+        <li>Es del club: Xoriguer no tiene acceso.</li>
+      </ul>
+    </div>
+    <div class="caixa">
+      <h3>Quién tiene que hacerlo</h3>
+      <p>El administrador del club, una sola vez: el puente es uno por club y sirve para todos. Solo el administrador ve el botón [[Pont contra bloquejos]]. La junta, los jefes de grupo y los socios no tienen que hacer nada.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · El puente del club</span><span>3</span></div>
+</section>
+
+<!-- 4 · PAS A PAS (1) -->
+<section class="pag">
+  <h2><small>Paso a paso</small>Hacer el puente (1): el código en Google</h2>
+  <p class="intro">Hacedlo desde el ordenador. Necesitaréis la app de Xoriguer Club (como administrador) y la cuenta de Google del club. Los nombres de los botones de Google salen en vuestro idioma; entre paréntesis, en inglés.</p>
+  <div class="caixa blau">
+    <h3>¿Qué cuenta de Google?</h3>
+    <p>La del club, no una personal: las juntas cambian y el puente tiene que seguir funcionando. Si el club tiene Google Workspace (también el gratuito para entidades), el administrador del dominio debe permitir aplicaciones web abiertas a «Cualquier usuario».</p>
+  </div>
+  <h3><span class="num">1</span>Copia el código desde la app</h3>
+  <p>En [[Ajustos]] → [[Club sincronitzat]] → [[Pont contra bloquejos]], toca [[Copia el codi del pont]]. El código ya lleva la dirección del servidor de vuestro club: solo lleva allí.</p>
+  <h3><span class="num">2</span>Crea el proyecto</h3>
+  <p>Entra en <b>script.google.com</b> con la cuenta del club y toca <span class="tecla">Nuevo proyecto</span> (<i>New project</i>). Si quieres, cámbiale el nombre (arriba, «Proyecto sin título») por <b>Puente Xoriguer Club</b>.</p>
+  <h3><span class="num">3</span>Pega el código</h3>
+  <p>En <b>Code.gs</b> borra todo lo que hay (<b>Ctrl+A</b>, <b>Supr</b>), pega el código (<b>Ctrl+V</b>) y guárdalo (<b>Ctrl+S</b> o el icono del disquete).</p>
+  <h3><span class="num">4</span>Publícalo como aplicación web</h3>
+  <ol>
+    <li>Arriba a la derecha: <span class="tecla">Implementar</span> → <span class="tecla">Nueva implementación</span> (<i>Deploy → New deployment</i>).</li>
+    <li>En la rueda de «Seleccionar tipo», elige <span class="tecla">Aplicación web</span> (<i>Web app</i>).</li>
+    <li>Descripción: lo que queráis (p. ej. «puente»). <b>Ejecutar como</b>: <span class="tecla">Yo</span> (<i>Me</i>). <b>Quién tiene acceso</b>: <span class="tecla">Cualquier usuario</span> (<i>Anyone</i>).</li>
+    <li>Toca <span class="tecla">Implementar</span> (<i>Deploy</i>).</li>
+  </ol>
+  <div class="caixa">
+    <h3>¿«Cualquier usuario» quiere decir que está abierto?</h3>
+    <p>Cualquiera puede llegar al puente, pero el puente solo lleva a vuestro servidor, y el servidor pide usuario y contraseña (o el enlace personal del socio) como siempre. Con el puente no se puede hacer nada que no se pueda hacer yendo directamente al servidor.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Club · El puente del club</span><span>4</span></div>
+</section>
+
+<!-- 5 · PAS A PAS (2) -->
+<section class="pag">
+  <h2><small>Paso a paso</small>Hacer el puente (2): autorizar y guardar</h2>
+  <h3><span class="num">5</span>Autoriza el acceso</h3>
+  <p>La primera vez, Google pide permiso para que el código pueda conectarse a internet (al servidor del club):</p>
+  <ol>
+    <li><span class="tecla">Autorizar acceso</span> (<i>Authorize access</i>) y elige la cuenta del club.</li>
+    <li>Sale «Google no ha verificado esta aplicación». Es normal: la aplicación es vuestra y no la habéis enviado a revisar. Toca <span class="tecla">Configuración avanzada</span> (<i>Advanced</i>) y después <span class="tecla">Ir a Puente Xoriguer Club (no seguro)</span> (<i>Go to… (unsafe)</i>).</li>
+    <li>Toca <span class="tecla">Permitir</span> (<i>Allow</i>). El permiso que pide es «Conectarse a un servicio externo».</li>
+  </ol>
+  <h3><span class="num">6</span>Copia la dirección</h3>
+  <p>Google muestra la <b>URL de la aplicación web</b> (<i>Web app URL</i>). Es como <b>https://script.google.com/macros/s/AKfy…/exec</b>. Cópiala entera (con el botón <span class="tecla">Copiar</span>).</p>
+  <h3><span class="num">7</span>Pégala en la app y guarda</h3>
+  <p>Vuelve a [[Pont contra bloquejos]], pega la dirección en <b>{{Adreça del pont}}</b> y toca [[Desa]]. La app comprueba que el puente responde, que es el de vuestro servidor y que llega a él. Si todo va bien, sale [[Pont desat. Funciona i porta al servidor del club.]]</p>
+  <div class="dues">
+    <div class="caixa blau">
+      <h3>Qué pasa después</h3>
+      <ul>
+        <li>Todos los dispositivos del club (junta y jefes de grupo) lo reciben en la próxima sincronización.</li>
+        <li>Los socios lo reciben dentro de los datos del club la próxima vez que abren su enlace sin bloqueo.</li>
+        <li>Los enlaces nuevos de los socios y las invitaciones de usuarios ya lo llevan: funcionan incluso la primera vez en pleno bloqueo.</li>
+        <li>La app de Android también lo usa para los avisos en segundo plano.</li>
+      </ul>
+    </div>
+    <div class="caixa">
+      <h3>Si la app no lo guarda</h3>
+      <ul>
+        <li><b>«No se ha podido abrir el puente…»</b>: la dirección debe acabar en <b>/exec</b> y el acceso debe ser para «Cualquier usuario». Mirad también que lo hayáis autorizado (paso 5).</li>
+        <li><b>«Esta dirección no es el puente de este club…»</b>: el código es de otro servidor. Volved a copiarlo desde la app (paso 1).</li>
+        <li><b>«El puente funciona, pero no llega al servidor del club…»</b>: volved a probar dentro de un rato.</li>
+        <li><b>«Este alojamiento tiene Cloudflare delante…»</b>: solo con <b>pont.php</b> (página 6). Haced el puente en Google.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · El puente del club</span><span>5</span></div>
+</section>
+
+<!-- 6 · PONT PHP -->
+<section class="pag">
+  <h2><small>Otra manera</small>El puente en la web del club (PHP)</h2>
+  <p class="intro">Si el club tiene la web en un alojamiento propio <b>que no esté en Cloudflare</b> (Hostinger, OVH, Dinahosting, Raiola, el de vuestro proveedor de dominio...), podéis poner allí el puente en lugar de en Google. Hace lo mismo y los datos tampoco salen de las manos del club.</p>
+  <div class="caixa blau">
+    <h3>Qué hace falta</h3>
+    <ul><li>Un alojamiento con <b>PHP 7 o más nuevo</b> (casi todos lo tienen).</li><li>Poder subir archivos: por FTP o con el «administrador de archivos» del panel.</li><li>Que la web se abra con <b>https://</b>.</li><li>Que <b>no tenga Cloudflare delante</b>. Si lo tiene, la app lo detecta y no deja guardarlo.</li></ul>
+  </div>
+  <h3>Paso a paso</h3>
+  <ol>
+    <li>En [[Pont contra bloquejos]], toca [[Baixa pont.php]]. El archivo ya lleva la dirección del servidor de vuestro club.</li>
+    <li>Sube <b>pont.php</b> a la carpeta pública de la web (a menudo <b>public_html</b> o <b>www</b>). Puedes cambiarle el nombre si quieres.</li>
+    <li>Abre su dirección en el navegador (p. ej. <b>https://vuestroclub.es/pont.php</b>): debe salir un texto que empieza por <b>{"ok":true</b>.</li>
+    <li>Pega esa dirección en <b>{{Adreça del pont}}</b> y toca [[Desa]]. La app comprueba que funciona, como con Google.</li>
+  </ol>
+  <div class="dues">
+    <div class="caixa">
+      <h3>¿Cuál elegir?</h3>
+      <p>Si no tenéis alojamiento propio o no sabéis si tiene Cloudflare, hacedlo en Google: es más sencillo. Si ya tenéis la web en un alojamiento fuera de Cloudflare, el PHP es igual de bueno y no depende de Google. Solo hace falta un puente: no hagáis dos.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Cómo saber si el alojamiento tiene Cloudflare</h3>
+      <p>Preguntadlo al proveedor o mirad en el panel si tenéis activado «Cloudflare», «CDN» o «acelerador». También lo veréis al guardarlo: la app dice «Este alojamiento tiene Cloudflare delante…». Si el dominio solo tiene los DNS en Cloudflare, pero la web está en otro servidor con la «nube gris», no pasa nada.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · El puente del club</span><span>6</span></div>
+</section>
+
+<!-- 7 · DOMINI PROPI -->
+<section class="pag">
+  <h2><small>Preguntas</small>¿Y si el club ya tiene dominio propio?</h2>
+  <p class="intro">Muchos clubs tienen <i>vuestroclub.es</i> para la web y el correo. Es buena pregunta, pero el dominio no evita el bloqueo: lo que cuenta es adónde va a parar la dirección, no cómo se llama.</p>
+  <table class="rols">
+    <tr><th style="width:52mm">Si el club...</th><th>Qué pasa</th><th style="width:40mm">Qué hay que hacer</th></tr>
+    <tr><td>...pone el servidor en un dominio propio (p. ej. <i>servidor.vuestroclub.es</i>, en Cloudflare)</td><td>Sigue siendo un Worker de Cloudflare en las mismas direcciones: se bloquea igual. Solo cambia el nombre.</td><td>Hacer el puente igualmente. Si cambiáis la dirección del servidor, hay que volver a copiar el código del puente.</td></tr>
+    <tr><td>...tiene el dominio en Cloudflare con la «nube naranja» (web, correo...)</td><td>La web del club también puede caer los fines de semana. La app no depende de ella.</td><td>Nada para la app.</td></tr>
+    <tr><td>...tiene el dominio en otro proveedor (sin Cloudflare)</td><td>El servidor del club no puede ir allí: tiene que ser un Worker de Cloudflare. Pero el alojamiento sí puede hacer de puente.</td><td>Poner <b>pont.php</b> (página 6).</td></tr>
+    <tr><td>...quiere que el puente tenga el nombre del club</td><td>Apps Script no permite poner un dominio propio. Tampoco hace falta: nadie ve esa dirección, la usa la app sola.</td><td>Nada.</td></tr>
+  </table>
+  <div class="caixa blau">
+    <h3>Cambiar la dirección del servidor</h3>
+    <p>Si algún día el servidor cambia de dirección (un dominio propio, una cuenta nueva de Cloudflare...), el puente viejo ya no sirve: lleva a la dirección antigua. Copiad el código nuevo desde la app, pegadlo en el mismo proyecto de Apps Script y actualizad la implementación (página 8). Si hacéis una nueva, la dirección cambia y tenéis que volver a guardarla en la app.</p>
+  </div>
+  <div class="caixa">
+    <h3>¿Y una VPN?</h3>
+    <p>Una VPN (o la wifi de otra operadora) hace que ese móvil no vea el bloqueo. Funciona, pero es cosa de cada persona y no se lo podéis pedir a los socios, sobre todo a la hora de salir. El puente lo resuelve para todos a la vez.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Club · El puente del club</span><span>7</span></div>
+</section>
+
+<!-- 8 · MANTENIMENT -->
+<section class="pag">
+  <h2><small>Una vez hecho</small>Mantenimiento, límites y privacidad</h2>
+  <div class="dues">
+    <div>
+      <div class="caixa">
+        <h3>Cuánto cuesta y qué límites tiene</h3>
+        <p>Es gratuito. Google permite <b>20.000 llamadas al día</b> con una cuenta normal (100.000 con Google Workspace). Solo se usa cuando hay bloqueo, y mientras tanto la app sincroniza cada 2 minutos en lugar de cada 30 segundos. A un club con unos cuantos centenares de socios le sobra.</p>
+        <p>Por el puente, cada petición tarda un poco más (1–2 segundos).</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Privacidad</h3>
+        <p>Los datos salen cifrados del dispositivo y pasan por el puente tal cual: ni Google ni el puente pueden leerlos, y no se guarda nada. Google ve la dirección IP de quien se conecta, como cualquier web. Todo está en las cuentas del club (Cloudflare y Google): nada pasa por Xoriguer.</p>
+      </div>
+      <div class="caixa">
+        <h3>Cómo saber si funciona</h3>
+        <p>Al guardarlo, la app ya lo comprueba. Cuando hay bloqueo, la tarjeta del club en [[Ajustos]] dice <b>«… · por el puente»</b>.</p>
+      </div>
+    </div>
+    <div>
+      <div class="caixa">
+        <h3>Actualizar el código del puente</h3>
+        <p>Si una versión nueva de la app lo pide, o si cambia la dirección del servidor (con <b>pont.php</b>, volved a descargarlo y sustituidlo):</p>
+        <ol>
+          <li>Copia el código nuevo desde la app y pégalo en Code.gs (en lugar del viejo). Guarda.</li>
+          <li><span class="tecla">Implementar → Gestionar implementaciones</span> (<i>Manage deployments</i>), el lápiz (<i>Edit</i>), <b>Versión</b>: <span class="tecla">Nueva versión</span> (<i>New version</i>) → <span class="tecla">Implementar</span>.</li>
+        </ol>
+        <p>Así la dirección no cambia y no hay que tocar nada en la app.</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Quitar el puente</h3>
+        <p>En la app, [[Pont contra bloquejos]] → [[Treu el pont]]. Después, si queréis, borrad el proyecto en script.google.com.</p>
+      </div>
+      <div class="caixa">
+        <h3>Si cambia el administrador</h3>
+        <p>El puente está en la cuenta de Google del club, no en la de la persona que lo hizo: cuando cambia la junta o el administrador, no hay que rehacerlo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · El puente del club</span><span>8</span></div>
+</section>
+
+</body>
+</html>

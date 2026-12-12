@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Plantilla del manual (eines/manual). Captures: captures.mjs; PDF: fes.mjs. els noms dels botons, entre dobles claudàtors (els tradueix fes.mjs amb js/idioma.js). -->
+<head>
+<meta charset="utf-8">
+<title>Xoriguer Club · User guide</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1E2A3B; font-size: 9.8pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pag { width: 210mm; height: 297mm; padding: 14mm 15mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF8F2; }
+  .pag:last-child { page-break-after: auto; }
+  .peu { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7A8494; border-top: 1px solid #E3DCCD; padding-top: 2.5mm; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 18pt; margin: 0 0 1mm; font-weight: 800; }
+  h2 small { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2650F; margin-bottom: 1mm; }
+  h3 { font-size: 11pt; margin: 0 0 1.2mm; font-weight: 700; }
+  p { margin: 0 0 2mm; }
+  .intro { font-size: 10.5pt; color: #41506A; margin-bottom: 4.5mm; }
+  ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: .8mm; }
+
+  .portada { background: linear-gradient(160deg, #24344A 0%, #1E2A3B 55%, #1A2533 100%); color: #F6EFE2; padding: 0; }
+  .portada .dalt { padding: 18mm 18mm 0; display: flex; gap: 8mm; align-items: center; }
+  .portada .dalt img { width: 30mm; height: 30mm; border-radius: 7mm; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .portada .marca { font-size: 11pt; letter-spacing: 4px; color: #FFA82E; font-weight: 700; }
+  .portada h1 { color: #F6EFE2; font-size: 34pt; margin-top: 2mm; }
+  .portada .sub { font-size: 14pt; color: #B9B2A5; margin: 0; }
+  .portada .lema { margin: 10mm 18mm 0; font-size: 13.5pt; line-height: 1.4; max-width: 165mm; }
+  .portada .lema b { color: #FFA82E; }
+  .pantalla { margin: 8mm 18mm 0; border-radius: 3mm; overflow: hidden; border: 1px solid #41506A; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .pantalla img { display: block; width: 100%; }
+  .instal { margin: 8mm 18mm 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .instal div { background: #27354A; border: 1px solid #41506A; border-radius: 3.5mm; padding: 4mm 4.5mm; font-size: 9pt; color: #B9B2A5; }
+  .instal b { display: block; color: #F6EFE2; font-size: 10.5pt; margin-bottom: 1mm; }
+  .instal code { color: #FFA82E; font-family: Consolas, monospace; font-size: 8.5pt; }
+  .portada .nota { margin: 6mm 18mm 0; font-size: 9.5pt; color: #B9B2A5; }
+
+  .fila { display: grid; grid-template-columns: 50mm 1fr; gap: 7mm; align-items: start; margin-bottom: 5mm; }
+  .fila.inv { grid-template-columns: 1fr 50mm; }
+  .fila.estreta { grid-template-columns: 44mm 1fr; }
+  .mobil { position: relative; border-radius: 4.5mm; border: 1.2mm solid #1E2A3B; overflow: hidden; background: #1E2A3B; box-shadow: 0 2mm 5mm rgba(30,42,59,.18); aspect-ratio: 780 / 1688; }
+  .mobil img { display: block; width: 100%; }
+  .mobil + .peu-foto { font-size: 8pt; color: #7A8494; text-align: center; margin-top: 1.5mm; }
+  .exemple { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) rotate(-14deg); background: #F2650F; color: #fff; font-weight: 800; font-size: 9pt; letter-spacing: 2px; padding: 1mm 4mm; border-radius: 1mm; }
+  .caixa { background: #fff; border: 1px solid #E3DCCD; border-left: 1.5mm solid #FFA82E; border-radius: 2.5mm; padding: 3mm 4.5mm; margin-bottom: 3.2mm; }
+  .caixa.blau { border-left-color: #1E2A3B; }
+  .caixa h3 { font-size: 10.3pt; }
+  .caixa p:last-child, .caixa ul:last-child, .caixa ol:last-child { margin-bottom: 0; }
+  .dues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.5mm; margin-bottom: 4mm; }
+  .tecla { display: inline-block; background: #1E2A3B; color: #F6EFE2; border-radius: 1.2mm; padding: 0 1.6mm; font-size: 8.4pt; font-weight: 600; white-space: nowrap; line-height: 1.5; }
+  .num { display: inline-flex; width: 6mm; height: 6mm; border-radius: 50%; background: linear-gradient(#FFA82E, #F2650F); color: #1E2A3B; font-weight: 800; align-items: center; justify-content: center; font-size: 9pt; margin-right: 1.5mm; }
+  table.rols { width: 100%; border-collapse: collapse; font-size: 9.3pt; margin-bottom: 4mm; background: #fff; }
+  table.rols th, table.rols td { text-align: left; padding: 2mm 3mm; border-bottom: 1px solid #EDE5D5; vertical-align: top; }
+  table.rols th { background: #1E2A3B; color: #F6EFE2; font-weight: 700; }
+  .preg h3 { font-size: 10pt; margin-bottom: .6mm; }
+  .preg p { font-size: 9.2pt; color: #41506A; margin-bottom: 2.6mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="pag portada">
+  <div class="dalt">
+    <img src="../../icons/icon-512.png" alt="">
+    <div>
+      <div class="marca">XORIGUER</div>
+      <h1>Club</h1>
+      <p class="sub">User guide</p>
+    </div>
+  </div>
+  <p class="lema">The app for your cycling club: <b>rides by pace group, routes with map and profile, members and licences, weather forecast, safety and leaderboard</b>. Free, no ads and no account.</p>
+  <div class="pantalla"><img src="captures/@L@/inici-ordinador.jpg" alt=""></div>
+  <div class="instal">
+    <div><b>Web</b><code>xoriguer.dev/xoriguer-club</code> in any browser, iPhone included. It can be added to the home screen.</div>
+    <div><b>Android</b>APK at <code>xoriguer.dev</code>, “Xoriguer Club” page. On the phone it shows up as “Club”.</div>
+    <div><b>Windows</b>Installer at <code>xoriguer.dev</code>. Handy for the club secretary and for creating the club server.</div>
+  </div>
+  <p class="nota">It updates itself: every time it opens it checks for a new version and tells you. You can also check in [[Ajustos]] → [[Quant a]] → [[Busca actualitzacions]]. This guide is in [[Ajustos]] → [[Quant a]] → [[Manual]] (PDF).</p>
+</section>
+
+<!-- 2 · GETTING STARTED -->
+<section class="pag">
+  <h2><small>To begin</small>Getting started</h2>
+  <p class="intro">Xoriguer Club keeps the whole club on your phone or computer, encrypted. No account needed. If the committee wants to work from several devices and give every member their own link, connect the club to a server (page 18).</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/intro.jpg" alt=""></div></div>
+    <div>
+      <h3>The introduction when the app opens</h3>
+      <p>The first time, a short introduction appears in a few steps: [[Següent]] to go on, [[Enrere]] to go back, [[Salta]] to close it and [[Som-hi!]] at the end. If you tick [[No ho tornis a mostrar en obrir l'app]], it won't appear again.</p>
+      <p>To turn it back on: [[Ajustos]] → [[Explicació en obrir l'app]] → tick [[Mostra l'explicació cada vegada que s'obre l'app]]. [[Mira l'explicació]] shows it right away.</p>
+      <h3>Try it with a sample club</h3>
+      <p>In [[Ajustos]] → [[Dades d'exemple]] → [[Carrega l'exemple]] (or on Home, the first time, [[Prova-ho amb un club d'exemple]]). A made-up club appears with members, routes and rides. It replaces whatever is there: do it before entering your real data, and then [[Esborra-ho tot]].</p>
+      <h3>The menu</h3>
+      <p>On a computer, the menu is on the left. On a phone, at the bottom: {{Inici}}, {{Sortides}}, {{Rutes}}, {{Socis}} and [[Més]] (leaderboard, polls, accounts, kit, organised sportive, general meeting, safety, the club and settings).</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>The club: details and groups</h3>
+      <p>In [[El club]] fill in the name, initials, badge ([[Escut o logo]]), email, phone and website.</p>
+      <p>In <b>{{On i quan sortim}}</b> type the town and press [[Cerca]]: that tells the app where to look up the weather. Also set the usual meeting point and time; they are filled in for every new ride.</p>
+      <p><b>{{Grups per ritme}}.</b> By default there are Group A (30 km/h), B (27) and C (23). Tap one to change its name, average speed on the flat, colour and description, or add more with [[Nou grup]]. The average is used to estimate how long each route will take.</p>
+      <div class="caixa">
+        <h3>Make it yours</h3>
+        <p>Groups can be whatever you like: “Fast”, “Easy”, “Gravel”, “Beginners”... Each ride can have a different route for each group.</p>
+      </div>
+    </div>
+    <div><div class="mobil"><img src="captures/@L@/club.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>2</span></div>
+</section>
+
+<!-- 3 · HOME -->
+<section class="pag">
+  <h2><small>Every day</small>Home and calendar</h2>
+  <p class="intro">Home shows at a glance what's coming up: the next ride, the weather and what needs sorting out.</p>
+  <div class="fila">
+    <div><div class="mobil" style="aspect-ratio:780/2300"><img src="captures/@L@/inici.jpg" alt=""></div></div>
+    <div>
+      <h3>What's on Home</h3>
+      <ul>
+        <li><b>The next ride:</b> day, time, meeting point, the groups with their distances and how long until it starts. Below, the forecast for the start time. [[Obre la sortida]] or [[Comparteix]].</li>
+        <li><b>Licence and fee alerts:</b> how many members have an expired or soon-to-expire licence, and how many haven't paid this year's fee. Tap the alert to see the list.</li>
+        <li><b>Figures:</b> active members, rides done, club kilometres and average riders per ride.</li>
+        <li><b>Monthly challenge:</b> the kilometres you have ridden together this month, against the target.</li>
+        <li><b>Most kilometres:</b> the top five of the leaderboard.</li>
+        <li><b>Notice board:</b> time changes, the dinner, kit orders... Add one with [[Nou avís]]; the bin deletes it. With a synced club, members see them too.</li>
+        <li><b>Also on the calendar:</b> the following rides.</li>
+      </ul>
+      <div class="caixa blau">
+        <h3>The ride calendar</h3>
+        <p>In <b>{{Sortides}}</b> you'll find them all, by month, with three tabs: [[Properes]], [[Fetes]] and [[Anul·lades]]. Each ride shows the groups, the distances and how many people have signed up (or came).</p>
+        <p>[[Calendari]] downloads all upcoming rides as an <b>.ics</b> file: open it and they are added to your phone or computer calendar.</p>
+      </div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>3</span></div>
+</section>
+
+<!-- 4 · NEW RIDE -->
+<section class="pag">
+  <h2><small>Rides</small>Planning a ride</h2>
+  <p class="intro">A ride has a day, a time, a meeting point and <b>a route for each pace group</b>, each with its own ride leader and sweeper.</p>
+  <div class="fila">
+    <div><div class="mobil" style="aspect-ratio:780/2900"><img src="captures/@L@/sortida-nova.jpg" alt=""></div></div>
+    <div>
+      <h3><span class="num">1</span>The details</h3>
+      <p>[[Nova sortida]] (in Rides or on Home). Choose the type (club ride, sportive, race, beginners, social), add a title, the day and the time. By default it's next Saturday, at the club's usual time and meeting point.</p>
+      <h3><span class="num">2</span>The groups</h3>
+      <p>Tick the groups taking part. For each one:</p>
+      <ul>
+        <li><b>{{Ruta}}:</b> one of the club routes. The distance and climbing are filled in automatically. If you don't have one, choose “{{Sense ruta (escriu els km)}}” and type the distance and climbing.</li>
+        <li><b>[[Cap de grup]]:</b> sets the pace and the way.</li>
+        <li><b>[[Escombra]]:</b> rides at the back and doesn't pass anyone.</li>
+      </ul>
+      <p>Each group can ride a different route: the fast one adds a climb and the easy one takes a shortcut.</p>
+      <h3><span class="num">3</span>The rest</h3>
+      <ul>
+        <li><b>[[Parada (cafè o avituallament)]]:</b> where the group stops.</li>
+        <li><b>{{Reagrupaments a dalt dels ports}} and {{Ningú torna sol}}:</b> set <b>for each group</b> (the fast group may not regroup, the school does). By default, those of [[El club]] → each group. They show on the ride and in the message.</li>
+        <li><b>[[Notes]]:</b> anything riders should know (bring a gilet, roadworks...).</li>
+        <li><b>[[Repeteix]]:</b> creates the same ride every week for 4, 8 or 12 weeks. <b>Each copy is independent</b>: when you edit one, [[Aplica també a les següents]] carries the change to the following ones.</li>
+      </ul>
+      <p>[[Desa]] and the ride opens.</p>
+      <div class="caixa">
+        <h3>Quicker</h3>
+        <p>From a route, [[Fes-ne una sortida]] creates the ride with that route for every group. And from a past ride, [[Duplica]] copies it to the following week.</p>
+      </div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>4</span></div>
+</section>
+
+<!-- 5 · THE RIDE -->
+<section class="pag">
+  <h2><small>Rides</small>On the day</h2>
+  <p class="intro">Tap a ride to open it: the forecast, the groups, who has signed up and every action.</p>
+  <div class="fila">
+    <div><div class="mobil" style="aspect-ratio:780/1750"><img src="captures/@L@/sortida.jpg" alt=""></div></div>
+    <div>
+      <h3>Forecast and warnings</h3>
+      <p>Up to 15 days ahead, the app checks the weather for the start time (Open-Meteo): sky, temperature (at the start and the maximum), chance of rain, wind with its direction, and gusts. When needed it warns about <b>rain, ice in shady spots, heat, strong wind or gusts</b>. The town must be set in [[El club]]. Wind stretch by stretch and the temperature at the highest point: page 8.</p>
+      <h3>The groups</h3>
+      <p>Each group with its distance, climbing, <b>estimated time</b> (from the group's average and the climbing), difficulty (1 to 4 bars), ride leader and sweeper. [[Ruta]] opens the map and the profile.</p>
+      <h3>Who's coming: signing members up</h3>
+      <p>[[Apunta socis]]: choose which group each person rides with. [[Tothom al seu grup]] puts every member in their usual group. With a synced club, members sign up themselves from their link.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Taking attendance</h3>
+      <p>On the day or afterwards (not before), [[Passa llista]]: it starts empty; [[Copia els apuntats]] adds those who signed up, then remove or add whoever you need. <b>The group's planned kilometres count</b> for the leaderboard, the challenge and the card. Without a register, the ride doesn't count. You can also use the Ride-day list (page 6).</p>
+      <h3>Car sharing</h3>
+      <p>For rides that start far away: [[Afegeix un cotxe]] with the driver, free seats and who's going.</p>
+      <h3>Edit, duplicate, delete</h3>
+      <p>[[Edita]] changes anything. [[Duplica]] copies it to the following week. [[Esborra]] removes it together with the attendance list (cannot be undone).</p>
+    </div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/passa-llista.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>5</span></div>
+</section>
+
+<!-- 5b · GUESTS AND THE RIDE-DAY LIST -->
+<section class="pag">
+  <h2><small>Rides</small>Guests and the Ride-day list</h2>
+  <p class="intro">On ride day, the ride leader has at hand who is coming, how to call their family and who is back.</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/llista-dia.jpg" alt=""></div></div>
+    <div>
+      <h3>The Ride-day list</h3>
+      <p>On the ride, [[Llista del dia]]: one tab per group with sign-ups and guests. For each: [[Truca]] the emergency contact (for a minor on a school ride, the guardian), the {{Salut}} icon if they agreed to store health data, the licence status and the [[Ha sortit]] and [[Arribat]] buttons.</p>
+      <p>At the top, {{Han sortit}} and {{Arribats}} N/N: on arrival you see at a glance if anyone is missing. [[Tots han sortit]] ticks everyone. <b>Works offline</b>: the data is already on the phone. The committee and ride leaders can see it.</p>
+      <p>[[Confirma la llista]] takes the register: whoever set off counts as attending.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Guests</h3>
+      <p>Someone coming to try: [[+ Convidat]] on the ride or in the register. Name, phone, emergency contact, {{Cobertura}} ({{Té llicència (federat)}}, {{Llicència de dia}} or {{Sense cobertura}}), group and who invited them.</p>
+      <p>The app keeps the <b>season register</b> (Members → [[Convidats]]): how many trial rides each guest has done. Past the limit (3 by default, in [[El club]]) it warns you to suggest joining. [[Fes-lo soci]] opens a member record with the name and phone.</p>
+      <div class="caixa"><h3>No cover</h3><p>Guests without cover and members without a valid licence get a red warning, {{Sense cobertura d'accidents}}. It doesn't block anything: the club decides. Guests never appear in members' links. From their link, a member can say [[Hi porto un convidat]].</p></div>
+    </div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/convidat.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User manual</span><span>6</span></div>
+</section>
+
+<!-- 6 · SHARE AND CANCEL -->
+<section class="pag">
+  <h2><small>Rides</small>Sharing, calendar and cancelling</h2>
+  <p class="intro">Rides are sent to the club's WhatsApp group as a message, a link or a QR code.</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/enllac-qr.jpg" alt=""></div></div>
+    <div>
+      <h3>[[Comparteix]]: the message</h3>
+      <p>Prepares a text with the day, time, meeting point, each group with distance, climbing, estimated time and leader, the stop and “Helmet and lights required”. Choose WhatsApp or another app (on a computer, [[Copia]]).</p>
+      <h3>[[Enllaç i QR]]</h3>
+      <p>A link that carries the ride inside it: no server needed. Whoever opens it sees the groups, the route on the map, the profile and the forecast, with three buttons:</p>
+      <ul>
+        <li>[[Hi vaig]]: picks a group and sends a confirmation message.</li>
+        <li>[[Al calendari]]: adds it to their calendar.</li>
+        <li>[[Desa-la]]: if they also use Xoriguer Club, they keep it.</li>
+      </ul>
+      <p>[[Copia l'enllaç]] or [[Envia]]. The QR works well on a poster or shown at the café. The link carries no phone numbers or member names, only the leader's and the sweeper's.</p>
+      <p>If someone sends you a ride link, you can also paste it in [[Ajustos]] → [[Obre una sortida compartida]].</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>[[Al calendari]]</h3>
+      <p>Inside the ride, downloads an <b>.ics</b> file with this ride. In [[Sortides]] → [[Calendari]], all upcoming rides at once.</p>
+      <h3>[[Anul·la]]</h3>
+      <p>If it rains or not enough people are coming: choose the reason (bad weather, rain forecast, strong wind, too few riders, clashes with a sportive...), add details if needed, and [[Anul·la]]. The app asks whether to tell the group and prepares the “ride cancelled” message.</p>
+      <p>The ride moves to the [[Anul·lades]] tab. If it goes ahead after all, open it and [[Torna-la a activar]].</p>
+    </div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/anulla.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>7</span></div>
+</section>
+
+<!-- 7b · WIND AND ORGANISED SPORTIVE (1.3.0) -->
+<section class="pag">
+  <h2><small>Rides</small>Wind along the route and organised sportive</h2>
+  <p class="intro">The wind each group will meet along the route, and everything to prepare when the club organises a sportive.</p>
+  <div class="fila">
+    <div><div class="mobil" style="aspect-ratio:660/805"><img src="captures/@L@/vent.jpg" alt=""></div></div>
+    <div>
+      <h3>{{Vent sobre el recorregut}}</h3>
+      <p>In the ride's page (up to 15 days ahead, for groups with a route), the app works out when the group will pass each 2 km stretch, from its average speed, and checks the forecast wind there (Open-Meteo). It sums it up in one sentence: for example, “headwind on the way back between km 78 and 113”.</p>
+      <p>Under the profile, a <b>colour strip</b>: red, {{De cara fort}}; orange, {{De cara}}; grey, {{Lateral o fluix}}; green, {{D'esquena}}. Strong gusts are mentioned too.</p>
+      <p>On loops that start and finish in the same place, if riding it the other way round would give the last third much less headwind, the app suggests <b>riding the loop in reverse</b>.</p>
+      <h3>Temperature at the highest point</h3>
+      <p>It shows the altitude and kilometre of the highest point, when the group will get there and the forecast temperature there and at the start, with clothing advice (a gilet for the descent, arm and leg warmers, or winter kit). It is a guide.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>{{Marxa organitzada}}</h3>
+      <p>In [[Més]] → {{Marxa organitzada}} → [[Nova marxa]] (or, on a ride of the sportive type, [[L'organitza el club]]). The app adds the usual paperwork with the <b>deadline counted back</b> from the day of the event: the federation (60 calendar days before), the Catalan Traffic Service (30 working days, without weekends or Catalan public holidays), town councils, insurance, ambulance, feed stations, volunteers, day licences and signage.</p>
+      <ul>
+        <li><b>{{Tasques}}:</b> who is responsible, status and a note. Overdue ones show {{Va tard}}, and a warning appears on Home. [[Afegeix una tasca]] for your own.</li>
+        <li><b>{{Voluntaris}}:</b> marshal points with the kilometre, time and who goes. [[Comparteix la llista]] sends it to the group.</li>
+        <li><b>{{Inscrits}}:</b> name, route, licence (member of a federation or day licence) and whether they have paid; places and the total. [[Exporta CSV]].</li>
+      </ul>
+      <div class="caixa"><h3>A guide only</h3><p>Deadlines and fees are a guide: always check the official source (links to tramits.gencat.cat and ciclisme.cat). Local holidays are not included.</p></div>
+    </div>
+    <div><div class="mobil" data-dialeg="1900"><img src="captures/@L@/marxa.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>8</span></div>
+</section>
+
+<!-- 7 · ROUTES -->
+<section class="pag">
+  <h2><small>Where we ride</small>Routes</h2>
+  <p class="intro">The club's routes, with map, profile and difficulty. They are used in rides.</p>
+  <div class="fila">
+    <div><div class="mobil" style="aspect-ratio:780/1000"><img src="captures/@L@/rutes.jpg" alt=""></div></div>
+    <div>
+      <h3>Importing GPX or TCX</h3>
+      <p>[[Importa GPX o TCX]] and choose one or more files. Get them from Strava, Komoot, Garmin Connect or Wikiloc (export the route as GPX). On a computer you can also drag them onto the window.</p>
+      <p>The list shows each route with distance, climbing, type (road, gravel, MTB), difficulty and a small profile.</p>
+      <div class="caixa blau">
+        <h3>Difficulty</h3>
+        <p>Worked out from distance and climbing: from easy to very hard, 1 to 4 bars. It's a guide: it helps decide which group rides which route.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>A route</h3>
+      <ul>
+        <li><b>Map</b> (OpenStreetMap): drag to move it; zoom with the wheel or + and −; [[Centra]] shows the whole route again. The green dot is the start and the red one the finish.</li>
+        <li><b>Profile</b> with elevations and kilometres.</li>
+        <li><b>Distance, climbing, highest point and difficulty.</b></li>
+        <li><b>Hardest climb:</b> how many metres it climbs, over how many kilometres, the average gradient and at which kilometre it starts.</li>
+        <li><b>Estimated time per group</b>, from each group's average.</li>
+      </ul>
+      <p>You can change the name and type and add notes (“heavy traffic on Sundays”). Buttons: [[Fes-ne una sortida]], [[Baixa el GPX]] (to put it on your GPS) and [[Com arribar a l'inici]] (opens phone navigation to the start).</p>
+    </div>
+    <div><div class="mobil" style="aspect-ratio:780/1700"><img src="captures/@L@/ruta.jpg" alt="" style="margin-top:-12%"></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>9</span></div>
+</section>
+
+<!-- 8 · MEMBERS -->
+<section class="pag">
+  <h2><small>The people</small>Members</h2>
+  <p class="intro">The member list with each person's licence, fee, kit size and emergency contact.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/socis.jpg" alt=""></div></div>
+    <div>
+      <h3>The list</h3>
+      <p>Search by name, phone or licence number. Filters: [[Tots]], [[Llicència]] (expired or about to; supporters and those who don't need one are left out), [[Renovacions]], [[Quota pendent]], [[Convidats]] and [[De baixa]].</p>
+      <h3>Adding members</h3>
+      <p>One by one with [[Nou soci]], or all at once with [[Importa CSV]] (a spreadsheet saved as CSV). It needs a <b>name</b> column; it also understands phone, email, group, licence, federacion, expiry, fee, size, emergency, emergency_phone and alta. Members already in the list are not duplicated.</p>
+      <p>[[Exporta]] downloads the list as CSV to open in Excel or LibreOffice. <b>Medical information is never exported.</b></p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>The member record</h3>
+      <ul>
+        <li><b>Details:</b> photo, name, {{Tipus de soci}} (rider, supporter, youth or family), group, phone, e-mail and date of birth (for minors, see page 12).</li>
+        <li><b>Licence:</b> {{Tipus de llicència}} (FCC, RFEC, another federation, another club, Bike Card or none), number and <b>expiry</b>, and whether the club arranged it. The Bike Card shows a warning: it covers neither medical care nor organised rides.</li>
+        <li><b>Fee:</b> tick it when paid, with amount, date and method. <b>The income entry is created in Accounts</b>; untick it and it is deleted.</li>
+        <li><b>Emergencies:</b> the contact and, if the member consents, the medical information.</li>
+        <li><b>[[Soci actiu]]:</b> if they leave, untick it (with the date and reason) instead of deleting them. Their kilometres are kept and their link is withdrawn.</li>
+      </ul>
+      <p>At the bottom: [[Fitxa d'emergència]], [[Carnet]], [[Enllaç del soci]] (with a synced club) and [[Esborra el soci]].</p>
+    </div>
+    <div><div class="mobil" style="aspect-ratio:780/1850"><img src="captures/@L@/soci.jpg" alt="" style="margin-top:-9%"></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>10</span></div>
+</section>
+
+<!-- 9 · CARD AND EMERGENCY -->
+<section class="pag">
+  <h2><small>The people</small>Membership card and emergency card</h2>
+  <p class="intro">Two cards to keep handy: the membership card to identify yourself and the emergency card in case of an accident.</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/carnet.jpg" alt=""></div></div>
+    <div>
+      <h3>The membership card</h3>
+      <p>In the member record, [[Carnet]]: the club name, the member's name and photo, member number, group, licence with federation and expiry date, whether this year's fee is paid, and the season's kilometres and rides.</p>
+      <p>The <b>QR code</b> holds the same details as text: any phone can read it, for example at a sportive or a shop that gives members a discount.</p>
+      <p>If the club is synced, every member has their card on their phone, through their link (page 20). Inactive members have no card.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>The emergency card</h3>
+      <p>Made for a bad moment on the road: the member's name, photo and licence, who to contact with a button to call them, medical information and the [[Truca al 112]] button.</p>
+      <p>Open it from the member record or, faster, from [[Seguretat]] → [[Fitxes d'emergència]]: search for the name and there it is.</p>
+      <div class="caixa">
+        <h3>Tip</h3>
+        <p>Make sure each ride's leader and sweeper have the app on their phone with the club's data. With a synced club, ride leaders have access with their own user.</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Health data</h3>
+        <p>Medical information never appears in ride links or in the CSV. Only the committee and the club's ride leaders can see it.</p>
+      </div>
+    </div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/emergencia.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>11</span></div>
+</section>
+
+<!-- 9b · MINORS, CONSENT AND RENEWALS -->
+<section class="pag">
+  <h2><small>People</small>Minors, consent and renewals</h2>
+  <p class="intro">Members' personal data, with their permission, and minors with their guardian.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/menor.jpg" alt=""></div></div>
+    <div>
+      <h3>Minors</h3>
+      <p>From the date of birth the app works out the age and adds the {{Menor}} tag. The record shows {{Menor: tutors i autorització}}: two guardians (name, phone, e-mail), {{Qui el pot recollir}} and this season's consent, which the guardian signs with a finger ([[Signa l'autorització]]) or from the minor's link.</p>
+      <p>On school rides, the emergency contact is the guardian, and the Ride-day list warns if the consent is missing. Under 14, the guardian gives the consents.</p>
+      <h3>Renewals</h3>
+      <p>Members → [[Renovacions]]: who has a licence valid for next season and who doesn't. Home shows a reminder from a month before the season starts until six weeks after.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Consent</h3>
+      <p>In the member record, {{Protecció de dades}}: {{Ha llegit la informació bàsica de protecció de dades}}, {{Dades de salut (per a una urgència)}}, {{Fotos i xarxes socials}} and {{Sortir a la classificació que veuen els socis}}, each with its date.</p>
+      <p>Without health consent, medical information can't be filled in (and if withdrawn, it is erased). Without ranking consent, they don't appear in members' links.</p>
+      <div class="caixa blau"><h3>From their link</h3><p>On the Card tab, the member reads the club's notice (in [[El club]] → [[Edita la clàusula]]) and chooses what to consent to ([[Llegeix i tria]]). The club receives it automatically.</p></div>
+    </div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/soci-consent.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User manual</span><span>12</span></div>
+</section>
+
+<!-- 10 · LEADERBOARD AND POLLS -->
+<section class="pag">
+  <h2><small>The group</small>Leaderboard, challenge and polls</h2>
+  <p class="intro">Everyone's kilometres come straight from taking attendance. And club decisions, from a poll.</p>
+  <div class="fila">
+    <div><div class="mobil" style="aspect-ratio:780/2000"><img src="captures/@L@/ranquing.jpg" alt=""></div></div>
+    <div>
+      <h3>Leaderboard</h3>
+      <p>By season (choose the year at the top): club kilometres, rides done, how many riders came and the average per ride. The table ranks members by [[Quilòmetres]], [[Sortides]] or [[Desnivell]], with medals for the top three.</p>
+      <p>What counts is the distance <b>of the group each member rode with</b>, on rides where attendance was taken.</p>
+      <h3>Monthly challenge</h3>
+      <p>A kilometre target for all members together each month (for example, 3,000 km). Change it on the same page, in [[Objectiu]]. Home shows how the month is going with a bar.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Polls</h3>
+      <p>To decide the dinner date, the sportive route or the jersey colour. [[Nova enquesta]]: the question, one option per line and, if you like, the closing date.</p>
+      <p>Each poll shows whether it is open, how many votes it has and the results as bars.</p>
+      <ul>
+        <li>With a synced club, <b>members vote from their link</b> and can change their vote until it closes.</li>
+        <li>Otherwise, or for people who tell you in person: [[Apunta un vot]].</li>
+        <li>[[Qui ha votat]]: what each person voted and who hasn't yet.</li>
+        <li>[[Comparteix]] sends the results to the group; [[Edita]] changes the question or closes the poll.</li>
+      </ul>
+    </div>
+    <div><div class="mobil"><img src="captures/@L@/enquestes.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>13</span></div>
+</section>
+
+<!-- 11 · ACCOUNTS AND KIT -->
+<section class="pag">
+  <h2><small>Running the club</small>Accounts and kit</h2>
+  <p class="intro">The club's money and kit orders. With a synced club, only the committee and administrators can see them.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/comptes.jpg" alt=""></div></div>
+    <div>
+      <h3>Accounts</h3>
+      <p>[[Ingrés]] or [[Despesa]]: date, amount, description, category (fees, licences, kit, sponsorship, grants, sportives and races, equipment, insurance, dinners and events, other) and notes.</p>
+      <p>For each year: income, expenses, the year's result and the overall balance, plus a summary by category. Tap an entry to change or delete it. [[Exporta CSV]] downloads the year's entries for the accountant or the AGM.</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Kit</h3>
+      <p>When the club places a kit order: [[Nova comanda]] for each member with the item (jersey, shorts, jacket, gilet, arm warmers, socks, gloves...), the size (taken from their record), the quantity and the price. Tick [[Pagat]] and [[Lliurat]] as it happens.</p>
+      <p>At the top: items, amount collected and amount still due. The <b>{{Per demanar al proveïdor}}</b> box adds up how many items of each size to order. [[Exporta]] downloads it as CSV.</p>
+    </div>
+    <div><div class="mobil"><img src="captures/@L@/equipacio.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>14</span></div>
+</section>
+
+<!-- 12 · SAFETY -->
+<section class="pag">
+  <h2><small>Safety</small>Group safety</h2>
+  <p class="intro">What to know before setting off and what to do if something happens.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/seguretat.jpg" alt=""></div></div>
+    <div>
+      <h3>If there's an accident: PAS</h3>
+      <ul>
+        <li><b>Protect:</b> stop the group, warn traffic and get people off the road.</li>
+        <li><b>Alert:</b> [[Truca al 112]] if it is life-threatening. If not, first call the licence insurer: they will tell you which partner centre to go to.</li>
+        <li><b>Help:</b> if they're breathing, don't take their helmet off. Open their card with [[Fitxes d'emergència]].</li>
+      </ul>
+      <h3>Pre-ride check</h3>
+      <p>A checklist to go through: tyres, brakes, chain, wheels, lights, helmet, spares, water, phone and licence. [[Torna a començar]] clears it.</p>
+      <h3>Group rules and signals</h3>
+      <p>The rules (helmet compulsory, lights per club rule, at most two abreast, regrouping, nobody rides home alone...) are changed with [[Edita les normes]] and sent with [[Comparteix]]. Under <b>{{Senyals del grup}}</b>: hole, move over (obstacle on that side), turn, stop, slowing, puncture, car, take a turn.</p>
+    </div>
+  </div>
+  <div class="tres">
+    <div>
+      <h3>Signed rules</h3>
+      <p>Each season, members sign that they know the rules and the liability waiver. [[Signatures]] shows who signed and when, with the signature; [[Signa aquí]] lets a member sign on the same phone, with a finger. [[Edita el text]] changes the waiver. With a synced club, they sign from their link.</p>
+      <h3>Accident log</h3>
+      <p>[[Registra un accident]]: date, time, ride, injured rider, place ([[Ubicació actual]]), what happened, injuries, witnesses, 112 and medical centre. The app counts <b>the days left to report it to the insurer</b> (red with 2 or fewer) and the share button prepares the <b>claim report</b> in the right format.</p>
+    </div>
+    <div class="mobil" style="aspect-ratio:780/1350"><img src="captures/@L@/signatures.jpg" alt="" style="margin-top:-12%"></div>
+    <div class="mobil" style="aspect-ratio:780/1350"><img src="captures/@L@/accident.jpg" alt="" style="margin-top:-8%"></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>15</span></div>
+</section>
+
+<!-- 12b · INSURANCE, SEASON AND FEES -->
+<section class="pag">
+  <h2><small>Organisation</small>Insurance, season and fees</h2>
+  <p class="intro">What the committee sets up once: the policies, when the season starts and what each member pays.</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/polissa.jpg" alt=""><span class="exemple">EXAMPLE</span></div></div>
+    <div>
+      <h3>Insurance</h3>
+      <p>In [[El club]] → {{Assegurances}}, [[Afegeix una pòlissa]] for each licence: name, insurer, {{Telèfon d'assistència}}, number, claims e-mail, days to report an accident, procedure link and licences covered. The app ships no phone numbers: the example only links to ciclisme.cat.</p>
+      <p>On the emergency card, under 112, {{Assistència de l'assegurança (no urgent)}} shows the phone of the member's policy and their licence number. Each accident counts the days left to report it and has the {{Comunicat signat i segellat pel club}} box.</p>
+    </div>
+  </div>
+  <div class="dues">
+    <div><img src="captures/@L@/club-temporada.jpg" alt="" style="width:100%;border-radius:3mm;display:block"></div>
+    <div>
+      <h3>Season and fees</h3>
+      <p>{{La temporada comença el}}: January (calendar year) or September (season 2026-27). Fees, the leaderboard, signed rules and renewals all use it.</p>
+      <p>{{Dies de gràcia de les quotes}} (60 by default): before warning about unpaid fees. {{Quota per tipus de soci}}: the amount filled in when you mark it paid.</p>
+      <div class="caixa"><h3>Guests and data protection</h3><p>Here you also set the guests' trial-ride limit, the privacy notice and whether the leaderboard appears in members' links.</p></div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User manual</span><span>16</span></div>
+</section>
+
+<!-- 12c · SEPA AND GENERAL MEETING (1.3.0) -->
+<section class="pag">
+  <h2><small>Organisation</small>Fees by direct debit and general meeting</h2>
+  <p class="intro">Collecting fees with a bank direct debit batch and running general meetings with the minute book. Only the committee has access.</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/remesa.jpg" alt=""></div></div>
+    <div>
+      <h3><span class="num">1</span>The creditor</h3>
+      <p>In [[El club]] → {{Domiciliació de quotes (SEPA)}}: the club's name, the <b>SEPA creditor identifier</b> (your bank gives it to you; [[Calcula-ho a partir del NIF]] suggests one) and the club's IBAN. The app checks the check digits.</p>
+      <h3><span class="num">2</span>The member</h3>
+      <p>In their record, {{Domiciliació bancària (SEPA)}}: the IBAN, the account holder (if not the member, e.g. a guardian), the mandate reference (filled in for you) and the date it was signed. This is private data: only the committee sees it; it never appears in the member's link, the CSV or for ride leaders.</p>
+      <h3><span class="num">3</span>The batch</h3>
+      <p>In {{Comptes}} (or [[El club]]), [[Remesa de quotes]]: active members without this season's fee and with a mandate, with the amount for their type. Pick them, set the collection date and [[Genera el fitxer]]: an XML file (pain.008, CORE) is downloaded to upload to the club's online banking. It is not sent anywhere.</p>
+      <p>Once the bank has collected it, [[Cobrada: marca les quotes]]: the fees are marked paid and the income is added to Accounts. If a debit bounces, [[Retornat]].</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>{{Assemblea}}</h3>
+      <p>[[Més]] → {{Assemblea}} → [[Convoca una assemblea]]: type, day, time, place and agenda. It can be posted on the notice board: members see it in their link and, if they have them on, get a notification.</p>
+      <ul>
+        <li><b>{{Assistents}}:</b> active members whose fee is up to date, each one {{Present}} or {{Representat}} by someone else.</li>
+        <li><b>{{Votacions}}:</b> by name; only those present and represented vote. [[Nova votació]], [[Tots a favor]] and then change whoever needs it.</li>
+        <li><b>{{Acta}}:</b> the text writes itself from the attendees, agenda and votes; you add the resolutions. The secretary and the chair sign with a finger and [[Signa i tanca l'acta]]: it gets a number and can no longer be changed.</li>
+      </ul>
+      <p>The <b>{{Llibre d'actes}}</b> and the <b>annual accounts</b> (by category, result and balance) can be downloaded [[Per imprimir]] or as text and CSV.</p>
+    </div>
+    <div><div class="mobil" data-dialeg="1900"><img src="captures/@L@/acta.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>17</span></div>
+</section>
+
+<!-- 13 · SYNCED CLUB: THE SERVER -->
+<section class="pag">
+  <h2><small>Synced club</small>The club server</h2>
+  <p class="intro">Without a server, everything lives on one device. With a server, <b>the committee and ride leaders work from several phones and computers with the same data</b>, and every member has a link to sign up, vote and sign.</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg="1450"><img src="captures/@L@/crea-servidor.jpg" alt=""></div></div>
+    <div>
+      <h3>It's free and it belongs to the club</h3>
+      <p>The server runs on the <b>club's Cloudflare account</b> (the free plan is enough). The data is encrypted there: neither Cloudflare nor Xoriguer can read it. One committee member does this once, in [[Ajustos]] → [[Club sincronitzat]] → [[Crea el servidor del club]].</p>
+      <h3>With a token (Windows or Android)</h3>
+      <ol>
+        <li>Create a free account at cloudflare.com with the <b>club's email</b> (not a personal one: committees change) and confirm the email.</li>
+        <li>In <b>My Profile → API Tokens</b>, <b>Create Token</b>, template <b>Edit Cloudflare Workers</b> → <b>Use template</b>.</li>
+        <li>In <b>Permissions</b>, <b>+ Add more</b>: <b>Account · D1 · Edit</b>. In <b>Account Resources</b>, the club's account; in <b>Zone Resources</b>, <b>All zones</b>.</li>
+        <li><b>Continue to summary</b> → <b>Create Token</b>. Copy the token and paste it into the app.</li>
+        <li>Enter your name, username and a password (at least 8 characters): you'll be the first <b>administrator</b>. [[Crea el servidor]].</li>
+      </ol>
+      <p>The app sets everything up and uploads the club's data. The token is only used at that moment; it isn't stored. The web version can't talk to Cloudflare: do this step in the Windows or Android app (afterwards everyone else can use the web).</p>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Or by hand</h3>
+      <p>[[Prefereixo instal·lar-lo a mà]]: at dash.cloudflare.com, create a D1 database and a Worker both called <b>xoriguer-club-servidor</b>, paste in the code ([[Copia el codi del servidor]]), bind the database with the name <b>DB</b> and copy the <b>…workers.dev</b> address into the app. Enter your user and [[Connecta]].</p>
+      <h3>Joining from another device</h3>
+      <p>Other committee members use [[Entra al club]] with the address, their username and password, or open the invitation link the administrator sends them. Any data already on that device is replaced by the club's.</p>
+      <div class="caixa">
+        <h3>Syncing is automatic</h3>
+        <p>It happens every half minute, when you save and when you return to the app. [[Sincronitza ara]] forces it. Under the title you can see when it last synced.</p>
+      </div>
+    </div>
+    <div><div class="mobil" data-dialeg="1500"><img src="captures/@L@/servidor-ma.jpg" alt=""><span class="exemple">EXAMPLE</span></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>18</span></div>
+</section>
+
+<!-- 14 · USERS, LINKS, BACKUPS -->
+<section class="pag">
+  <h2><small>Synced club</small>Users, links and backups</h2>
+  <p class="intro">Every committee member and ride leader has their own user. Members don't: they have a personal link.</p>
+  <table class="rols">
+    <tr><th style="width:32mm">Role</th><th>What they can do</th></tr>
+    <tr><td><b>{{Administrador}}</b></td><td>The whole club, plus creating and deactivating users and managing server backups.</td></tr>
+    <tr><td><b>{{Junta}}</b></td><td>The whole club: members, fees, accounts, kit, rides, routes...</td></tr>
+    <tr><td><b>{{Cap de grup}}</b></td><td>Rides, routes, notices, polls, attendance and accidents. No access to members, fees, accounts or kit.</td></tr>
+  </table>
+  <div class="quatre">
+    <div class="mobil" data-dialeg="990"><img src="captures/@L@/usuaris.jpg" alt=""></div>
+    <div class="mobil" data-dialeg="990"><img src="captures/@L@/usuari-creat.jpg" alt=""><span class="exemple">EXAMPLE</span></div>
+    <div class="mobil" data-dialeg="990"><img src="captures/@L@/enllacos.jpg" alt=""></div>
+    <div class="mobil" data-dialeg="990"><img src="captures/@L@/copies.jpg" alt=""></div>
+  </div>
+  <div class="dues">
+    <div>
+      <h3>Users</h3>
+      <p>[[Ajustos]] → [[Usuaris]] (administrators only) → [[Nou usuari]]: name, username (unaccented letters, numbers, dots and hyphens), role and password. An <b>invitation link</b> appears: send it by WhatsApp and <b>the password another way</b> (in person or by phone).</p>
+      <p>If someone leaves the committee or loses their phone: open their user and untick [[Actiu]]. They can no longer get in and, on their next attempt, the club's data is wiped from their device. Then renew the keys (page 22). Have at least two administrators.</p>
+      <h3>Your password and leaving</h3>
+      <p>[[Canvia la contrasenya]] changes your own password. [[Surt del club]] removes the club's data from this device (it stays on the server).</p>
+    </div>
+    <div>
+      <h3>Member links</h3>
+      <p>[[Ajustos]] → [[Enllaços dels socis]]: [[Crea l'enllaç]] for each member and send it with the WhatsApp button, [[Comparteix]] or the QR. It's personal: don't send it to the group. The list shows when they last opened it. If they lose it or leave, [[Retira l'enllaç]]; [[Enllaç nou]] creates another one (the old one stops working).</p>
+      <h3>Server backups</h3>
+      <p>The server makes <b>a backup every day</b> and keeps the last 10, encrypted. In [[Còpies del servidor]] (administrators) you can make one now ([[Fes una còpia ara]]) or go back to an earlier one ([[Torna-hi]]): every device will return to that day's data.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>19</span></div>
+</section>
+
+<!-- 15 · THE MEMBER -->
+<section class="pag">
+  <h2><small>Members</small>What members see with their link</h2>
+  <p class="intro">The member opens the link on their phone and they're in: <b>nothing to install, no username or password</b>. The app remembers the link; next time they just open Xoriguer Club.</p>
+  <div class="quatre">
+    <div><div class="mobil"><img src="captures/@L@/soci-sortides.jpg" alt=""></div><p class="peu-foto">[[Sortides]]</p></div>
+    <div><div class="mobil"><img src="captures/@L@/soci-carnet.jpg" alt=""></div><p class="peu-foto">[[Carnet]]</p></div>
+    <div><div class="mobil"><img src="captures/@L@/soci-signa.jpg" alt=""></div><p class="peu-foto">[[Llegeix i signa]]</p></div>
+    <div><div class="mobil"><img src="captures/@L@/soci-club.jpg" alt=""></div><p class="peu-foto">[[Club]]</p></div>
+  </div>
+  <div class="dues">
+    <div>
+      <h3>[[Sortides]]</h3>
+      <p>Upcoming rides with the forecast, each group with its route ([[Ruta]] opens the map and profile), leader, sweeper and who's going. [[Hi vaig]] in the chosen group and the club knows; if they can't make it, [[No hi vaig]]. [[Afegeix al calendari]] puts it in their calendar.</p>
+      <h3>[[Carnet]]</h3>
+      <p>Their membership card with licence, fee and QR, and the [[Truca al 112]] button.</p>
+      <h3>Signing the rules</h3>
+      <p>On the card, [[Llegeix i signa]]: they read the group rules and the waiver, type their name, sign with a finger and [[Signa]]. The committee sees it in [[Seguretat]] → [[Signatures]].</p>
+    </div>
+    <div>
+      <h3>[[Club]]</h3>
+      <p>Notice board posts, <b>open polls</b> (tap an option to vote; the vote can be changed until it closes), the season's <b>leaderboard</b>, the group rules and the club's contact details.</p>
+      <h3>[[Més]]</h3>
+      <p>Language, [[Actualitza ara]], the introduction when the app opens and the guide. [[Deixa d'usar aquest enllaç]] removes the club's data from the phone.</p>
+      <div class="caixa blau">
+        <h3>What they don't see</h3>
+        <p>No phone numbers, emails, fees or health data of other members. Only the names of who's going on each ride and the leaderboard.</p>
+      </div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>20</span></div>
+</section>
+
+<!-- 15b · PHONE NOTIFICATIONS AND BRIDGE -->
+<section class="pag">
+  <h2><small>Synced club</small>Phone notifications and bridge</h2>
+  <p class="intro">With a synced club, members and the committee can get notifications on their phone.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/soci-mes.jpg" alt=""></div></div>
+    <div>
+      <h3>Turning them on</h3>
+      <p>Members, in their link: [[Més]] → {{Avisos al mòbil}} → [[Activa els avisos]]. Committee and ride leaders, in [[Ajustos]]. Per device. Works in the Android app, the Windows app and on the web with Chrome, Edge, Firefox or Safari.</p>
+      <p>[[Quins avisos?]] chooses what arrives: new rides, changes, cancellations, noticeboard posts, polls, a reminder the evening before each ride and a licence about to expire. The committee can also be told when a member replies.</p>
+      <div class="caixa blau"><h3>No personal data</h3><p>Notifications never carry names, phone numbers or health data: only the title of the ride or post.</p></div>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>Anti-blocking bridge</h3>
+      <p>If the club server can't be reached (for example when Cloudflare is blocked during a football match), the administrator can add a bridge in [[Ajustos]] → [[Pont contra bloquejos]]. How to build it, step by step, is in the <b>Bridge guide</b> (Guia-Pont-en.pdf, next to this manual).</p>
+    </div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/soci-avisos.jpg" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User manual</span><span>21</span></div>
+</section>
+
+<!-- 15c · KEYS AND MEMBERS' DETAILS (1.3.0) -->
+<section class="pag">
+  <h2><small>Synced club</small>Renewing the keys and members' details</h2>
+  <p class="intro">When someone leaves the committee, the club's keys can be changed. And members can tell you from their link if their phone number or size has changed.</p>
+  <div class="quatre">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/renova-claus.jpg" alt=""></div><p class="peu-foto">{{Renova les claus del club}}</p></div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/claus-renovades.jpg" alt=""></div><p class="peu-foto">{{Claus renovades}}</p></div>
+    <div><div class="mobil" data-dialeg="1150"><img src="captures/@L@/soci-dades.jpg" alt=""></div><p class="peu-foto">{{Les meves dades}}</p></div>
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/canvis-pendents.jpg" alt=""></div><p class="peu-foto">{{Canvis pendents}}</p></div>
+  </div>
+  <div class="dues">
+    <div>
+      <h3>[[Renova les claus del club]]</h3>
+      <p>The club's data is encrypted with keys known to the committee and ride leaders. Deactivating someone removes their access to the server, but they could have kept a copy of the keys. So when you delete or deactivate a user, or move them from the committee to ride leader, the app offers to renew them. You can also do it at any time: [[Ajustos]] → {{Club sincronitzat}} → [[Renova les claus del club]] (administrators only).</p>
+      <p>The app makes new keys and re-encrypts the whole club. Committee and ride leader devices get them by themselves when they sync, without losing anything. Don't close the app while it works; if it is interrupted, [[Continua]] picks up where it left off. The club server must be up to date ([[Actualitza el servidor]]).</p>
+      <div class="caixa"><h3>Afterwards: members' links</h3><p>The old links stop working. When it finishes, [[Torna a enviar els enllaços]] makes new ones for the members who had one; send them from [[Enllaços dels socis]]. Server backups from before the change can no longer be restored.</p></div>
+    </div>
+    <div>
+      <h3>{{Les meves dades}} (the member)</h3>
+      <p>In their link, [[Carnet]] → [[Proposa canvis]]: the member types only what has changed (phone, email, emergency contact, size; medical information if they have consented; for a minor, the guardians and who can collect them) and [[Envia-ho a la junta]]. Their current details are not shown. Until the committee replies, they can change it ([[Canvia la proposta]]) or withdraw it ([[Retira-la]]).</p>
+      <h3>{{Canvis pendents}} (the committee)</h3>
+      <p>{{Socis}} shows the {{Canvis pendents}} notice: [[Revisa]] lists each proposal with the old value struck through and the new one in bold. [[Accepta]] applies it to the record; [[Rebutja]] discards it. The member sees the committee's answer. Ride leaders don't receive these proposals.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · User guide</span><span>22</span></div>
+</section>
+
+<!-- 16 · DATA SECURITY -->
+<section class="pag">
+  <h2><small>Peace of mind</small>Data security and questions</h2>
+  <p class="intro">A club holds its members' personal data. The app is built to keep it protected, but the club is responsible for it: ask members for permission and don't record health data unless you need to.</p>
+  <div class="fila">
+    <div><div class="mobil" data-dialeg><img src="captures/@L@/contrasenya.jpg" alt=""></div></div>
+    <div>
+      <div class="caixa blau">
+        <h3>Data encrypted on the device</h3>
+        <p>Everything is stored <b>encrypted (AES-256)</b> on the phone or computer: anyone copying the app's files can't read a thing. With a synced club, everything on the club server is encrypted too, and it travels encrypted between device and server.</p>
+      </div>
+      <h3>A password to open the app</h3>
+      <p>If other people use the phone or computer: [[Ajustos]] → [[Dades xifrades]] → [[Posa una contrasenya]] (at least 6 characters). Without it the data won't open, not even on this device. You can change it ([[Canvia la contrasenya]]) or remove it ([[Treu la contrasenya]]).</p>
+      <div class="caixa">
+        <h3>A forgotten password cannot be recovered</h3>
+        <p>Nobody can recover it, not even Xoriguer. You'd have to delete everything and restore a backup (or join the synced club again). Keep it somewhere safe.</p>
+      </div>
+      <h3>Encrypted backups</h3>
+      <p>[[Ajustos]] → [[Còpia de seguretat]] → [[Desa una còpia]]: downloads a file with the whole club, <b>encrypted with a password</b> you choose at that moment. Keep it on Drive or your computer. [[Recupera una còpia]] loads it back (it asks for the password). Without a server, back up often: if the phone is lost, everything is lost.</p>
+    </div>
+  </div>
+  <div class="dues preg">
+    <div>
+      <h3>Can Xoriguer see the club's data?</h3>
+      <p>No. Xoriguer has no server or accounts of its own. Apart from the club server, the only things sent out are the town's coordinates (for the weather, to Open-Meteo) and map requests (OpenStreetMap). No ads, no tracking.</p>
+      <h3>Does it work offline?</h3>
+      <p>Yes. The weather and map need a connection; everything else doesn't. With a synced club, changes are sent when the connection comes back.</p>
+      <h3>How do I change the language?</h3>
+      <p>[[Ajustos]] → [[Idioma]]: Catalan, Spanish, French or English.</p>
+    </div>
+    <div>
+      <h3>A member says their link doesn't work.</h3>
+      <p>[[Enllaços dels socis]] → [[Enllaç nou]] and send them the new one. If they had lost it, the old one will no longer work.</p>
+      <h3>Two people edit the same ride at the same time.</h3>
+      <p>Each ride, member or route is saved separately, so clashes are rare. If it happens, the last change wins.</p>
+      <h3>I'm changing phones.</h3>
+      <p>With a synced club, [[Entra al club]] on the new phone. Without one, save a backup on the old phone and restore it on the new one.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Club · xoriguer.dev</span><span>23</span></div>
+</section>
+</body>
+</html>

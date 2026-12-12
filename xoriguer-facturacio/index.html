@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: només codi de l'app (pdf.js amb el seu worker); logos data:; Microsoft Graph (enviar amb Outlook, escriptori); actualitzacions de xoriguer.dev i del mirall -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: https://graph.microsoft.com https://xoriguer.dev https://xorigu3r.github.io; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2A3B">
+  <title>Xoriguer Facturació</title>
+  <meta name="description" content="Fes factures i pressupostos en un moment: clients, productes, IVA, PDF, correu i llibre de factures per al gestor. Gratuït, sense anuncis i tot al teu aparell.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="facturacio.css">
+</head>
+<body>
+<!-- Icones (traç de 2 px, 24×24) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tanca" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-ajuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-opcions" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-paperera" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></symbol>
+  <symbol id="i-mes" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></symbol>
+  <symbol id="i-mes1" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-pressupost" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/><path d="M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-sobre" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-baixa" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-puja" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></symbol>
+  <symbol id="i-actualitza" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-ull" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-llapis" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-avis" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-cadenat" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-carpeta" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-persones" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1 21v-1a7 7 0 0 1 14 0v1M16 3.5a4 4 0 0 1 0 7.5M19 14a6 6 0 0 1 4 6v1"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-empresa" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M16 9h3a2 2 0 0 1 2 2v10M9 7h3M9 11h3M9 15h3"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h10"/></symbol>
+  <symbol id="i-desfes" viewBox="0 0 24 24"><path d="M3 7v6h6M3 13a9 9 0 1 0 3-7.7L3 8"/></symbol>
+  <symbol id="i-enrere" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-envia" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-comparteix" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-taula" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+  <symbol id="i-rellotge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-rectifica" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15h6"/></symbol>
+</svg>
+
+<header class="cap" data-no-t>
+  <img class="cap-falco" src="icons/simbol.png" alt="">
+  <div class="marca">
+    <div class="marca-mot" aria-label="Xoriguer">
+      <svg class="marca-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="#F6EFE2" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><span class="marca-resta">ORIGUER</span>
+    </div>
+    <div class="marca-sub" id="marca-sub">FACTURACIÓ</div>
+  </div>
+  <button id="b-instal" class="instal" hidden>Instal·la</button>
+  <button class="ic-boto" id="b-guia" title="Guia d'ús"><svg class="ic"><use href="#i-ajuda"/></svg></button>
+  <button class="ic-boto" id="b-opcions" title="Opcions"><svg class="ic"><use href="#i-opcions"/></svg></button>
+</header>
+
+<nav class="navegacio" id="navegacio">
+  <button data-v="inici" class="activa"><svg class="ic"><use href="#i-casa"/></svg><span>Inici</span></button>
+  <button data-v="docs"><svg class="ic"><use href="#i-full"/></svg><span>Documents</span></button>
+  <button data-v="clients"><svg class="ic"><use href="#i-persones"/></svg><span>Clients</span></button>
+  <button data-v="productes"><svg class="ic"><use href="#i-caixa"/></svg><span>Productes</span></button>
+  <button data-v="emissors"><svg class="ic"><use href="#i-empresa"/></svg><span>Emissors</span></button>
+</nav>
+
+<main class="contingut">
+  <!-- ============ INICI ============ -->
+  <section class="vista" id="v-inici">
+    <div class="targeta benvinguda" id="benvinguda" hidden>
+      <h2>Benvingut/da a Xoriguer Facturació</h2>
+      <p class="suau">Per començar, posa les dades de qui fa les factures (nom, NIF, adreça, IBAN, logo…). Si venies de l'app antiga de facturació, pots importar-ne els clients, els productes, les factures i el número per on anaves.</p>
+      <div class="fila-botons">
+        <button class="primari" id="b-benv-emissor"><svg class="ic"><use href="#i-empresa"/></svg> Posa les teves dades</button>
+        <button id="b-benv-importa"><svg class="ic"><use href="#i-puja"/></svg> Importa de l'app antiga</button>
+        <button class="discret" id="b-benv-exemple">Prova-ho amb dades d'exemple</button>
+      </div>
+    </div>
+
+    <div id="avisos-inici" data-no-t></div>
+    <div class="rapides">
+      <button id="b-nova-factura" class="gran-accio"><svg class="ic"><use href="#i-mes1"/></svg><span>Nova factura</span><small data-no-t>Ctrl+N</small></button>
+      <button id="b-nou-pressupost"><svg class="ic"><use href="#i-pressupost"/></svg><span>Nou pressupost</span></button>
+      <button id="b-rapid-client"><svg class="ic"><use href="#i-persones"/></svg><span>Nou client</span></button>
+      <button id="b-rapid-producte"><svg class="ic"><use href="#i-caixa"/></svg><span>Nou producte</span></button>
+    </div>
+
+    <div class="xifres" id="xifres" data-no-t></div>
+
+    <section class="targeta">
+      <div class="fila-titol"><h2><svg class="ic"><use href="#i-euro"/></svg> IVA del trimestre</h2>
+        <select id="sel-trimestre" class="sel-petit" data-no-t></select></div>
+      <div id="iva-trimestre" data-no-t></div>
+    </section>
+
+    <section class="targeta">
+      <div class="fila-titol"><h2><svg class="ic"><use href="#i-rellotge"/></svg> Darrers documents</h2><button class="discret" id="b-veure-tots">Veure'ls tots</button></div>
+      <ul class="llista-docs" id="darrers" data-no-t></ul>
+    </section>
+    <p class="centre suau petit peu-versio" id="versio" data-no-t></p>
+  </section>
+
+  <!-- ============ DOCUMENTS ============ -->
+  <section class="vista" id="v-docs" hidden>
+    <div class="barra-vista">
+      <div class="xips" id="f-tipus">
+        <button class="xip activa" data-t="factures">Factures</button>
+        <button class="xip" data-t="pressupost">Pressupostos</button>
+        <button class="xip" data-t="tots">Tots</button>
+      </div>
+      <span class="espai"></span>
+      <button class="primari" id="b-docs-nou"><svg class="ic"><use href="#i-mes1"/></svg> <span>Nou</span></button>
+    </div>
+    <div class="barra-vista">
+      <div class="xips" id="f-estat">
+        <button class="xip activa" data-e="">Tots</button>
+        <button class="xip" data-e="esborrany">Esborranys</button>
+        <button class="xip" data-e="pendent">Pendents de cobrar</button>
+        <button class="xip" data-e="vencuda">Vençudes</button>
+        <button class="xip" data-e="cobrada">Cobrades</button>
+      </div>
+    </div>
+    <div class="barra-vista filtres">
+      <input type="search" id="f-cerca" placeholder="Cerca per número, client, concepte, import…">
+      <select id="f-periode" data-no-t></select>
+    </div>
+    <div class="resum-filtre" id="resum-filtre" data-no-t></div>
+    <ul class="llista-docs" id="llista-docs" data-no-t></ul>
+    <p class="buit suau" id="docs-buit" hidden>No hi ha cap document amb aquests filtres.</p>
+    <div class="fila-botons exporta">
+      <button id="b-exp-excel"><svg class="ic"><use href="#i-taula"/></svg> Excel per al gestor</button>
+      <button id="b-exp-csv"><svg class="ic"><use href="#i-taula"/></svg> CSV</button>
+      <button id="b-exp-pdfs"><svg class="ic"><use href="#i-carpeta"/></svg> Tots els PDF</button>
+    </div>
+  </section>
+
+  <!-- ============ EDITOR ============ -->
+  <section class="vista" id="v-editor" hidden>
+    <div class="barra-vista">
+      <button class="discret" id="ed-enrere"><svg class="ic"><use href="#i-enrere"/></svg> <span>Enrere</span></button>
+      <h2 id="ed-titol" class="ed-titol" data-no-t></h2>
+      <span class="etiq" id="ed-estat" data-no-t></span>
+      <span class="espai"></span>
+      <button class="ic-boto" id="ed-menu" title="Més accions"><svg class="ic"><use href="#i-mes"/></svg></button>
+    </div>
+    <p class="avis-box petit" id="ed-bloquejat" hidden><svg class="ic"><use href="#i-cadenat"/></svg> <span id="ed-bloquejat-txt" data-no-t></span> <button class="discret" id="ed-desbloqueja">Corregeix igualment</button></p>
+
+    <div class="editor">
+      <section class="targeta ed-dades">
+        <div class="dues">
+          <label class="camp" id="ed-tipus-camp"><span>Tipus</span><select id="ed-tipus"><option value="factura">Factura</option><option value="pressupost">Pressupost</option><option value="rectificativa">Factura rectificativa</option></select></label>
+          <label class="camp"><span>Emissor</span><select id="ed-emissor" data-no-t></select></label>
+        </div>
+        <div class="camp camp-client">
+          <span>Client</span>
+          <div class="cerca-amb-boto">
+            <input id="ed-client-cerca" autocomplete="off" placeholder="Escriu el nom o el NIF del client…">
+            <button type="button" id="ed-client-nou" title="Client nou"><svg class="ic"><use href="#i-mes1"/></svg></button>
+          </div>
+          <ul class="suggeriments" id="ed-client-sug" hidden data-no-t></ul>
+          <div class="client-triat" id="ed-client-triat" hidden data-no-t></div>
+        </div>
+        <div class="tres">
+          <label class="camp"><span>Data</span><input type="date" id="ed-data"></label>
+          <label class="camp"><span id="ed-venc-lbl">Venciment</span><input type="date" id="ed-venciment"></label>
+          <label class="camp"><span>Pagament</span><select id="ed-pagament"></select></label>
+        </div>
+        <div class="xips xips-venc" id="ed-venc-rapid">
+          <button type="button" class="xip" data-d="0">Al comptat</button>
+          <button type="button" class="xip" data-d="15">15 dies</button>
+          <button type="button" class="xip" data-d="30">30 dies</button>
+          <button type="button" class="xip" data-d="60">60 dies</button>
+        </div>
+        <div class="dues" id="ed-rect" hidden>
+          <label class="camp"><span>Rectifica la factura</span><input id="ed-rectifica" list="ed-rect-llista" data-no-t><datalist id="ed-rect-llista" data-no-t></datalist></label>
+          <label class="camp"><span>Motiu</span><input id="ed-motiu" placeholder="Error en el preu, devolució…"></label>
+        </div>
+        <div class="dues">
+          <label class="camp"><span>Concepte</span><input id="ed-concepte" placeholder="Servei de càtering, feina de novembre…"></label>
+          <label class="camp"><span>Idioma de la factura</span><select id="ed-idioma"><option value="ca">Català</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select></label>
+        </div>
+      </section>
+
+      <section class="targeta ed-linies">
+        <div class="fila-titol"><h2>Línies</h2><small id="ed-unitats" data-no-t></small></div>
+        <div class="taula-linies" id="ed-taula">
+          <div class="tl-cap"><span>Ref.</span><span>Descripció</span><span>Quant.</span><span>Preu</span><span>Dte. %</span><span>IVA %</span><span>Import</span><span></span></div>
+          <div id="ed-files" data-no-t></div>
+        </div>
+        <div class="afegeix-linia">
+          <div class="cerca-producte">
+            <svg class="ic"><use href="#i-cerca"/></svg>
+            <input id="ed-prod-cerca" autocomplete="off" placeholder="Afegeix: escriu la referència o el nom del producte i prem Retorn">
+            <input id="ed-prod-q" type="text" inputmode="decimal" value="1" title="Quantitat" aria-label="Quantitat">
+          </div>
+          <ul class="suggeriments" id="ed-prod-sug" hidden data-no-t></ul>
+          <button type="button" id="ed-linia-lliure"><svg class="ic"><use href="#i-mes1"/></svg> Línia lliure</button>
+        </div>
+      </section>
+
+      <section class="targeta ed-totals">
+        <div class="totals" id="ed-totals" data-no-t></div>
+        <div class="dues">
+          <label class="camp"><span>Retenció IRPF %</span><input id="ed-irpf" type="text" inputmode="decimal" placeholder="0"></label>
+          <span></span>
+        </div>
+        <label class="camp"><span>Observacions (surten a la factura)</span><textarea id="ed-notes" rows="2"></textarea></label>
+      </section>
+    </div>
+
+    <footer class="barra-accions" id="ed-accions">
+      <div class="ba-info"><small>Total</small><b id="ed-total-barra" data-no-t></b></div>
+      <button id="ed-desa" title="Ctrl+S" data-no-t-attr><svg class="ic"><use href="#i-check"/></svg> <span>Desa</span></button>
+      <button id="ed-previa" title="Ctrl+P"><svg class="ic"><use href="#i-ull"/></svg> <span class="amaga-mobil">Vista prèvia</span></button>
+      <button class="primari" id="ed-emet"><svg class="ic"><use href="#i-full"/></svg> <span id="ed-emet-txt">Emet la factura</span></button>
+      <button id="ed-pdf" hidden><svg class="ic"><use href="#i-baixa"/></svg> <span>PDF</span></button>
+      <button class="primari" id="ed-envia" hidden><svg class="ic"><use href="#i-envia"/></svg> <span>Envia</span></button>
+    </footer>
+  </section>
+
+  <!-- ============ CLIENTS / PRODUCTES / EMISSORS ============ -->
+  <section class="vista" id="v-clients" hidden>
+    <div class="barra-vista">
+      <input type="search" id="c-cerca" placeholder="Cerca clients…">
+      <button class="primari" id="b-client-nou"><svg class="ic"><use href="#i-mes1"/></svg> <span>Client nou</span></button>
+    </div>
+    <ul class="llista-fitxa" id="llista-clients" data-no-t></ul>
+    <p class="buit suau" id="clients-buit" hidden>Encara no hi ha clients.</p>
+  </section>
+
+  <section class="vista" id="v-productes" hidden>
+    <div class="barra-vista">
+      <input type="search" id="p-cerca" placeholder="Cerca productes…">
+      <button class="primari" id="b-producte-nou"><svg class="ic"><use href="#i-mes1"/></svg> <span>Producte nou</span></button>
+    </div>
+    <ul class="llista-fitxa" id="llista-productes" data-no-t></ul>
+    <p class="buit suau" id="productes-buit" hidden>Encara no hi ha productes. Posa-hi els que facis servir sovint i després només caldrà escriure'n la referència.</p>
+  </section>
+
+  <section class="vista" id="v-emissors" hidden>
+    <div class="barra-vista">
+      <p class="suau petit" style="flex:1;margin:0">Qui fa les factures: tu o la teva empresa. Pots tenir-ne més d'un, cadascun amb la seva numeració.</p>
+      <button class="primari" id="b-emissor-nou"><svg class="ic"><use href="#i-mes1"/></svg> <span>Emissor nou</span></button>
+    </div>
+    <ul class="llista-fitxa" id="llista-emissors" data-no-t></ul>
+  </section>
+</main>
+
+<div id="avis" class="avis-flotant" role="status" hidden></div>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlg-form">
+    <div class="dlg-cap"><h2 id="dlg-titol"></h2><button value="cancel" class="ic-boto" aria-label="Tanca"><svg class="ic"><use href="#i-tanca"/></svg></button></div>
+    <div id="dlg-cos"></div>
+    <div class="dlg-accions" id="dlg-accions"></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-visor" class="ample visor-dlg">
+  <div class="dlg-cap"><h2 id="visor-titol" data-no-t></h2>
+    <span class="espai"></span>
+    <button class="ic-boto" id="visor-desa" title="Desa el PDF"><svg class="ic"><use href="#i-baixa"/></svg></button>
+    <button class="ic-boto" id="visor-tanca" aria-label="Tanca"><svg class="ic"><use href="#i-tanca"/></svg></button></div>
+  <div id="visor-pagines" class="visor-pagines"></div>
+</dialog>
+
+<dialog id="dlg-progres" class="progres-dlg">
+  <h2 id="pr-titol">Un moment…</h2>
+  <div class="barra-progres" id="pr-barra"><span></span></div>
+  <p id="pr-text" class="suau petit"></p>
+</dialog>
+
+<script src="capacitor.js"></script>
+<script src="xoriguer-actualitza.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="i18n.js"></script>
+<script src="traduccions.js"></script>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "xoriguer-club",
+  "version": "1.3.1",
+  "description": "Xoriguer Club",
+  "author": "Xoriguer",
+  "main": "main.js",
+  "private": true,
+  "build": {
+    "appId": "cat.xoriguer.club",
+    "productName": "XoriguerClub",
+    "copyright": "Xoriguer",
+    "directories": {
+      "output": "../../dist/escriptori"
+    },
+    "files": [
+      "main.js",
+      "xoriguer-actualitza-escriptori.js",
+      "xoriguer-actualitza-preload.js",
+      "preload.js",
+      "icona.png",
+      "www/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icona.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xoriguer Club",
+      "uninstallDisplayName": "Xoriguer Club",
+      "installerIcon": "icona.ico",
+      "uninstallerIcon": "icona.ico",
+      "installerHeaderIcon": "icona.ico",
+      "language": "1027",
+      "installerLanguages": [
+        "ca_ES"
+      ],
+      "warningsAsErrors": false,
+      "include": "installer.nsh",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "XoriguerClub-Instalador.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

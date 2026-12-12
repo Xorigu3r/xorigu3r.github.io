@@ -1,0 +1,15 @@
+{
+  "label": "Rumb",
+  "packageName": "cat.xoriguer.rumb",
+  "iconUrl": "https://xoriguer.dev/baixades/rumb-icona.png",
+  "latestApkUrl": "https://xoriguer.dev/baixades/Rumb-Karoo.apk",
+  "latestVersion": "0.1.0",
+  "latestVersionCode": 1,
+  "developer": "Xoriguer",
+  "description": "Altitude that is right and address search without a connection. The corrected altitude field fixes the barometer drift with known points, the terrain of the country pack and your route; it is also written to the FIT file. Search for a street and number, a village, a spring or a summit offline and ride there. Country packs: Spain (with Andorra), France, Italy.",
+  "releaseNotes": "First version: corrected altitude fields and offline address search, with downloadable country packs (Spain and Andorra, France and Monaco, Italy and San Marino).",
+  "tags": [
+    "navigation",
+    "utility"
+  ]
+}

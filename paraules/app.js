@@ -1,0 +1,1201 @@
+'use strict';
+/* =====================================================================
+   PARAULES XORIGUER — joc de paraules creuades (català i castellà)
+   El motor (regles, diccionari, IA) és a motor.js. Aquí: interfície, solitari i online.
+   ===================================================================== */
+const M = Motor, N = M.N, BLANK = M.BLANK;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const quiet = () => {};
+const APP_VERSION = '1.2.1', APP_DATE = '2026-12-08';
+const AI_NAMES = ['Montse', 'Jordi', 'Pere'];
+
+/* ---------- Idiomes de la interfície: català (base), castellà, francès i anglès.
+   El diccionari de la partida (català o castellà) es tria a part. ---------- */
+const I18N = { es: {
+  'Ampliar el tauler': 'Ampliar el tablero', 'Jugades': 'Jugadas', 'Regles': 'Reglas', 'Opcions': 'Opciones', 'Menú': 'Menú',
+  'Barrejar': 'Mezclar', 'Pista': 'Pista', 'Canviar': 'Cambiar', 'Passar': 'Pasar', 'Recollir les fitxes': 'Recoger las fichas',
+  'Jugar': 'Jugar', 'Tu': 'Tú', 'Bossa': 'Bolsa', 'fitxes': 'fichas',
+  'Continuar la partida': 'Continuar la partida', 'Partida nova': 'Partida nueva', 'Partida online': 'Partida online',
+  'Estadístiques': 'Estadísticas', 'Tornar': 'Volver', 'Començar': 'Empezar', 'Tancar': 'Cerrar', 'Continuar': 'Continuar',
+  'Diccionari': 'Diccionario', 'Jugadors': 'Jugadores', 'Nivell de la IA': 'Nivel de la IA', 'Fàcil': 'Fácil', 'Normal': 'Normal', 'Difícil': 'Difícil',
+  'Català': 'Catalán', 'Castellà': 'Castellano',
+  'Carregant el diccionari...': 'Cargando el diccionario...', "No s'ha pogut carregar el diccionari.": 'No se ha podido cargar el diccionario.',
+  'Et toca!': '¡Te toca!', 'Torn de {0}': 'Turno de {0}', '{0} pensa...': '{0} piensa...',
+  'Posa fitxes al tauler': 'Pon fichas en el tablero', 'Toca una casella per posar-hi la fitxa': 'Toca una casilla para poner la ficha',
+  "Les fitxes han d'anar en una sola fila o columna.": 'Las fichas deben ir en una sola fila o columna.',
+  'No hi pot haver forats entre les fitxes.': 'No puede haber huecos entre las fichas.',
+  'La primera paraula ha de passar pel centre ★.': 'La primera palabra debe pasar por el centro ★.',
+  'La paraula ha de tocar alguna fitxa del tauler.': 'La palabra debe tocar alguna ficha del tablero.',
+  "Les paraules han de tenir almenys 2 lletres.": 'Las palabras deben tener al menos 2 letras.',
+  'No és vàlida: {0}': 'No es válida: {0}', 'No són vàlides: {0}': 'No son válidas: {0}',
+  'Tria la lletra de l\'escarràs': 'Elige la letra del comodín',
+  'Canviar fitxes': 'Cambiar fichas', 'Tria les fitxes que vols canviar.': 'Elige las fichas que quieres cambiar.',
+  'Ja no es poden canviar fitxes: a la bossa en queden menys de 7.': 'Ya no se pueden cambiar fichas: en la bolsa quedan menos de 7.',
+  'Vols passar el torn?': '¿Quieres pasar el turno?', 'Sí, passar': 'Sí, pasar', 'No': 'No',
+  'passa': 'pasa', 'canvia {0} fitxes': 'cambia {0} fichas', 'canvia 1 fitxa': 'cambia 1 ficha',
+  'Fi de la partida': 'Fin de la partida', 'Has guanyat!': '¡Has ganado!', 'Guanya {0}': 'Gana {0}', 'Empat': 'Empate',
+  'Fitxes que queden': 'Fichas que quedan', 'Total': 'Total', 'Jugador': 'Jugador', 'Paraules': 'Palabras', 'Punts': 'Puntos',
+  'Tornar al menú': 'Volver al menú', 'Abandonar la partida': 'Abandonar la partida', 'Segur que vols abandonar la partida?': '¿Seguro que quieres abandonar la partida?',
+  'Encara no hi ha cap jugada.': 'Todavía no hay ninguna jugada.',
+  'Partides jugades': 'Partidas jugadas', 'Guanyades': 'Ganadas', 'Millor puntuació': 'Mejor puntuación', 'Millor jugada': 'Mejor jugada',
+  'Mitjana de punts': 'Media de puntos', 'Esborrar': 'Borrar', 'Esborrar les estadístiques?': '¿Borrar las estadísticas?',
+  'Aspecte': 'Aspecto', 'So': 'Sonido', 'Joc': 'Juego', 'Quant a': 'Acerca de',
+  'Idioma': 'Idioma', 'Automàtic': 'Automático', 'Tapet': 'Tapete', 'Verd': 'Verde', 'Blau': 'Azul', 'Vermell': 'Rojo', 'Fusta': 'Madera', 'Taula de fusta': 'Mesa de madera',
+  'Buscant la definició...': 'Buscando la definición...', 'forma de': 'forma de', 'Mira-ho a': 'Búscalo en',
+  'Definicions de {0} (CC BY-SA).': 'Definiciones de {0} (CC BY-SA).', 'Cal connexió a internet per veure la definició.': 'Hace falta conexión a internet para ver la definición.',
+  'No he trobat la definició al {0}.': 'No he encontrado la definición en el {0}.',
+  'Sons': 'Sonidos', 'Volum': 'Volumen', 'Sí': 'Sí', 'Velocitat de la IA': 'Velocidad de la IA', 'Lenta': 'Lenta', 'Ràpida': 'Rápida',
+  'Mostrar els punts mentre col·loques': 'Mostrar los puntos mientras colocas',
+  'Versió': 'Versión',
+  'Bingo! +50': '¡Bingo! +50',
+  // online
+  'El teu nom': 'Tu nombre', 'Crear sala': 'Crear sala', 'Entrar a una sala': 'Entrar en una sala', 'Codi de la sala': 'Código de la sala',
+  'Entrar': 'Entrar', 'Escriu el teu nom.': 'Escribe tu nombre.', 'Escriu el codi de 4 lletres.': 'Escribe el código de 4 letras.',
+  'Connectant...': 'Conectando...', "No s'ha pogut connectar: {0}": 'No se ha podido conectar: {0}',
+  'No existeix cap sala amb aquest codi.': 'No existe ninguna sala con este código.', 'La sala és plena.': 'La sala está llena.',
+  'La partida ja ha començat i no hi tens seient.': 'La partida ya ha empezado y no tienes asiento.',
+  'Falta configurar el servidor (adreça de Firebase).': 'Falta configurar el servidor (dirección de Firebase).',
+  'Les meves partides': 'Mis partidas', 'Treure de la llista': 'Quitar de la lista', 'et toca!': '¡te toca!', 'torn de {0}': 'turno de {0}',
+  'a la sala d\'espera': 'en la sala de espera', 'acabada': 'terminada', 'no existeix': 'no existe',
+  'Sala': 'Sala', 'Passa aquest codi als altres jugadors.': 'Pasa este código a los demás jugadores.',
+  'Seure aquí': 'Sentarse aquí', 'lliure (IA)': 'libre (IA)', 'Seient': 'Asiento', 'Sortir': 'Salir',
+  'Començar ({0})': 'Empezar ({0})', 'Esperant que l\'amfitrió comenci...': 'Esperando a que el anfitrión empiece...',
+  'Sortir de la sala': 'Salir de la sala', 'La partida continua: hi pots tornar des de "Les meves partides".': 'La partida sigue: puedes volver desde "Mis partidas".',
+  'Esborrar la sala': 'Borrar la sala', 'Segur? La partida s\'esborrarà per a tothom.': '¿Seguro? La partida se borrará para todos.',
+  'La sala s\'ha esborrat.': 'La sala se ha borrado.', "D'acord": 'De acuerdo',
+  'Algú ha jugat abans que tu. Torna-ho a mirar.': 'Alguien ha jugado antes que tú. Vuelve a mirarlo.',
+  'Cada jugador tira quan pot: la partida queda guardada a la sala.': 'Cada jugador juega cuando puede: la partida queda guardada en la sala.',
+  'amfitrió': 'anfitrión', 'IA': 'IA',
+  'L×2': 'L×2', 'L×3': 'L×3', 'P×2': 'P×2', 'P×3': 'P×3',
+  'Diccionari català': 'Diccionario catalán', 'Diccionari castellà': 'Diccionario castellano',
+  "Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.": 'Las listas de palabras del juego se han generado a partir de estos diccionarios.',
+  "No s'ha pogut carregar {0}": 'No se ha podido cargar {0}'
+}, fr: {
+  'Ampliar el tauler': 'Agrandir le plateau', 'Jugades': 'Coups', 'Regles': 'Règles', 'Opcions': 'Options', 'Menú': 'Menu',
+  'Barrejar': 'Mélanger', 'Pista': 'Indice', 'Canviar': 'Échanger', 'Passar': 'Passer', 'Recollir les fitxes': 'Reprendre les lettres',
+  'Jugar': 'Jouer', 'Tu': 'Vous', 'Bossa': 'Sac', 'fitxes': 'lettres',
+  'Continuar la partida': 'Reprendre la partie', 'Partida nova': 'Nouvelle partie', 'Partida online': 'Partie en ligne',
+  'Estadístiques': 'Statistiques', 'Tornar': 'Retour', 'Començar': 'Commencer', 'Tancar': 'Fermer', 'Continuar': 'Continuer',
+  'Diccionari': 'Dictionnaire', 'Jugadors': 'Joueurs', 'Nivell de la IA': "Niveau de l'IA", 'Fàcil': 'Facile', 'Normal': 'Normal', 'Difícil': 'Difficile',
+  'Català': 'Catalan', 'Castellà': 'Espagnol',
+  'Carregant el diccionari...': 'Chargement du dictionnaire...', "No s'ha pogut carregar el diccionari.": 'Impossible de charger le dictionnaire.',
+  'Et toca!': 'À vous !', 'Torn de {0}': 'Au tour de {0}', '{0} pensa...': '{0} réfléchit...',
+  'Posa fitxes al tauler': 'Posez des lettres sur le plateau', 'Toca una casella per posar-hi la fitxa': 'Touchez une case pour y poser la lettre',
+  "Les fitxes han d'anar en una sola fila o columna.": 'Les lettres doivent être sur une seule ligne ou colonne.',
+  'No hi pot haver forats entre les fitxes.': "Il ne peut pas y avoir de trou entre les lettres.",
+  'La primera paraula ha de passar pel centre ★.': 'Le premier mot doit passer par le centre ★.',
+  'La paraula ha de tocar alguna fitxa del tauler.': 'Le mot doit toucher une lettre déjà posée.',
+  "Les paraules han de tenir almenys 2 lletres.": 'Les mots doivent avoir au moins 2 lettres.',
+  'No és vàlida: {0}': 'Mot non valable : {0}', 'No són vàlides: {0}': 'Mots non valables : {0}',
+  'Tria la lletra de l\'escarràs': 'Choisissez la lettre du joker',
+  'Canviar fitxes': 'Échanger des lettres', 'Tria les fitxes que vols canviar.': 'Choisissez les lettres à échanger.',
+  'Ja no es poden canviar fitxes: a la bossa en queden menys de 7.': 'Échange impossible : il reste moins de 7 lettres dans le sac.',
+  'Vols passar el torn?': 'Voulez-vous passer votre tour ?', 'Sí, passar': 'Oui, passer', 'No': 'Non',
+  'passa': '(tour passé)', 'canvia {0} fitxes': '(échange de {0} lettres)', 'canvia 1 fitxa': "(échange d'une lettre)",
+  'Fi de la partida': 'Fin de la partie', 'Has guanyat!': 'Vous avez gagné !', 'Guanya {0}': '{0} gagne', 'Empat': 'Égalité',
+  'Fitxes que queden': 'Lettres restantes', 'Total': 'Total', 'Jugador': 'Joueur', 'Paraules': 'Mots', 'Punts': 'Points',
+  'Tornar al menú': 'Retour au menu', 'Abandonar la partida': 'Abandonner la partie', 'Segur que vols abandonar la partida?': 'Voulez-vous vraiment abandonner la partie ?',
+  'Encara no hi ha cap jugada.': "Aucun coup pour l'instant.",
+  'Partides jugades': 'Parties jouées', 'Guanyades': 'Gagnées', 'Millor puntuació': 'Meilleur score', 'Millor jugada': 'Meilleur coup',
+  'Mitjana de punts': 'Moyenne de points', 'Esborrar': 'Effacer', 'Esborrar les estadístiques?': 'Effacer les statistiques ?',
+  'Aspecte': 'Apparence', 'So': 'Son', 'Joc': 'Jeu', 'Quant a': 'À propos',
+  'Idioma': 'Langue', 'Automàtic': 'Automatique', 'Tapet': 'Tapis', 'Verd': 'Vert', 'Blau': 'Bleu', 'Vermell': 'Rouge', 'Fusta': 'Bois', 'Taula de fusta': 'Table en bois',
+  'Buscant la definició...': 'Recherche de la définition...', 'forma de': 'forme de', 'Mira-ho a': 'Voir sur',
+  'Definicions de {0} (CC BY-SA).': 'Définitions tirées du {0} (CC BY-SA).', 'Cal connexió a internet per veure la definició.': 'Une connexion Internet est nécessaire pour voir la définition.',
+  'No he trobat la definició al {0}.': 'Définition introuvable dans le {0}.',
+  'Sons': 'Sons', 'Volum': 'Volume', 'Sí': 'Oui', 'Velocitat de la IA': "Vitesse de l'IA", 'Lenta': 'Lente', 'Ràpida': 'Rapide',
+  'Mostrar els punts mentre col·loques': 'Afficher les points pendant le placement',
+  'Versió': 'Version',
+  'Bingo! +50': 'Bingo ! +50',
+  // online
+  'El teu nom': 'Votre nom', 'Crear sala': 'Créer une salle', 'Entrar a una sala': 'Rejoindre une salle', 'Codi de la sala': 'Code de la salle',
+  'Entrar': 'Entrer', 'Escriu el teu nom.': 'Saisissez votre nom.', 'Escriu el codi de 4 lletres.': 'Saisissez le code de 4 lettres.',
+  'Connectant...': 'Connexion...', "No s'ha pogut connectar: {0}": 'Connexion impossible : {0}',
+  'No existeix cap sala amb aquest codi.': "Aucune salle n'a ce code.", 'La sala és plena.': 'La salle est pleine.',
+  'La partida ja ha començat i no hi tens seient.': "La partie a déjà commencé et vous n'y avez pas de place.",
+  'Falta configurar el servidor (adreça de Firebase).': "Le serveur n'est pas configuré (adresse Firebase).",
+  'Les meves partides': 'Mes parties', 'Treure de la llista': 'Retirer de la liste', 'et toca!': 'à vous !', 'torn de {0}': 'au tour de {0}',
+  'a la sala d\'espera': "en salle d'attente", 'acabada': 'terminée', 'no existeix': "n'existe pas",
+  'Sala': 'Salle', 'Passa aquest codi als altres jugadors.': 'Donnez ce code aux autres joueurs.',
+  'Seure aquí': "S'asseoir ici", 'lliure (IA)': 'libre (IA)', 'Seient': 'Place', 'Sortir': 'Sortir',
+  'Començar ({0})': 'Commencer ({0})', 'Esperant que l\'amfitrió comenci...': "En attente du lancement par l'hôte...",
+  'Sortir de la sala': 'Quitter la salle', 'La partida continua: hi pots tornar des de "Les meves partides".': 'La partie continue : vous pourrez y revenir depuis « Mes parties ».',
+  'Esborrar la sala': 'Supprimer la salle', 'Segur? La partida s\'esborrarà per a tothom.': 'Vraiment ? La partie sera supprimée pour tout le monde.',
+  'La sala s\'ha esborrat.': 'La salle a été supprimée.', "D'acord": "D'accord",
+  'Algú ha jugat abans que tu. Torna-ho a mirar.': "Quelqu'un a joué avant vous. Regardez à nouveau.",
+  'Cada jugador tira quan pot: la partida queda guardada a la sala.': 'Chacun joue quand il peut : la partie reste enregistrée dans la salle.',
+  'amfitrió': 'hôte', 'IA': 'IA',
+  'L×2': 'L×2', 'L×3': 'L×3', 'P×2': 'M×2', 'P×3': 'M×3',
+  'Diccionari català': 'Dictionnaire catalan', 'Diccionari castellà': 'Dictionnaire espagnol',
+  "Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.": 'Les listes de mots du jeu ont été générées à partir de ces dictionnaires.',
+  "No s'ha pogut carregar {0}": 'Impossible de charger {0}'
+}, en: {
+  'Ampliar el tauler': 'Zoom the board', 'Jugades': 'Moves', 'Regles': 'Rules', 'Opcions': 'Options', 'Menú': 'Menu',
+  'Barrejar': 'Shuffle', 'Pista': 'Hint', 'Canviar': 'Swap', 'Passar': 'Pass', 'Recollir les fitxes': 'Recall tiles',
+  'Jugar': 'Play', 'Tu': 'You', 'Bossa': 'Bag', 'fitxes': 'tiles',
+  'Continuar la partida': 'Resume game', 'Partida nova': 'New game', 'Partida online': 'Online game',
+  'Estadístiques': 'Statistics', 'Tornar': 'Back', 'Començar': 'Start', 'Tancar': 'Close', 'Continuar': 'Continue',
+  'Diccionari': 'Dictionary', 'Jugadors': 'Players', 'Nivell de la IA': 'AI level', 'Fàcil': 'Easy', 'Normal': 'Normal', 'Difícil': 'Hard',
+  'Català': 'Catalan', 'Castellà': 'Spanish',
+  'Carregant el diccionari...': 'Loading the dictionary...', "No s'ha pogut carregar el diccionari.": "Couldn't load the dictionary.",
+  'Et toca!': 'Your turn!', 'Torn de {0}': "{0}'s turn", '{0} pensa...': '{0} is thinking...',
+  'Posa fitxes al tauler': 'Place tiles on the board', 'Toca una casella per posar-hi la fitxa': 'Tap a square to place the tile',
+  "Les fitxes han d'anar en una sola fila o columna.": 'Tiles must be in a single row or column.',
+  'No hi pot haver forats entre les fitxes.': 'There can be no gaps between the tiles.',
+  'La primera paraula ha de passar pel centre ★.': 'The first word must cover the centre ★.',
+  'La paraula ha de tocar alguna fitxa del tauler.': 'The word must touch a tile already on the board.',
+  "Les paraules han de tenir almenys 2 lletres.": 'Words must be at least 2 letters long.',
+  'No és vàlida: {0}': 'Not a valid word: {0}', 'No són vàlides: {0}': 'Not valid words: {0}',
+  'Tria la lletra de l\'escarràs': 'Choose the letter for the blank',
+  'Canviar fitxes': 'Swap tiles', 'Tria les fitxes que vols canviar.': 'Choose the tiles you want to swap.',
+  'Ja no es poden canviar fitxes: a la bossa en queden menys de 7.': "You can't swap tiles any more: there are fewer than 7 left in the bag.",
+  'Vols passar el torn?': 'Do you want to pass your turn?', 'Sí, passar': 'Yes, pass', 'No': 'No',
+  'passa': 'passed', 'canvia {0} fitxes': 'swapped {0} tiles', 'canvia 1 fitxa': 'swapped 1 tile',
+  'Fi de la partida': 'Game over', 'Has guanyat!': 'You won!', 'Guanya {0}': '{0} wins', 'Empat': 'Draw',
+  'Fitxes que queden': 'Tiles left', 'Total': 'Total', 'Jugador': 'Player', 'Paraules': 'Words', 'Punts': 'Points',
+  'Tornar al menú': 'Back to the menu', 'Abandonar la partida': 'Abandon the game', 'Segur que vols abandonar la partida?': 'Are you sure you want to abandon the game?',
+  'Encara no hi ha cap jugada.': 'No moves yet.',
+  'Partides jugades': 'Games played', 'Guanyades': 'Won', 'Millor puntuació': 'Best score', 'Millor jugada': 'Best move',
+  'Mitjana de punts': 'Average score', 'Esborrar': 'Clear', 'Esborrar les estadístiques?': 'Clear the statistics?',
+  'Aspecte': 'Appearance', 'So': 'Sound', 'Joc': 'Game', 'Quant a': 'About',
+  'Idioma': 'Language', 'Automàtic': 'Automatic', 'Tapet': 'Table', 'Verd': 'Green', 'Blau': 'Blue', 'Vermell': 'Red', 'Fusta': 'Wood', 'Taula de fusta': 'Wooden table',
+  'Buscant la definició...': 'Looking up the definition...', 'forma de': 'form of', 'Mira-ho a': 'Look it up on',
+  'Definicions de {0} (CC BY-SA).': 'Definitions from {0} (CC BY-SA).', 'Cal connexió a internet per veure la definició.': 'You need an internet connection to see the definition.',
+  'No he trobat la definició al {0}.': "Couldn't find the definition on {0}.",
+  'Sons': 'Sounds', 'Volum': 'Volume', 'Sí': 'Yes', 'Velocitat de la IA': 'AI speed', 'Lenta': 'Slow', 'Ràpida': 'Fast',
+  'Mostrar els punts mentre col·loques': 'Show the points while placing tiles',
+  'Versió': 'Version',
+  'Bingo! +50': 'Bingo! +50',
+  // online
+  'El teu nom': 'Your name', 'Crear sala': 'Create a room', 'Entrar a una sala': 'Join a room', 'Codi de la sala': 'Room code',
+  'Entrar': 'Join', 'Escriu el teu nom.': 'Enter your name.', 'Escriu el codi de 4 lletres.': 'Enter the 4-letter code.',
+  'Connectant...': 'Connecting...', "No s'ha pogut connectar: {0}": "Couldn't connect: {0}",
+  'No existeix cap sala amb aquest codi.': 'There is no room with this code.', 'La sala és plena.': 'The room is full.',
+  'La partida ja ha començat i no hi tens seient.': "The game has already started and you don't have a seat.",
+  'Falta configurar el servidor (adreça de Firebase).': 'The server is not set up (Firebase address).',
+  'Les meves partides': 'My games', 'Treure de la llista': 'Remove from the list', 'et toca!': 'your turn!', 'torn de {0}': "{0}'s turn",
+  'a la sala d\'espera': 'in the waiting room', 'acabada': 'finished', 'no existeix': "doesn't exist",
+  'Sala': 'Room', 'Passa aquest codi als altres jugadors.': 'Give this code to the other players.',
+  'Seure aquí': 'Sit here', 'lliure (IA)': 'free (AI)', 'Seient': 'Seat', 'Sortir': 'Leave',
+  'Començar ({0})': 'Start ({0})', 'Esperant que l\'amfitrió comenci...': 'Waiting for the host to start...',
+  'Sortir de la sala': 'Leave the room', 'La partida continua: hi pots tornar des de "Les meves partides".': 'The game goes on: you can come back to it from "My games".',
+  'Esborrar la sala': 'Delete the room', 'Segur? La partida s\'esborrarà per a tothom.': 'Are you sure? The game will be deleted for everyone.',
+  'La sala s\'ha esborrat.': 'The room has been deleted.', "D'acord": 'OK',
+  'Algú ha jugat abans que tu. Torna-ho a mirar.': 'Someone played before you. Have another look.',
+  'Cada jugador tira quan pot: la partida queda guardada a la sala.': 'Everyone plays whenever they can: the game is kept in the room.',
+  'amfitrió': 'host', 'IA': 'AI',
+  'L×2': 'L×2', 'L×3': 'L×3', 'P×2': 'W×2', 'P×3': 'W×3',
+  'Diccionari català': 'Catalan dictionary', 'Diccionari castellà': 'Spanish dictionary',
+  "Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.": "The game's word lists were generated from these dictionaries.",
+  "No s'ha pogut carregar {0}": "Couldn't load {0}"
+} };
+let LANG = 'ca';
+function t(k, ...a) { let s = (LANG !== 'ca' && I18N[LANG] && I18N[LANG][k]) || k; a.forEach((v, i) => s = s.split('{' + i + '}').join(v)); return s; }
+function applyLang() {
+  document.documentElement.lang = LANG;
+  $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $$('[data-tt]').forEach(e => e.title = t(e.dataset.tt));
+}
+const RULES = {
+  ca: `<p>Cada jugador té 7 fitxes. Al teu torn, forma una paraula al tauler amb les teves fitxes, en una sola fila (d'esquerra a dreta) o columna (de dalt a baix), tocant les que ja hi ha. La primera paraula ha de passar pel centre ★.</p>
+<p>Totes les paraules noves que es formin (també les creuades) han de ser al diccionari. Valen plurals, femenins i verbs conjugats. No valen noms propis, sigles ni abreviatures. Els accents no compten.</p>
+<h3>Punts</h3><div class="legend"><span><i style="background:#4fb3a9"></i>L×2 lletra doble</span><span><i style="background:#2f6ec8"></i>L×3 lletra triple</span><span><i style="background:#c94b6a"></i>P×2 paraula doble</span><span><i style="background:#e8762b"></i>P×3 paraula triple</span></div>
+<p>Cada fitxa porta el seu valor. Les caselles de colors només compten el torn que s'hi posa una fitxa. Si fas servir les 7 fitxes alhora: <b>+50</b>. Els escarrassos (fitxes en blanc) poden ser qualsevol lletra i valen 0.</p>
+<p><b>L·L</b>, <b>NY</b> i <b>QU</b> són una sola fitxa. La Ç també és una fitxa.</p>
+<h3>Altres jugades</h3><p>En comptes de jugar pots <b>canviar</b> fitxes (si a la bossa en queden 7 o més) o <b>passar</b>.</p>
+<h3>Final</h3><p>S'acaba quan algú gasta totes les fitxes i la bossa és buida, o quan tothom passa o canvia 3 torns seguits. A cadascú se li resten els punts de les fitxes que li queden; qui ha tancat se'ls suma.</p>
+<h3>Com es juga</h3><p>Toca una fitxa del faristol i després una casella (o arrossega-la). Toca una fitxa posada per retirar-la. 🔍 amplia el tauler.</p>`,
+  es: `<p>Cada jugador tiene 7 fichas. En tu turno, forma una palabra en el tablero con tus fichas, en una sola fila (de izquierda a derecha) o columna (de arriba abajo), tocando las que ya hay. La primera palabra debe pasar por el centro ★.</p>
+<p>Todas las palabras nuevas que se formen (también las cruzadas) deben estar en el diccionario. Valen plurales, femeninos y verbos conjugados. No valen nombres propios, siglas ni abreviaturas. Las tildes no cuentan.</p>
+<h3>Puntos</h3><div class="legend"><span><i style="background:#4fb3a9"></i>L×2 letra doble</span><span><i style="background:#2f6ec8"></i>L×3 letra triple</span><span><i style="background:#c94b6a"></i>P×2 palabra doble</span><span><i style="background:#e8762b"></i>P×3 palabra triple</span></div>
+<p>Cada ficha lleva su valor. Las casillas de colores solo cuentan el turno en que se pone una ficha. Si usas las 7 fichas a la vez: <b>+50</b>. Los comodines (fichas en blanco) pueden ser cualquier letra y valen 0.</p>
+<p>En castellano CH, LL y RR se forman con dos fichas. La Ñ es una ficha. K y W solo con comodín.</p>
+<h3>Otras jugadas</h3><p>En lugar de jugar puedes <b>cambiar</b> fichas (si en la bolsa quedan 7 o más) o <b>pasar</b>.</p>
+<h3>Final</h3><p>Termina cuando alguien gasta todas las fichas y la bolsa está vacía, o cuando todos pasan o cambian 3 turnos seguidos. A cada uno se le restan los puntos de las fichas que le quedan; quien ha cerrado se los suma.</p>
+<h3>Cómo se juega</h3><p>Toca una ficha del atril y luego una casilla (o arrástrala). Toca una ficha puesta para retirarla. 🔍 amplía el tablero.</p>`,
+  fr: `<p>Chaque joueur a 7 lettres. À votre tour, formez un mot sur le plateau avec vos lettres, sur une seule ligne (de gauche à droite) ou une seule colonne (de haut en bas), en touchant les lettres déjà posées. Le premier mot doit passer par le centre ★.</p>
+<p>Le dictionnaire de la partie (catalan ou espagnol) se choisit au début. Tous les nouveaux mots formés (y compris les mots croisés) doivent figurer dans ce dictionnaire. Pluriels, féminins et verbes conjugués sont acceptés ; noms propres, sigles et abréviations ne le sont pas. Les accents ne comptent pas.</p>
+<h3>Points</h3><div class="legend"><span><i style="background:#4fb3a9"></i>L×2 lettre compte double</span><span><i style="background:#2f6ec8"></i>L×3 lettre compte triple</span><span><i style="background:#c94b6a"></i>M×2 mot compte double</span><span><i style="background:#e8762b"></i>M×3 mot compte triple</span></div>
+<p>Chaque lettre a sa valeur. Les cases de couleur ne comptent que le tour où l'on y pose une lettre. Si vous posez vos 7 lettres d'un coup : <b>+50</b>. Les jokers (lettres blanches) remplacent n'importe quelle lettre et valent 0.</p>
+<p>En catalan, <b>L·L</b>, <b>NY</b> et <b>QU</b> sont une seule lettre, et le Ç aussi. En espagnol, CH, LL et RR se forment avec deux lettres ; le Ñ est une lettre ; K et W seulement avec un joker.</p>
+<h3>Autres coups</h3><p>Au lieu de jouer, vous pouvez <b>échanger</b> des lettres (s'il en reste au moins 7 dans le sac) ou <b>passer</b>.</p>
+<h3>Fin</h3><p>La partie se termine quand quelqu'un a posé toutes ses lettres et que le sac est vide, ou quand tout le monde a passé ou échangé 3 tours de suite. Chacun perd les points des lettres qui lui restent ; celui qui a terminé les gagne.</p>
+<h3>Comment jouer</h3><p>Touchez une lettre du chevalet puis une case (ou faites-la glisser). Touchez une lettre posée pour la reprendre. 🔍 agrandit le plateau.</p>`,
+  en: `<p>Each player has 7 tiles. On your turn, make a word on the board with your tiles, in a single row (left to right) or column (top to bottom), touching the tiles already there. The first word must cover the centre ★.</p>
+<p>The game's dictionary (Catalan or Spanish) is chosen when you start. Every new word formed (cross words too) must be in that dictionary. Plurals, feminine forms and conjugated verbs are allowed; proper nouns, acronyms and abbreviations are not. Accents don't matter.</p>
+<h3>Points</h3><div class="legend"><span><i style="background:#4fb3a9"></i>L×2 double letter</span><span><i style="background:#2f6ec8"></i>L×3 triple letter</span><span><i style="background:#c94b6a"></i>W×2 double word</span><span><i style="background:#e8762b"></i>W×3 triple word</span></div>
+<p>Each tile has its own value. Coloured squares only count on the turn a tile is placed on them. If you use all 7 tiles at once: <b>+50</b>. Blanks can be any letter and are worth 0.</p>
+<p>In Catalan, <b>L·L</b>, <b>NY</b> and <b>QU</b> are a single tile, and so is Ç. In Spanish, CH, LL and RR are made with two tiles; Ñ is a tile; K and W only with a blank.</p>
+<h3>Other moves</h3><p>Instead of playing you can <b>swap</b> tiles (if there are 7 or more left in the bag) or <b>pass</b>.</p>
+<h3>End</h3><p>The game ends when someone uses all their tiles and the bag is empty, or when everyone passes or swaps 3 turns in a row. Each player loses the points of the tiles left on their rack; whoever finished gains them.</p>
+<h3>How to play</h3><p>Tap a tile on your rack and then a square (or drag it). Tap a placed tile to take it back. 🔍 zooms the board.</p>`
+};
+
+/* ---------- Opcions ---------- */
+const OPTS = [
+  { k: 'idioma', g: 'Aspecte', l: 'Idioma', d: 'auto', v: [['auto', 'Automàtic'], ['ca', 'Català'], ['es', 'Español'], ['fr', 'Français'], ['en', 'English']] },
+  { k: 'tapet', g: 'Aspecte', l: 'Tapet', d: 'fusta', v: [['fusta', 'Taula de fusta'], ['verd', 'Verd'], ['blau', 'Blau'], ['vermell', 'Vermell']] },
+  { k: 'so', g: 'So', l: 'Sons', d: '1', v: [['1', 'Sí'], ['0', 'No']] },
+  { k: 'vol', g: 'So', l: 'Volum', d: '70', range: true },
+  { k: 'vel', g: 'Joc', l: 'Velocitat de la IA', d: '1', v: [['1.6', 'Lenta'], ['1', 'Normal'], ['0.5', 'Ràpida']] },
+  { k: 'preview', g: 'Joc', l: 'Mostrar els punts mentre col·loques', d: '1', v: [['1', 'Sí'], ['0', 'No']] },
+];
+const OPT_TABS = ['Aspecte', 'So', 'Joc', 'Quant a'];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  json(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+};
+const opt = k => store.get('par_opt_' + k, OPTS.find(o => o.k === k).d);
+function setOpt(k, v) {
+  store.set('par_opt_' + k, v);
+  if (k === 'idioma') setLang();
+  if (k === 'tapet') document.body.dataset.tapet = v;
+  if (k === 'preview') renderAll();
+}
+// automàtic: ca → ca; es, gl, eu → es; fr → fr; la resta → en
+function autoLang() {
+  const l = (navigator.language || 'ca').slice(0, 2).toLowerCase();
+  return l === 'ca' ? 'ca' : ['es', 'gl', 'eu'].includes(l) ? 'es' : l === 'fr' ? 'fr' : 'en';
+}
+function setLang() {
+  const o = opt('idioma');
+  LANG = o === 'auto' ? autoLang() : (I18N[o] || o === 'ca' ? o : 'ca');
+  applyLang();
+  renderAll();
+  if (!$('#start').classList.contains('off') && SCREEN) SCREEN();
+}
+
+/* ---------- So (WebAudio, sense fitxers) ---------- */
+let AC = null;
+function snd(kind) {
+  if (opt('so') !== '1') return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const vol = (+opt('vol') || 0) / 100, now = AC.currentTime;
+    if (kind === 'tile') {
+      const len = .06, buf = AC.createBuffer(1, Math.ceil(AC.sampleRate * len), AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 7);
+      const src = AC.createBufferSource(); src.buffer = buf;
+      const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1700 + Math.random() * 500; f.Q.value = 1.4;
+      const g = AC.createGain(); g.gain.value = 1.1 * vol;
+      src.connect(f).connect(g).connect(AC.destination); src.start(now);
+      const o = AC.createOscillator(), g2 = AC.createGain(); o.frequency.value = 520; g2.gain.setValueAtTime(.10 * vol, now); g2.gain.exponentialRampToValueAtTime(.0005, now + .05);
+      o.connect(g2).connect(AC.destination); o.start(now); o.stop(now + .06);
+      return;
+    }
+    const notes = { turn: [660, 880], pass: [300, 240], bad: [220, 180], win: [523, 659, 784, 1046], lose: [392, 330, 262], bingo: [784, 988, 1175, 1568], play: [587, 784] }[kind] || [440];
+    notes.forEach((fq, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t0 = now + i * .1;
+      o.type = 'sine'; o.frequency.value = fq;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.16 * vol, t0 + .015); g.gain.exponentialRampToValueAtTime(.001, t0 + .26);
+      o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + .28);
+    });
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', () => { if (AC && AC.state === 'suspended') AC.resume(); });
+
+/* ---------- Diccionaris ---------- */
+const DICTS = {};
+async function getDict(lang) {
+  if (DICTS[lang]) return DICTS[lang];
+  const r = await fetch('dades/' + lang + '.dawg');
+  if (!r.ok) throw new Error(t("No s'ha pogut carregar el diccionari."));
+  return DICTS[lang] = new M.Dict(await r.arrayBuffer());
+}
+
+/* ---------- Estat ----------
+   G.S: estat del motor; G.me: el meu seient; G.names; G.ai[s]: el seient el juga la IA
+   G.rack: les meves fitxes en l'ordre que les tinc; G.pend: fitxes posades aquest torn {ri, i, l, b} */
+const G = { S: null, dict: null, L: null, mode: null, me: 0, names: [], ai: [], level: 1, rack: [], pend: [], sel: -1, token: 0, busy: false, zoom: false, anim: null, hint: null };
+let SCREEN = null;   // funció que torna a pintar la pantalla d'inici actual (per canviar d'idioma)
+
+function packS(S) {
+  return { lang: S.lang, n: S.n, board: Array.from(S.board), blank: Array.from(S.blank), bag: S.bag, racks: S.racks, scores: S.scores,
+    turn: S.turn, scoreless: S.scoreless, moves: S.moves, over: S.over, last: S.last || null, final: S.final || null, closer: S.closer == null ? null : S.closer, hist: S.hist || [] };
+}
+function unpackS(o) {
+  const S = Object.assign({}, o);
+  S.board = Int8Array.from(o.board); S.blank = Uint8Array.from(o.blank);
+  S.bag = (o.bag || []).slice(); S.racks = (o.racks || []).map(r => (r || []).slice());
+  S.seed = M.rng((Math.random() * 4294967296) >>> 0); S.hist = (Array.isArray(o.hist) ? o.hist : []).filter(Boolean).map(h => Object.assign({}, h, { s: +h.s || 0, n: +h.n || 0, w: Array.isArray(h.w) ? h.w.map(String) : [] }));
+  S.scores = (o.scores || []).map(x => +x || 0); S.final = Array.isArray(o.final) ? o.final.map(x => +x || 0) : null;
+  return S;
+}
+const wordTxt = w => w.map(l => M.letterText(G.L, l)).join('');
+const myTurn = () => G.S && !G.S.over && G.S.turn === G.me && !G.busy;
+
+// Aplica una jugada i l'apunta a l'historial
+function doPlay(S, tiles, words, score) {
+  const p = S.turn;
+  M.applyMove(S, tiles, score);
+  S.hist.push({ p, t: 'play', w: words.map(wordTxt), s: score, b: tiles.length === 7 ? 1 : 0 });
+}
+function doSwap(S, codes) { const p = S.turn; M.applyExchange(S, codes); S.hist.push({ p, t: 'swap', n: codes.length }); }
+function doPass(S) { const p = S.turn; M.applyPass(S); S.hist.push({ p, t: 'pass' }); }
+
+// Manté l'ordre del meu faristol quan l'estat canvia
+function syncRack() {
+  const cur = (G.S && G.S.racks[G.me] || []).slice(), out = [];
+  for (const c of G.rack) { const j = cur.indexOf(c); if (j >= 0) { out.push(c); cur.splice(j, 1); } }
+  G.rack = out.concat(cur);
+  G.pend = G.pend.filter(p => p.ri < G.rack.length);
+}
+
+/* ---------- Pintar ---------- */
+function tileHtml(l, b, cls = '') {
+  const txt = l == null ? '' : M.letterText(G.L, l);
+  const pts = b || l == null ? '' : G.L.val[l];
+  return `<div class="tl ${b ? 'bl' : ''} ${cls}"><span class="lt ${txt.length > 1 ? 'dg' : ''}">${esc(txt)}</span><span class="pt">${pts || ''}</span></div>`;
+}
+const PLAB = ['', 'L×2', 'L×3', 'P×2', 'P×3'];
+function renderBoard() {
+  const S = G.S, B = $('#board');
+  if (!S) { B.innerHTML = ''; $('#badge').style.display = 'none'; return; }
+  const last = new Set(S.last && S.last.type === 'play' ? S.last.tiles.map(x => x.i) : []);
+  const pend = new Map(G.pend.map((p, k) => [p.i, k]));
+  const hint = new Set(G.hint || []);
+  let h = '';
+  for (let i = 0; i < N * N; i++) {
+    const pr = M.PREM[i];
+    let inner = '';
+    if (S.board[i] >= 0) inner = tileHtml(S.board[i], S.blank[i], (last.has(i) ? 'last ' : '') + (G.anim && G.anim.has(i) ? 'new' : ''));
+    else if (pend.has(i)) { const p = G.pend[pend.get(i)]; inner = tileHtml(p.l, p.b, 'pend' + (hint.has(i) ? ' hint' : '')).replace('<div class="tl', `<div data-pk="${pend.get(i)}" class="tl`); }
+    else inner = i === M.CEN ? '★' : pr ? t(PLAB[pr]) : '';
+    h += `<div class="cell ${pr ? 'p' + pr : ''} ${i === M.CEN ? 'cen' : ''}" data-i="${i}">${inner}</div>`;
+  }
+  B.innerHTML = h;
+  G.anim = null;
+  B.querySelectorAll('.tl.pend').forEach(el => bindDrag(el, { kind: 'pend', k: +el.dataset.pk }));
+  preview();
+}
+function renderRack() {
+  const R = $('#rack'), used = new Set(G.pend.map(p => p.ri));
+  R.innerHTML = G.rack.map((c, ri) => `<div class="slot ${used.has(ri) ? 'used' : ''} ${G.sel === ri ? 'sel' : ''}" data-ri="${ri}">${c === BLANK ? tileHtml(null, 1) : tileHtml(c, 0)}</div>`).join('');
+  R.querySelectorAll('.slot:not(.used) .tl').forEach(el => bindDrag(el, { kind: 'rack', ri: +el.parentNode.dataset.ri }));
+}
+function renderPlayers() {
+  const S = G.S, P = $('#players');
+  if (!S) { P.innerHTML = ''; return; }
+  let h = '';
+  for (let p = 0; p < S.n; p++) {
+    const nm = p === G.me ? (G.mode === 'online' ? G.names[p] : t('Tu')) : G.names[p];
+    const tag = G.ai[p] && G.mode === 'online' ? `<i>${t('IA')}</i>` : '';
+    h += `<div class="pc ${p === G.me ? 'me' : ''} ${!S.over && S.turn === p ? 'turn' : ''}"><span class="nm">${esc(nm)}${tag}</span><b>${S.scores[p]}</b></div>`;
+  }
+  h += `<div class="pc bag" title="${t('Bossa')}">🎒 ${S.bag.length}</div>`;
+  P.innerHTML = h;
+}
+function renderCtrl() {
+  const mine = myTurn(), S = G.S;
+  $('#cPlay').disabled = !mine || !G.pend.length;
+  $('#cSwap').disabled = !mine || !S || S.bag.length < M.RACK;
+  $('#cPass').disabled = !mine;
+  $('#cHint').disabled = !mine;
+  $('#cRecall').disabled = !G.pend.length;
+  $('#cShuffle').disabled = !G.S;
+  if (!$('#cPlay').textContent) $('#cPlay').textContent = t('Jugar');
+}
+function renderAll() {
+  if (!G.S) { $('#board').innerHTML = ''; $('#rack').innerHTML = ''; $('#players').innerHTML = ''; $('#badge').style.display = 'none'; return; }
+  renderPlayers(); renderBoard(); renderRack(); renderCtrl(); fitBoard();
+}
+function status(msg, err) { const s = $('#status'); s.textContent = msg || ''; s.classList.toggle('err', !!err); }
+function turnStatus() {
+  const S = G.S; if (!S) return status('');
+  if (S.over) return status(t('Fi de la partida'));
+  if (S.turn === G.me) status(G.pend.length ? '' : t('Et toca!'));
+  else status(t('Torn de {0}', G.names[S.turn]));
+}
+
+// Puntuació provisional mentre col·loques
+function preview() {
+  const bd = $('#badge'), btn = $('#cPlay');
+  btn.textContent = t('Jugar');
+  bd.style.display = 'none';
+  if (!G.pend.length || !G.S) return;
+  const r = M.evalPlacement(G.S, G.dict, G.pend.map(p => ({ i: p.i, l: p.l, b: p.b })));
+  if (r.ok) btn.textContent = `${t('Jugar')} (${r.score})`;
+  if (opt('preview') !== '1') return;
+  const ok = r.ok, show = ok || r.err === 'paraula';
+  if (!show) return;
+  const at = Math.max(...G.pend.map(p => p.i)), cell = $(`.cell[data-i="${at}"]`);
+  if (!cell) return;
+  const wr = $('#bwrap').getBoundingClientRect(), cr = cell.getBoundingClientRect();
+  bd.style.left = (cr.right - wr.left + $('#bwrap').scrollLeft) + 'px';
+  bd.style.top = (cr.top - wr.top + $('#bwrap').scrollTop) + 'px';
+  bd.textContent = ok ? r.score : '✗';
+  bd.classList.toggle('bad', !ok);
+  bd.style.display = 'block';
+}
+
+// Mida del tauler: quadrat que hi càpiga (o més gran si està ampliat)
+function fitBoard() {
+  const W = $('#bwrap'), B = $('#board');
+  const base = Math.max(150, Math.floor(Math.min(W.clientWidth - 12, W.clientHeight - 12) / N) * N);
+  const size = G.zoom ? Math.max(base * 1.8, N * 34) : base;
+  B.style.width = B.style.height = size + 'px';
+  B.style.setProperty('--cs', (size / N) + 'px');
+  W.classList.toggle('zoom', G.zoom);
+  $('#bZoom').classList.toggle('on', G.zoom);
+  requestAnimationFrame(preview);
+}
+addEventListener('resize', () => { if (G.S) fitBoard(); });
+if (window.ResizeObserver) { let rw = 0, rh = 0; new ResizeObserver(() => { const W = $('#bwrap'); if (G.S && !G.zoom && (W.clientWidth !== rw || W.clientHeight !== rh)) { rw = W.clientWidth; rh = W.clientHeight; fitBoard(); } }).observe($('#table')); }
+function zoomTo(i) {
+  if (!G.zoom) return;
+  const W = $('#bwrap'), c = $(`.cell[data-i="${i}"]`); if (!c) return;
+  W.scrollLeft = c.offsetLeft - W.clientWidth / 2; W.scrollTop = c.offsetTop - W.clientHeight / 2;
+}
+
+/* ---------- Col·locar fitxes (tocar o arrossegar) ---------- */
+let DRAG = null;
+function bindDrag(el, src) {
+  el.onpointerdown = e => {
+    if (e.button > 0) return;
+    DRAG = { el, src, x: e.clientX, y: e.clientY, moved: false, ghost: null };
+    try { el.setPointerCapture(e.pointerId); } catch (x) {}
+  };
+  el.onpointermove = e => {
+    const d = DRAG; if (!d || d.el !== el) return;
+    if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 7) {
+      if (d.src.kind === 'pend' && !myTurn()) return;
+      d.moved = true;
+      d.ghost = el.cloneNode(true); d.ghost.classList.add('ghost'); d.ghost.classList.remove('pend', 'hint');
+      d.ghost.style.setProperty('--sz', Math.max(40, el.getBoundingClientRect().width) + 'px');
+      document.body.appendChild(d.ghost);
+      $('#board').classList.add('drop');
+      el.style.opacity = '.3';
+    }
+    if (d.moved) { d.ghost.style.left = e.clientX + 'px'; d.ghost.style.top = e.clientY + 'px'; }
+  };
+  const end = (e, cancel) => {
+    const d = DRAG; if (!d || d.el !== el) return;
+    DRAG = null;
+    $('#board').classList.remove('drop');
+    if (d.ghost) d.ghost.remove();
+    el.style.opacity = '';
+    if (cancel) return;
+    if (!d.moved) return tapTile(d.src);
+    const tg = document.elementFromPoint(e.clientX, e.clientY);
+    const cell = tg && tg.closest('.cell');
+    if (cell) dropOnCell(d.src, +cell.dataset.i);
+    else if (tg && tg.closest('#rack')) dropOnRack(d.src, tg.closest('.slot'));
+  };
+  el.onpointerup = e => end(e, false);
+  el.onpointercancel = e => end(e, true);
+}
+function cellFree(i) { return G.S.board[i] < 0 && !G.pend.some(p => p.i === i); }
+function tapTile(src) {
+  if (src.kind === 'rack') { G.sel = G.sel === src.ri ? -1 : src.ri; renderRack(); if (G.sel >= 0 && myTurn()) status(t('Toca una casella per posar-hi la fitxa')); }
+  else { G.pend.splice(src.k, 1); G.hint = null; snd('tile'); afterPend(); }
+}
+function dropOnCell(src, i) {
+  if (!myTurn()) return;
+  if (src.kind === 'rack') return placeTile(src.ri, i);
+  if (!cellFree(i)) return;
+  G.pend[src.k].i = i; snd('tile'); afterPend();
+}
+function dropOnRack(src, slot) {
+  if (src.kind === 'pend') { G.pend.splice(src.k, 1); snd('tile'); return afterPend(); }
+  if (!slot) return;
+  // reordenar el faristol (sense fitxes posades, per no barrejar índexs)
+  if (G.pend.length) return;
+  const to = +slot.dataset.ri, from = src.ri;
+  if (to === from) return;
+  const [c] = G.rack.splice(from, 1); G.rack.splice(to, 0, c); G.sel = -1; renderRack();
+}
+function placeTile(ri, i) {
+  if (!myTurn() || !cellFree(i) || G.pend.some(p => p.ri === ri)) return;
+  const c = G.rack[ri];
+  G.sel = -1; G.hint = null;
+  if (c === BLANK) return askBlank(l => { G.pend.push({ ri, i, l, b: 1 }); snd('tile'); afterPend(); });
+  G.pend.push({ ri, i, l: c, b: 0 }); snd('tile'); afterPend();
+}
+function afterPend() { renderBoard(); renderRack(); renderCtrl(); turnStatus(); }
+$('#board').addEventListener('click', e => {
+  const cell = e.target.closest('.cell'); if (!cell) return;
+  const tl = e.target.closest('.tl');
+  // tocar una fitxa que ja és al tauler: definició de les paraules que hi passen
+  if (tl) { if (!tl.classList.contains('pend') && G.sel < 0) { const ws = wordsAt(+cell.dataset.i); if (ws.length) defineWords(ws); } return; }
+  if (G.sel >= 0) placeTile(G.sel, +cell.dataset.i);
+});
+function askBlank(cb) {
+  const L = G.L;
+  let h = '';
+  for (let l = 0; l < L.n; l++) h += `<div class="slot" data-l="${l}">${tileHtml(l, 1)}</div>`;
+  modal(`<h2>${t("Tria la lletra de l'escarràs")}</h2><div class="letters">${h}</div><div class="row"><button class="btn" data-act="close">${t('Tornar')}</button></div>`);
+  $$('#mbox .letters .slot').forEach(s => s.onclick = () => { closeModal(); cb(+s.dataset.l); });
+}
+
+/* ---------- Botons ---------- */
+$('#cRecall').onclick = () => { G.pend = []; G.hint = null; G.sel = -1; afterPend(); };
+$('#cShuffle').onclick = () => {
+  if (G.pend.length) { G.pend = []; G.hint = null; }
+  for (let i = G.rack.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [G.rack[i], G.rack[j]] = [G.rack[j], G.rack[i]]; }
+  G.sel = -1; snd('tile'); afterPend();
+};
+$('#cHint').onclick = () => {
+  if (!myTurn()) return;
+  const S2 = M.cloneS(G.S); S2.racks[G.me] = G.rack.slice();
+  const ch = M.aiChoose(S2, G.dict, 2);
+  if (ch.type !== 'play') { status(t('Canviar fitxes') + '?'); return; }
+  G.pend = []; const used = new Set();
+  for (const x of ch.move.tiles) {
+    const want = x.b ? BLANK : x.l;
+    const ri = G.rack.findIndex((c, k) => c === want && !used.has(k)); used.add(ri);
+    G.pend.push({ ri, i: x.i, l: x.l, b: x.b });
+  }
+  G.hint = ch.move.tiles.map(x => x.i);
+  afterPend(); zoomTo(ch.move.tiles[0].i);
+};
+const ERRS = { linia: "Les fitxes han d'anar en una sola fila o columna.", forat: 'No hi pot haver forats entre les fitxes.', centre: 'La primera paraula ha de passar pel centre ★.',
+  aillada: 'La paraula ha de tocar alguna fitxa del tauler.', curta: "Les paraules han de tenir almenys 2 lletres.", casella: 'Posa fitxes al tauler', buida: 'Posa fitxes al tauler' };
+$('#cPlay').onclick = () => {
+  if (!myTurn() || !G.pend.length) return;
+  const tiles = G.pend.map(p => ({ i: p.i, l: p.l, b: p.b }));
+  const r = M.evalPlacement(G.S, G.dict, tiles);
+  if (!r.ok) {
+    snd('bad'); $('#rack').classList.remove('shake'); void $('#rack').offsetWidth; $('#rack').classList.add('shake');
+    if (r.err === 'paraula') status(t(r.bad.length > 1 ? 'No són vàlides: {0}' : 'No és vàlida: {0}', r.bad.map(wordTxt).join(', ')), true);
+    else status(t(ERRS[r.err] || ERRS.buida), true);
+    return;
+  }
+  commit(S => doPlay(S, tiles, r.words, r.score));
+};
+$('#cPass').onclick = () => {
+  if (!myTurn()) return;
+  modal(`<h2>${t('Passar')}</h2><p>${t('Vols passar el torn?')}</p><div class="row"><button class="btn" data-act="close">${t('No')}</button><button class="btn pri" id="okPass">${t('Sí, passar')}</button></div>`);
+  $('#okPass').onclick = () => { closeModal(); commit(S => doPass(S)); };
+};
+$('#cSwap').onclick = () => {
+  if (!myTurn()) return;
+  if (G.S.bag.length < M.RACK) { status(t('Ja no es poden canviar fitxes: a la bossa en queden menys de 7.'), true); return; }
+  const sel = new Set();
+  modal(`<h2>${t('Canviar fitxes')}</h2><p>${t('Tria les fitxes que vols canviar.')}</p>
+    <div class="xch">${G.rack.map((c, ri) => `<div class="slot" data-ri="${ri}">${c === BLANK ? tileHtml(null, 1) : tileHtml(c, 0)}</div>`).join('')}</div>
+    <div class="row"><button class="btn" data-act="close">${t('Tornar')}</button><button class="btn pri" id="okSwap" disabled>${t('Canviar')}</button></div>`);
+  $$('#mbox .xch .slot').forEach(s => s.onclick = () => {
+    const ri = +s.dataset.ri; sel.has(ri) ? sel.delete(ri) : sel.add(ri); s.classList.toggle('on', sel.has(ri));
+    $('#okSwap').disabled = !sel.size; $('#okSwap').textContent = sel.size ? `${t('Canviar')} (${sel.size})` : t('Canviar');
+  });
+  $('#okSwap').onclick = () => { const codes = [...sel].map(ri => G.rack[ri]); closeModal(); commit(S => doSwap(S, codes)); };
+};
+$('#bZoom').onclick = () => { if (!G.S) return; G.zoom = !G.zoom; fitBoard(); const i = G.pend.length ? G.pend[0].i : (G.S.last && G.S.last.tiles ? G.S.last.tiles[0].i : M.CEN); zoomTo(i); };
+$('#bHist').onclick = () => modal(histHtml());
+$('#bRules').onclick = () => modal(rulesHtml());
+$('#bOpt').onclick = () => { optTab = 'Aspecte'; modal(optHtml()); };
+$('#bMenu').onclick = () => menuModal();
+
+// Executa la meva jugada (solitari o online)
+function commit(fn) {
+  G.pend = []; G.sel = -1; G.hint = null;
+  if (G.mode === 'online') return onlineCommit(fn);
+  const before = G.S.scores[G.me];
+  fn(G.S);
+  afterMove(G.me, G.S.scores[G.me] - before);
+  saveSolo();
+  loop();
+}
+function afterMove(p, gained) {
+  const h = G.S.hist[G.S.hist.length - 1];
+  if (h && h.t === 'play') { G.anim = new Set(G.S.last.tiles.map(x => x.i)); snd(h.b ? 'bingo' : (p === G.me ? 'play' : 'tile')); }
+  else snd('pass');
+  syncRack(); renderAll();
+  if (h) statusMove(h);
+}
+function moveText(h) {
+  const who = h.p === G.me && G.mode !== 'online' ? t('Tu') : G.names[h.p];
+  if (h.t === 'play') return `${who}: ${h.w.join(', ')} +${h.s}${h.b ? ' · ' + t('Bingo! +50') : ''}`;
+  if (h.t === 'swap') return `${who} ${h.n === 1 ? t('canvia 1 fitxa') : t('canvia {0} fitxes', h.n)}`;
+  return `${who} ${t('passa')}`;
+}
+// Igual que moveText però amb les paraules clicables (per veure'n la definició)
+const wordLinks = ws => ws.map(w => `<span class="wd" data-w="${esc(w)}">${esc(w)}</span>`).join(', ');
+function statusMove(h, suffix = '') {
+  const s = $('#status'); s.classList.remove('err');
+  if (h.t !== 'play') { s.textContent = moveText(h) + suffix; return; }
+  const who = h.p === G.me && G.mode !== 'online' ? t('Tu') : G.names[h.p];
+  s.innerHTML = `${esc(who)}: ${wordLinks(h.w)} +${h.s}${h.b ? ' · ' + esc(t('Bingo! +50')) : ''}${esc(suffix)}`;
+}
+
+/* ---------- Definicions ----------
+   1) dades/lemes/<idioma>/<AABBCC>.txt diu com s'escriu la paraula (amb accents) i quina és la paraula base
+      (cançons → cançó, enllanda → enllandar). Es baixa només el tros que cal.
+   2) La definició de la paraula base es busca al Viquidiccionari (ca) o al Wikcionario (es). Cal connexió. */
+const LEM = {};
+async function lemmas(lang, disp) {
+  const L = M.prepLang(lang), w = M.encode(L, disp);
+  if (!w || w.length < 2) return [];
+  const key = w.slice(0, 3).map(i => String(i).padStart(2, '0')).join(''), id = lang + key, ws = w.join(',');
+  if (!LEM[id]) LEM[id] = fetch(`dades/lemes/${lang}/${key}.txt`).then(r => r.ok ? r.text() : '').catch(() => { delete LEM[id]; return ''; });
+  const out = [];
+  for (const line of (await LEM[id]).split('\n')) {
+    if (!line) continue;
+    const [f, b] = line.split('\t'), e = M.encode(L, f);
+    if (e && e.join(',') === ws) out.push({ f, b: b || f });
+  }
+  return out;
+}
+const WIKI = { ca: 'ca.wiktionary.org', es: 'es.wiktionary.org' };
+const WIKI_NAME = { ca: 'Viquidiccionari', es: 'Wikcionario' };
+const WIKI_LANG = { ca: 'Català', es: 'Español' };
+const POS_RX = /^(Nom|Verb|Adjectiu|Adverbi|Preposició|Interjecció|Pronom|Conjunció|Determinant|Article|Numeral|Locució|Sufix|Prefix|Forma|Sustantivo|Verbo|Adjetivo|Adverbio|Interjección|Pronombre|Preposición|Conjunción|Artículo|Locución|Onomatopeya|Sufijo|Prefijo)/i;
+const NOISE_RX = /^(Exemple|Ejemplo|Sinónim|Antónim|Hiperónim|Hipónim|Relacionad|Uso:|Ámbito:|Véase|Variante|Sinònim|Antònim|Vegeu)/i;
+const WDEF = {};
+async function wikiDef(lang, title) {
+  const id = lang + '|' + title;
+  if (WDEF[id]) return WDEF[id];
+  const u = `https://${WIKI[lang]}/w/api.php?action=query&format=json&origin=*&prop=extracts&explaintext=1&redirects=1&titles=${encodeURIComponent(title)}`;
+  const j = await (await fetch(u)).json();
+  const p = Object.values((j.query && j.query.pages) || {})[0] || {};
+  return WDEF[id] = parseWiki(p.extract || '', lang, title);
+}
+// Del text pla de la pàgina, només la secció de l'idioma i, de cada categoria (Nom, Verb...), fins a 4 accepcions
+function parseWiki(txt, lang, title) {
+  const secs = []; let inLang = false, cur = null;
+  for (const raw of txt.split('\n')) {
+    const l = raw.trim(); if (!l) continue;
+    const m = l.match(/^(=+)\s*(.*?)\s*=+$/);
+    if (m) {
+      if (m[1].length === 2) { inLang = m[2] === WIKI_LANG[lang]; cur = null; continue; }
+      cur = inLang && POS_RX.test(m[2]) ? { pos: m[2], gram: '', defs: [] } : null;
+      if (cur) secs.push(cur);
+      continue;
+    }
+    if (!cur || /^\d+$/.test(l) || NOISE_RX.test(l)) continue;
+    if (/^\d+\s/.test(l) && !/[.;:]/.test(l) && l.length < 40) continue;   // etiquetes de categoria ("1 Mamíferos, perros")
+    if (!cur.gram && !cur.defs.length && l.toLowerCase().startsWith(title.toLowerCase())) { cur.gram = l; continue; }
+    if (/^(a aquesta paraula li falten|esta palabra)/i.test(l)) continue;
+    if (cur.defs.length < 4) cur.defs.push(l);
+  }
+  return secs.filter(s => s.defs.length).slice(0, 3);
+}
+function defLinks(lang, base) {
+  const q = encodeURIComponent(base);
+  const links = [`<a href="https://${WIKI[lang]}/wiki/${q}" target="_blank" rel="noopener">${WIKI_NAME[lang]}</a>`];
+  if (lang === 'ca') links.push(`<a href="https://dlc.iec.cat/Results?DecEntradaText=${q}" target="_blank" rel="noopener">DIEC</a>`);
+  else links.push(`<a href="https://dle.rae.es/${q}" target="_blank" rel="noopener">DLE (RAE)</a>`);
+  return `<p class="dlinks">${t('Mira-ho a')}: ${links.join(' · ')}</p>`;
+}
+// Finestra amb la definició de les paraules (text tal com surt al tauler, p.ex. "CANÇONS", "APEL·LIN")
+async function defineWords(words, back) {
+  const lang = G.S ? G.S.lang : 'ca';
+  const tok = {}; defineWords.tok = tok;
+  modal(`<h2>📖 ${esc(words.join(', '))}</h2><div id="defBody" class="def"><p class="mutd">${t('Buscant la definició...')}</p></div>
+    <p class="mutd" style="font-size:11px">${t('Definicions de {0} (CC BY-SA).', WIKI_NAME[lang])}</p>
+    <div class="row">${back ? `<button class="btn" id="defBack">${t('Tornar')}</button>` : ''}<button class="btn pri" data-act="close">${t('Tancar')}</button></div>`);
+  if (back) $('#defBack').onclick = back;
+  let html = '';
+  for (const w of words) {
+    let cands = await lemmas(lang, w);
+    if (!cands.length) cands = [{ f: w.toLowerCase(), b: w.toLowerCase() }];
+    const bases = [...new Set(cands.map(c => c.b))].slice(0, 3);
+    for (const b of bases) {
+      const forms = [...new Set(cands.filter(c => c.b === b && c.f !== b).map(c => c.f))];
+      html += `<h3>${esc(b)}</h3>`;
+      if (forms.length) html += `<p class="mutd">${esc(forms.join(', '))} → ${t('forma de')} <b>${esc(b)}</b></p>`;
+      let secs = null, via = '';
+      try {
+        secs = await wikiDef(lang, b);
+        // si només diu "Forma de l'infinitiu encruar-se" / "Forma del plural de perro", seguim la remissió un pas
+        const defs = secs.flatMap(s => s.defs);
+        if (defs.length && defs.every(d => /^(Forma|Plural|Femen)/i.test(d))) {
+          const m = defs[0].match(/([\p{L}·'-]+)[.)]*\s*$/u), x = m && m[1];
+          if (x && x.toLowerCase() !== b.toLowerCase()) { const s2 = await wikiDef(lang, x); if (s2.length) { secs = secs.concat(s2); via = x; } }
+        }
+      } catch (e) { secs = null; }
+      if (defineWords.tok !== tok) return;   // l'usuari ja ha tancat o obert una altra paraula
+      if (secs === null) html += `<p class="err">${t('Cal connexió a internet per veure la definició.')}</p>`;
+      else if (!secs.length) html += `<p class="mutd">${t("No he trobat la definició al {0}.", WIKI_NAME[lang])}</p>`;
+      else html += secs.map(s => `<p class="pos">${esc(s.pos)}${s.gram ? ` <span class="mutd">· ${esc(s.gram)}</span>` : ''}</p><ol>${s.defs.map(d => `<li>${esc(d)}</li>`).join('')}</ol>`).join('');
+      html += defLinks(lang, via || b);
+    }
+    const body = $('#defBody'); if (body && defineWords.tok === tok) body.innerHTML = html;
+  }
+}
+// Paraules que passen per una casella del tauler (horitzontal i vertical)
+function wordsAt(i) {
+  const S = G.S, out = [];
+  for (const [dr, dc] of [[0, 1], [1, 0]]) {
+    let r = (i / N) | 0, c = i % N;
+    while (r - dr >= 0 && c - dc >= 0 && S.board[(r - dr) * N + c - dc] >= 0) { r -= dr; c -= dc; }
+    const w = [];
+    while (r < N && c < N && S.board[r * N + c] >= 0) { w.push(S.board[r * N + c]); r += dr; c += dc; }
+    if (w.length >= 2) out.push(wordTxt(w));
+  }
+  return out;
+}
+document.addEventListener('click', e => {
+  const wd = e.target.closest('.wd'); if (!wd || !G.S) return;
+  const inHist = !!e.target.closest('#mbox');
+  defineWords([wd.dataset.w], inHist ? () => modal(histHtml()) : null);
+});
+
+/* ---------- Finestres ---------- */
+function modal(html) { $('#mbox').innerHTML = html; $('#modal').classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('pointerdown', e => { if (e.target.id === 'modal' && !$('#modal').dataset.lock) closeModal(); });
+function rulesHtml() { return `<h2>${t('Regles')}</h2>${RULES[LANG] || RULES.ca}<div class="row"><button class="btn pri" data-act="close">${t('Tancar')}</button></div>`; }
+function histHtml() {
+  const S = G.S, hs = S ? S.hist : [];
+  const rows = hs.slice().reverse().map(h => {
+    const who = h.p === G.me && G.mode !== 'online' ? t('Tu') : G.names[h.p];
+    const w = h.t === 'play' ? wordLinks(h.w) + (h.b ? ' ★' : '') :`<span class="mutd">${h.t === 'swap' ? (h.n === 1 ? t('canvia 1 fitxa') : t('canvia {0} fitxes', h.n)) : t('passa')}</span>`;
+    return `<tr><td>${esc(who)}</td><td class="w">${w}</td><td>${h.t === 'play' ? h.s : ''}</td></tr>`;
+  }).join('');
+  return `<h2>📜 ${t('Jugades')}</h2>${rows ? `<table class="h"><tr><th>${t('Jugador')}</th><th>${t('Paraules')}</th><th>${t('Punts')}</th></tr>${rows}</table>` : `<p>${t('Encara no hi ha cap jugada.')}</p>`}
+    <div class="row"><button class="btn pri" data-act="close">${t('Tancar')}</button></div>`;
+}
+let optTab = 'Aspecte';
+// ---------- «Busca actualitzacions» a «Quant a»: només dins del programa de Windows (xoriguer-actualitza-preload.js)
+// o de l'app d'Android (connector XoriguerAvis). A la web no cal: s'actualitza sola.
+const XACT = { ca: 'Busca actualitzacions', es: 'Buscar actualizaciones', fr: 'Rechercher des mises à jour', en: 'Check for updates' };
+function xactPot() { const C = window.Capacitor; return !!(window.xoriguerEscriptori || (C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.XoriguerAvis)); }
+function xactBoto() { return xactPot() ? `<p style="text-align:center"><button class="btn" data-act="xact">🔄 ${XACT[LANG] || XACT.ca}</button></p>` : ''; }
+function xactBusca() { try { if (window.xoriguerEscriptori) window.xoriguerEscriptori.busca(LANG); else window.Capacitor.Plugins.XoriguerAvis.comprova({ idioma: LANG }); } catch (e) { /* res */ } }
+// l'idioma del joc, perquè l'avís automàtic d'actualització també surti en aquest idioma
+setTimeout(() => { try { const C = window.Capacitor; if (window.xoriguerEscriptori && window.xoriguerEscriptori.idioma) window.xoriguerEscriptori.idioma(LANG); else if (C && C.Plugins && C.Plugins.XoriguerAvis) C.Plugins.XoriguerAvis.idioma({ idioma: LANG }); } catch (e) { /* res */ } }, 1500);
+function optHtml() {
+  const tabs = OPT_TABS.map(g => `<button class="${g === optTab ? 'on' : ''}" data-act="optTab" data-v="${g}">${t(g)}</button>`).join('');
+  let body = '';
+  if (optTab === 'Quant a') {
+    body = `<p class="big">Paraules · Xoriguer</p><p style="text-align:center" class="mutd">${t('Versió')} ${APP_VERSION} · ${APP_DATE}</p>
+      <p class="mutd">${t('Diccionari català')}: <a href="https://github.com/Softcatala/catalan-dict-tools" target="_blank" style="color:var(--gold)">Softcatalà</a> (GPL / LGPL).<br>
+      ${t('Diccionari castellà')}: <a href="https://github.com/LibreOffice/dictionaries/tree/master/es" target="_blank" style="color:var(--gold)">RLA-ES · LibreOffice</a> (GPL / LGPL / MPL).<br>
+      ${t("Les llistes de paraules del joc s'han generat a partir d'aquests diccionaris.")}</p>${xactBoto()}`;
+  } else {
+    body = OPTS.filter(o => o.g === optTab).map(o => {
+      if (o.range) return `<div class="opt"><label>${t(o.l)}</label><input type="range" min="0" max="100" value="${opt(o.k)}" data-opt="${o.k}"></div>`;
+      return `<div class="opt"><label>${t(o.l)}</label><div class="seg">${o.v.map(([v, l]) => `<button class="${opt(o.k) === v ? 'on' : ''}" data-act="optSet" data-k="${o.k}" data-v="${v}">${o.k === 'idioma' && v !== 'auto' ? l : t(l)}</button>`).join('')}</div></div>`;
+    }).join('');
+  }
+  return `<h2>⚙ ${t('Opcions')}</h2><div class="tabs">${tabs}</div>${body}<div class="row"><button class="btn pri" data-act="close">${t('Tancar')}</button></div>`;
+}
+function statsHtml() {
+  const s = store.json('par_stats', {});
+  const L = (k, v) => `<tr><td style="text-align:left">${t(k)}</td><td>${v}</td></tr>`;
+  const pl = s.played || 0;
+  return `<h2>${t('Estadístiques')}</h2><table class="h">
+    ${L('Partides jugades', pl)}${L('Guanyades', `${s.won || 0}${pl ? ` (${Math.round(100 * (s.won || 0) / pl)}%)` : ''}`)}
+    ${L('Mitjana de punts', pl ? Math.round((s.pts || 0) / pl) : '–')}${L('Millor puntuació', s.best || '–')}
+    ${L('Millor jugada', s.bestMove ? `${esc(s.bestMove.w)} (${s.bestMove.s})` : '–')}</table>
+    <div class="row"><button class="btn" data-act="statsDel">${t('Esborrar')}</button><button class="btn pri" data-act="close">${t('Tancar')}</button></div>`;
+}
+function menuModal() {
+  if (G.mode === 'online') {
+    const host = ONLINE && ONLINE.host;
+    modal(`<h2>${t('Menú')}</h2><p class="mutd">${t('La partida continua: hi pots tornar des de "Les meves partides".')}</p>
+      <div class="row">${host ? `<button class="btn" id="mDel">${t('Esborrar la sala')}</button>` : ''}
+      <button class="btn" data-act="leave">${t('Sortir de la sala')}</button>
+      <button class="btn pri" data-act="close">${t('Continuar')}</button></div>`);
+    if (host) $('#mDel').onclick = () => { if (confirm(t("Segur? La partida s'esborrarà per a tothom."))) deleteRoom(); };
+    return;
+  }
+  modal(`<h2>${t('Menú')}</h2><div class="row">
+    ${G.S && !G.S.over ? `<button class="btn" data-act="abandon">${t('Abandonar la partida')}</button>` : ''}
+    <button class="btn" data-act="toMenu">${t('Tornar al menú')}</button>
+    <button class="btn pri" data-act="close">${t('Continuar')}</button></div>`);
+}
+
+/* ---------- Pantalla d'inici i solitari ---------- */
+function startScreen() {
+  SCREEN = startScreen;
+  const st = $('#start'); st.classList.remove('off');
+  const sv = store.json('par_save', null);
+  st.innerHTML = `<img class="logo" src="img/logo.jpg" alt="Paraules · Xoriguer">
+  <div class="menu">
+    ${sv && sv.S && !sv.S.over ? `<button class="btn pri" data-act="resume">▶ ${t('Continuar la partida')} <small>(${sv.S.scores.join('–')})</small></button>` : ''}
+    <button class="btn ${sv && sv.S && !sv.S.over ? '' : 'pri'}" data-act="solo">${t('Partida nova')}</button>
+    <button class="btn" data-act="online">🌐 ${t('Partida online')}</button>
+    <button class="btn" data-act="stats">${t('Estadístiques')}</button>
+    <button class="btn" data-act="rules">${t('Regles')}</button>
+    <button class="btn" data-act="opts">${t('Opcions')}</button>
+  </div>
+  <div class="cr">Xoriguer · ${t('Versió')} ${APP_VERSION}</div>`;
+}
+const segHtml = (id, cur, vals) => `<div class="seg" id="${id}">${vals.map(([v, l]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+function bindSeg(id, cb) { $$(`#${id} button`).forEach(b => b.onclick = () => { $$(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); }); }
+const LEVELS = () => [[0, t('Fàcil')], [1, t('Normal')], [2, t('Difícil')]];
+const DLANGS = () => [['ca', t('Català')], ['es', t('Castellà')]];
+function newGameOpts(prefix) {
+  return { lang: store.get(prefix + 'lang', LANG === 'es' ? 'es' : 'ca'), n: +store.get(prefix + 'n', 2), level: +store.get(prefix + 'level', 1) };
+}
+function soloScreen() {
+  SCREEN = soloScreen;
+  const o = newGameOpts('par_new_');
+  const st = $('#start'); st.classList.remove('off');
+  st.innerHTML = `<img class="logo" src="img/logo.jpg" alt="" style="width:min(50vw,24vh,200px)">
+  <div class="box"><h2>${t('Partida nova')}</h2>
+    <div class="opt"><label>${t('Diccionari')}</label>${segHtml('sgLang', o.lang, DLANGS())}</div>
+    <div class="opt"><label>${t('Jugadors')}</label>${segHtml('sgN', o.n, [[2, '2'], [3, '3'], [4, '4']])}</div>
+    <div class="opt"><label>${t('Nivell de la IA')}</label>${segHtml('sgLv', o.level, LEVELS())}</div>
+    <p class="err" id="soErr"></p>
+    <div class="row"><button class="btn" data-act="start">${t('Tornar')}</button><button class="btn pri" id="soGo">${t('Començar')}</button></div></div>`;
+  bindSeg('sgLang', v => store.set('par_new_lang', v));
+  bindSeg('sgN', v => store.set('par_new_n', v));
+  bindSeg('sgLv', v => store.set('par_new_level', v));
+  $('#soGo').onclick = async () => {
+    const o = newGameOpts('par_new_');
+    $('#soErr').textContent = t('Carregant el diccionari...'); $('#soGo').disabled = true;
+    try { await getDict(o.lang); } catch (e) { $('#soErr').textContent = e.message; $('#soGo').disabled = false; return; }
+    const S = M.newGame(o.lang, o.n); S.hist = [];
+    S.turn = Math.random() * o.n | 0;   // qui comença, a l'atzar
+    startSolo(S, o.level);
+  };
+}
+async function startSolo(S, level) {
+  stopGame();
+  G.mode = 'solo'; G.me = 0; G.level = level;
+  G.dict = await getDict(S.lang); G.L = M.prepLang(S.lang);
+  G.names = [t('Tu')].concat(AI_NAMES).slice(0, S.n);
+  G.ai = G.names.map((_, p) => p !== 0);
+  G.S = S; G.rack = []; G.pend = []; G.sel = -1; G.zoom = false; G.statsDone = false; syncRack();
+  $('#start').classList.add('off');
+  saveSolo(); renderAll(); turnStatus();
+  loop();
+}
+async function resumeSolo() {
+  const sv = store.json('par_save', null); if (!sv) return startScreen();
+  try { await getDict(sv.S.lang); } catch (e) { return alert(e.message); }
+  startSolo(unpackS(sv.S), sv.level);
+}
+function saveSolo() { if (G.mode === 'solo' && G.S) store.set('par_save', JSON.stringify({ S: packS(G.S), level: G.level })); }
+function stopGame() { G.token++; G.busy = false; if (G.mode === 'online') leaveRoom(); G.S = null; G.mode = null; renderAll(); status(''); }
+
+// Bucle del solitari: juga la IA fins que et toca
+async function loop() {
+  const tok = G.token;
+  while (G.S && !G.S.over && G.S.turn !== G.me) {
+    G.busy = true; renderCtrl(); renderPlayers();
+    status(t('{0} pensa...', G.names[G.S.turn]));
+    await sleep(650 * +opt('vel'));
+    if (tok !== G.token) return;
+    const p = G.S.turn, before = G.S.scores[p];
+    aiMove(G.S, G.level);
+    afterMove(p, G.S.scores[p] - before);
+    saveSolo();
+    await sleep(1100 * +opt('vel'));
+    if (tok !== G.token) return;
+  }
+  G.busy = false;
+  if (!G.S) return;
+  if (G.S.over) return gameOver();
+  renderAll();
+  snd('turn');
+  if (!G.S.hist.length || G.S.hist[G.S.hist.length - 1].p === G.me) turnStatus();
+  else statusMove(G.S.hist[G.S.hist.length - 1], ' · ' + t('Et toca!'));
+}
+function aiMove(S, level) {
+  const ch = M.aiChoose(S, G.dict, level);
+  if (ch.type === 'play') { const r = M.evalPlacement(S, G.dict, ch.move.tiles); doPlay(S, ch.move.tiles, r.words, ch.move.score); }
+  else if (ch.type === 'swap') doSwap(S, ch.letters);
+  else doPass(S);
+}
+
+function gameOver() {
+  const S = G.S; G.busy = false; renderAll();
+  const order = [...Array(S.n).keys()].sort((a, b) => S.scores[b] - S.scores[a]);
+  const top = S.scores[order[0]], winners = order.filter(p => S.scores[p] === top);
+  const iWin = winners.length === 1 && winners[0] === G.me;
+  const title = winners.length > 1 ? t('Empat') : iWin ? t('Has guanyat!') : t('Guanya {0}', G.names[winners[0]]);
+  snd(iWin ? 'win' : 'lose');
+  const rows = order.map(p => `<tr><td style="text-align:left">${esc(p === G.me && G.mode !== 'online' ? t('Tu') : G.names[p])}</td>
+    <td>${S.racks[p].map(c => c === BLANK ? '·' : M.letterText(G.L, c)).join(' ') || '–'}</td><td>${S.final ? (S.final[p] > 0 ? '+' : '') + S.final[p] : ''}</td><td><b>${S.scores[p]}</b></td></tr>`).join('');
+  if (G.mode === 'solo' && !G.statsDone) {
+    G.statsDone = true;
+    const s = store.json('par_stats', {});
+    s.played = (s.played || 0) + 1; if (iWin) s.won = (s.won || 0) + 1;
+    s.pts = (s.pts || 0) + S.scores[G.me]; s.best = Math.max(s.best || 0, S.scores[G.me]);
+    for (const h of S.hist) if (h.p === G.me && h.t === 'play' && (!s.bestMove || h.s > s.bestMove.s)) s.bestMove = { w: h.w[0], s: h.s };
+    store.set('par_stats', JSON.stringify(s));
+    store.del('par_save');
+  }
+  modal(`<h2>${t('Fi de la partida')}</h2><p class="big">${esc(title)}</p>
+    <table class="h"><tr><th></th><th>${t('Fitxes que queden')}</th><th></th><th>${t('Total')}</th></tr>${rows}</table>
+    <div class="row">${G.mode === 'online' ? `<button class="btn" data-act="leave">${t('Sortir de la sala')}</button>`
+      : `<button class="btn" data-act="toMenu">${t('Tornar al menú')}</button><button class="btn pri" data-act="newSolo">${t('Partida nova')}</button>`}
+    <button class="btn" data-act="close">${t('Tancar')}</button></div>`);
+}
+
+/* ---------- Online (Firebase Realtime Database), per torns sense pressa ----------
+   paraules/CODI = {state:'lobby'|'playing', host:uid, created, lang, n, level, players:{seient:{uid,name}}, game:{v, g:'estat JSON', ts}}
+   - Cada jugador tira quan pot. La jugada es desa amb una transacció sobre game (només si v no ha canviat).
+   - Els seients sense persona els juga la IA: ho fa qualsevol jugador que tingui la partida oberta (també amb transacció).
+   - localNet: pestanyes del mateix navegador, per provar sense Firebase (index.html?prova). */
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(t("No s'ha pogut carregar {0}", src))); document.head.appendChild(s); }); }
+function fbNet(db) {
+  const r = p => db.ref(p);
+  return {
+    get: p => r(p).get().then(s => s.val()),
+    set: (p, v) => r(p).set(v),
+    update: (p, v) => r(p).update(v),
+    remove: p => r(p).remove(),
+    on: (p, cb) => { const f = s => cb(s.val()); r(p).on('value', f); return () => r(p).off('value', f); },
+    tx: (p, fn) => r(p).transaction(fn).then(x => x.committed)
+  };
+}
+function localNet() {
+  const K = 'par_localdb', ch = new BroadcastChannel('par_localdb');
+  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } };
+  const parts = p => p.split('/').filter(Boolean);
+  const getIn = (d, p) => parts(p).reduce((o, k) => o == null ? undefined : o[k], d);
+  const setIn = (d, p, v) => { const ks = parts(p); let o = d; ks.slice(0, -1).forEach(k => { if (typeof o[k] !== 'object' || o[k] === null) o[k] = {}; o = o[k]; }); const l = ks[ks.length - 1]; if (v === null || v === undefined) delete o[l]; else o[l] = v; };
+  const clone = v => v === undefined ? null : JSON.parse(JSON.stringify(v));
+  const L = new Set(), notify = () => L.forEach(l => l());
+  ch.onmessage = notify;
+  const write = f => { const d = load(); f(d); localStorage.setItem(K, JSON.stringify(d)); ch.postMessage(1); setTimeout(notify, 0); };
+  return {
+    get: async p => clone(getIn(load(), p)),
+    set: async (p, v) => write(d => setIn(d, p, clone(v))),
+    update: async (p, o) => write(d => Object.entries(o).forEach(([k, v]) => setIn(d, p + '/' + k, clone(v)))),
+    remove: async p => write(d => setIn(d, p, null)),
+    on: (p, cb) => { let last; const l = () => { const v = JSON.stringify(getIn(load(), p) ?? null); if (v !== last) { last = v; cb(JSON.parse(v)); } }; L.add(l); setTimeout(l, 0); return () => L.delete(l); },
+    tx: async (p, fn) => { let ok = false; write(d => { const v = fn(clone(getIn(d, p))); if (v !== undefined) { setIn(d, p, v); ok = true; } }); return ok; }
+  };
+}
+const TEST_MODE = /[?&]prova\b/.test(location.search);
+let NET = null, ONLINE = null;
+async function getNet() {
+  if (NET) return NET;
+  if (TEST_MODE) return NET = localNet();
+  const url = window.PARAULES_DB_URL || '';
+  if (!url) throw new Error(t('Falta configurar el servidor (adreça de Firebase).'));
+  if (!window.firebase) {
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+  }
+  const app = firebase.apps.length ? firebase.app() : firebase.initializeApp({ databaseURL: url });
+  return NET = fbNet(app.database());
+}
+const UID = (() => { const S = TEST_MODE ? sessionStorage : localStorage; let u = null; try { u = S.getItem('par_uid'); } catch (e) {} if (!u) { u = Math.random().toString(36).slice(2, 12); try { S.setItem('par_uid', u); } catch (e) {} } return u; })();
+const ROOMS_KEY = TEST_MODE ? 'par_rooms_prova_' + UID : 'par_rooms';
+const myRooms = () => store.json(ROOMS_KEY, []);
+const addRoom = c => { const r = myRooms().filter(x => x !== c); r.unshift(c); store.set(ROOMS_KEY, JSON.stringify(r.slice(0, 20))); };
+const delRoomFromList = c => store.set(ROOMS_KEY, JSON.stringify(myRooms().filter(x => x !== c)));
+const normPL = v => { const a = [null, null, null, null]; if (v) Object.keys(v).forEach(k => { const x = v[k]; if (x && x.uid && +k >= 0 && +k < 4) a[+k] = x; }); return a; };
+function randCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += A[Math.random() * A.length | 0]; return s; }
+const myName = () => store.get('par_name', '');
+
+function onlineScreen(err = '') {
+  SCREEN = () => onlineScreen();
+  const st = $('#start'); st.classList.remove('off');
+  const o = newGameOpts('par_on_');
+  const rooms = myRooms();
+  st.innerHTML = `<img class="logo" src="img/logo.jpg" alt="" style="width:min(44vw,20vh,180px)">
+  <div class="box">
+    <h2>🌐 ${t('Partida online')}</h2>
+    <p class="mutd">${t('Cada jugador tira quan pot: la partida queda guardada a la sala.')}</p>
+    <div class="opt"><label>${t('El teu nom')}</label><input id="onName" maxlength="14" value="${esc(myName())}" autocomplete="off"></div>
+    ${rooms.length ? `<h3>${t('Les meves partides')}</h3><div class="rooms" id="onRooms">${rooms.map(c => `<div class="rm" data-c="${c}"><b>${c}</b><span class="inf">…</span><button class="btn pri" data-go="${c}">${t('Entrar')}</button><button class="btn" data-rm="${c}" title="${t('Treure de la llista')}">✕</button></div>`).join('')}</div>` : ''}
+    <h3>${t('Crear sala')}</h3>
+    <div class="opt"><label>${t('Diccionari')}</label>${segHtml('onLang', o.lang, DLANGS())}</div>
+    <div class="opt"><label>${t('Jugadors')}</label>${segHtml('onN', o.n, [[2, '2'], [3, '3'], [4, '4']])}</div>
+    <div class="opt"><label>${t('Nivell de la IA')}</label>${segHtml('onLv', o.level, LEVELS())}</div>
+    <div class="row" style="justify-content:center;margin-top:4px"><button class="btn pri" id="onCreate">${t('Crear sala')}</button></div>
+    <h3>${t('Entrar a una sala')}</h3>
+    <div class="opt"><label>${t('Codi de la sala')}</label><input id="onCode" maxlength="4" autocomplete="off" style="text-transform:uppercase;letter-spacing:4px;font-weight:700"></div>
+    <p class="err" id="onErr">${esc(err)}</p>
+    <div class="row"><button class="btn" id="onBack">${t('Tornar')}</button><button class="btn pri" id="onJoin">${t('Entrar')}</button></div>
+  </div>`;
+  bindSeg('onLang', v => store.set('par_on_lang', v));
+  bindSeg('onN', v => store.set('par_on_n', v));
+  bindSeg('onLv', v => store.set('par_on_level', v));
+  const nameOk = () => { const n = $('#onName').value.trim(); if (!n) { $('#onErr').textContent = t('Escriu el teu nom.'); return null; } store.set('par_name', n); return n; };
+  const busy = async f => {
+    $('#onErr').textContent = t('Connectant...');
+    st.querySelectorAll('button').forEach(b => b.disabled = true);
+    try { await f(); } catch (e) { onlineScreen(t("No s'ha pogut connectar: {0}", e && e.message || e)); }
+  };
+  $('#onBack').onclick = startScreen;
+  $('#onCreate').onclick = () => { const n = nameOk(); if (n) busy(() => createRoom(n, newGameOpts('par_on_'))); };
+  $('#onJoin').onclick = () => {
+    const n = nameOk(); if (!n) return;
+    const c = $('#onCode').value.trim().toUpperCase();
+    if (!/^[A-Z2-9]{4}$/.test(c)) { $('#onErr').textContent = t('Escriu el codi de 4 lletres.'); return; }
+    busy(() => joinRoom(n, c));
+  };
+  $$('#onRooms [data-go]').forEach(b => b.onclick = () => { const n = nameOk(); if (n) busy(() => joinRoom(n, b.dataset.go)); });
+  $$('#onRooms [data-rm]').forEach(b => b.onclick = () => { delRoomFromList(b.dataset.rm); onlineScreen(); });
+  // estat de cada partida meva
+  if (rooms.length) getNet().then(net => rooms.forEach(async c => {
+    const el = $(`#onRooms .rm[data-c="${c}"] .inf`); if (!el) return;
+    try {
+      const r = await net.get(`paraules/${c}`);
+      if (!r || !r.state) { el.textContent = t('no existeix'); return; }
+      const pl = normPL(r.players), names = pl.map((x, s) => x ? x.name : AI_NAMES[s - 1] || '?');
+      const lang = r.lang === 'es' ? 'ES' : 'CA';
+      if (r.state === 'lobby') { el.textContent = `${lang} · ${t("a la sala d'espera")}`; return; }
+      const g = r.game && JSON.parse(r.game.g), me = pl.findIndex(x => x && x.uid === UID);
+      if (!g) return;
+      if (g.over) el.textContent = `${lang} · ${t('acabada')} · ${g.scores.join('–')}`;
+      else if (g.turn === me) { el.textContent = `${lang} · ${t('et toca!')} · ${g.scores.join('–')}`; el.classList.add('go'); }
+      else el.textContent = `${lang} · ${t('torn de {0}', names[g.turn])} · ${g.scores.join('–')}`;
+    } catch (e) { el.textContent = '?'; }
+  })).catch(quiet);
+}
+async function createRoom(name, o) {
+  const net = await getNet();
+  let code;
+  for (let i = 0; i < 20; i++) { code = randCode(); if (!(await net.get(`paraules/${code}/state`))) break; }
+  await net.set(`paraules/${code}`, { state: 'lobby', host: UID, created: Date.now(), lang: o.lang, n: o.n, level: o.level, players: { 0: { uid: UID, name } } });
+  addRoom(code);
+  enterRoom(net, code);
+}
+async function joinRoom(name, code) {
+  const net = await getNet();
+  const room = await net.get(`paraules/${code}`);
+  if (!room || !room.state) { delRoomFromList(code); throw new Error(t('No existeix cap sala amb aquest codi.')); }
+  const pl = normPL(room.players);
+  let seat = pl.findIndex(x => x && x.uid === UID);
+  if (seat >= 0) await net.update(`paraules/${code}/players/${seat}`, { name });
+  else {
+    if (room.state !== 'lobby') throw new Error(t('La partida ja ha començat i no hi tens seient.'));
+    for (let s = 0; s < room.n; s++) { if (!pl[s] && await claimSeat(net, code, s, name)) { seat = s; break; } }
+    if (seat < 0) throw new Error(t('La sala és plena.'));
+  }
+  addRoom(code);
+  enterRoom(net, code);
+}
+function claimSeat(net, code, s, name) { return net.tx(`paraules/${code}/players/${s}`, cur => (cur && cur.uid && cur.uid !== UID) ? undefined : { uid: UID, name }); }
+
+function enterRoom(net, code) {
+  stopGame(); closeModal();
+  const o = ONLINE = { net, code, offs: [], room: null, host: false, v: -1, aiTimer: null };
+  o.offs.push(net.on(`paraules/${code}`, async r => {
+    if (ONLINE !== o) return;
+    if (!r || !r.state) {   // sala esborrada
+      leaveRoom(); delRoomFromList(code);
+      onlineScreen(); modal(`<h2>${t('Sala')} ${code}</h2><p>${t("La sala s'ha esborrat.")}</p><div class="row"><button class="btn pri" data-act="close">${t("D'acord")}</button></div>`);
+      return;
+    }
+    o.room = r; o.host = r.host === UID;
+    if (r.state === 'lobby') return renderLobby();
+    if (r.state === 'playing' && r.game) await onGame(r);
+  }));
+}
+function leaveRoom() {
+  const o = ONLINE; if (!o) return;
+  ONLINE = null; o.offs.forEach(f => f()); clearTimeout(o.aiTimer);
+  if (G.mode === 'online') { G.token++; G.S = null; G.mode = null; G.busy = false; renderAll(); status(''); }
+}
+async function deleteRoom() {
+  const o = ONLINE; if (!o) return;
+  closeModal(); const { net, code } = o;
+  leaveRoom(); delRoomFromList(code);
+  await net.remove(`paraules/${code}`).catch(quiet);
+  onlineScreen();
+}
+function renderLobby() {
+  const o = ONLINE, r = o.room, pl = normPL(r.players);
+  SCREEN = renderLobby;
+  const st = $('#start'); st.classList.remove('off');
+  const me = pl.findIndex(x => x && x.uid === UID);
+  const rows = [...Array(r.n).keys()].map(s => {
+    const p = pl[s];
+    const who = p ? esc(p.name) + (p.uid === r.host ? ` <span class="mutd">(${t('amfitrió')})</span>` : '') : `<span class="mutd">${t('lliure (IA)')}</span>`;
+    return `<tr><td>${s + 1}</td><td style="text-align:left">${who}</td><td>${!p && me >= 0 ? `<button class="btn" style="padding:4px 10px" data-seat="${s}">${t('Seure aquí')}</button>` : ''}</td></tr>`;
+  }).join('');
+  const humans = pl.filter(Boolean).length;
+  st.innerHTML = `<img class="logo" src="img/logo.jpg" alt="" style="width:min(40vw,18vh,160px)">
+  <div class="box"><h2>${t('Sala')}</h2><div class="codebig">${o.code}</div>
+    <p class="mutd" style="text-align:center">${t('Passa aquest codi als altres jugadors.')}<br>${r.lang === 'es' ? t('Castellà') : t('Català')} · ${t('Nivell de la IA')}: ${LEVELS()[r.level][1]}</p>
+    <table class="h"><tr><th>${t('Seient')}</th><th>${t('Jugador')}</th><th></th></tr>${rows}</table>
+    ${o.host ? '' : `<p class="mutd" style="text-align:center">${t("Esperant que l'amfitrió comenci...")}</p>`}
+    <div class="row"><button class="btn" id="lbLeave">${t('Sortir')}</button>${o.host ? `<button class="btn" id="lbDel">${t('Esborrar la sala')}</button><button class="btn pri" id="lbStart">${t('Començar ({0})', humans + '/' + r.n)}</button>` : ''}</div></div>`;
+  $$('[data-seat]').forEach(b => b.onclick = async () => {
+    const s = +b.dataset.seat;
+    if (await claimSeat(o.net, o.code, s, myName())) await o.net.remove(`paraules/${o.code}/players/${me}`);
+  });
+  $('#lbLeave').onclick = () => { leaveRoom(); onlineScreen(); };
+  if (o.host) {
+    $('#lbDel').onclick = () => { if (confirm(t("Segur? La partida s'esborrarà per a tothom."))) deleteRoom(); };
+    $('#lbStart').onclick = async () => {
+      $('#lbStart').disabled = true;
+      const S = M.newGame(r.lang, r.n); S.hist = [];
+      S.turn = Math.random() * r.n | 0;
+      await o.net.update(`paraules/${o.code}`, { state: 'playing', game: { v: 1, g: JSON.stringify(packS(S)), ts: Date.now() } });
+    };
+  }
+}
+async function onGame(r) {
+  const o = ONLINE, gm = r.game;
+  if (gm.v === o.v) return;
+  const prevV = o.v; o.v = gm.v;
+  const pl = normPL(r.players);
+  const me = pl.findIndex(x => x && x.uid === UID);
+  if (G.mode !== 'online') {
+    try { G.dict = await getDict(r.lang); } catch (e) { leaveRoom(); onlineScreen(e.message); return; }
+    if (ONLINE !== o) return;
+    G.mode = 'online'; G.L = M.prepLang(r.lang); G.rack = []; G.pend = []; G.sel = -1; G.zoom = false; G.statsDone = false;
+    $('#start').classList.add('off'); closeModal();
+  }
+  G.me = me; G.level = r.level;
+  G.names = [...Array(r.n).keys()].map(s => pl[s] ? pl[s].name : AI_NAMES[s - 1] || AI_NAMES[0]);
+  G.ai = G.names.map((_, s) => !pl[s]);
+  const S = unpackS(JSON.parse(gm.g));
+  const changed = prevV >= 0;
+  G.S = S;
+  if (S.turn !== me || changed) G.pend = G.pend.filter(() => S.turn === me && !changed);
+  G.busy = false;
+  if (changed && S.last && S.last.type === 'play') G.anim = new Set(S.last.tiles.map(x => x.i));
+  syncRack(); renderAll();
+  const h = S.hist[S.hist.length - 1];
+  if (S.over) { status(t('Fi de la partida')); return gameOver(); }
+  if (changed && h) { statusMove(h, S.turn === me ? ' · ' + t('Et toca!') : ''); snd(S.turn === me ? 'turn' : (h.t === 'play' ? 'tile' : 'pass')); }
+  else turnStatus();
+  // torns de la IA: els fa qualsevol que tingui la partida oberta
+  clearTimeout(o.aiTimer);
+  if (G.ai[S.turn]) o.aiTimer = setTimeout(() => onlineAI(o, gm.v), 900 * +opt('vel') + Math.random() * 600);
+}
+async function onlineAI(o, v) {
+  if (ONLINE !== o || o.v !== v || !G.S || G.S.over || !G.ai[G.S.turn]) return;
+  status(t('{0} pensa...', G.names[G.S.turn]));
+  const S = unpackS(packS(G.S));
+  aiMove(S, G.level);
+  await o.net.tx(`paraules/${o.code}/game`, cur => (cur && cur.v === v) ? { v: v + 1, g: JSON.stringify(packS(S)), ts: Date.now() } : undefined).catch(quiet);
+}
+async function onlineCommit(fn) {
+  const o = ONLINE; if (!o || !G.S) return;
+  G.busy = true; renderCtrl();
+  const v = o.v, S = unpackS(packS(G.S));
+  S.racks[G.me] = G.rack.slice();   // mateixes fitxes, en el meu ordre
+  fn(S);
+  let ok = false;
+  try { ok = await o.net.tx(`paraules/${o.code}/game`, cur => (cur && cur.v === v) ? { v: v + 1, g: JSON.stringify(packS(S)), ts: Date.now() } : undefined); } catch (e) {}
+  if (!ok && ONLINE === o) { G.busy = false; renderAll(); status(t('Algú ha jugat abans que tu. Torna-ho a mirar.'), true); }
+}
+
+/* ---------- Botons generats: accions per data-act (sense atributs de JavaScript en línia, per la CSP) ---------- */
+const ACT = {
+  close: () => closeModal(),
+  optTab: v => { optTab = v; $('#mbox').innerHTML = optHtml(); },
+  optSet: (v, b) => { setOpt(b.dataset.k, v); $('#mbox').innerHTML = optHtml(); },
+  xact: () => xactBusca(),
+  statsDel: () => { if (confirm(t('Esborrar les estadístiques?'))) { store.del('par_stats'); $('#mbox').innerHTML = statsHtml(); } },
+  leave: () => { closeModal(); leaveRoom(); onlineScreen(); },
+  abandon: () => { if (confirm(t('Segur que vols abandonar la partida?'))) { closeModal(); store.del('par_save'); stopGame(); startScreen(); } },
+  toMenu: () => { closeModal(); stopGame(); startScreen(); },
+  newSolo: () => { closeModal(); stopGame(); soloScreen(); },
+  resume: () => resumeSolo(),
+  solo: () => soloScreen(),
+  online: () => onlineScreen(),
+  stats: () => modal(statsHtml()),
+  rules: () => modal(rulesHtml()),
+  opts: () => { optTab = 'Aspecte'; modal(optHtml()); },
+  start: () => startScreen(),
+};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset.v, b); });
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.opt; if (k) setOpt(k, e.target.value); });
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.opt) snd('tile'); });
+
+/* ---------- Inici ---------- */
+// 1.1: la taula de fusta passa a ser el tapet per defecte (també per a qui ja tenia el verd o el blau triat)
+if (!store.get('par_mig_fusta')) { store.set('par_opt_tapet', 'fusta'); store.set('par_mig_fusta', '1'); }
+document.body.dataset.tapet = opt('tapet');
+setLang();
+startScreen();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(quiet);

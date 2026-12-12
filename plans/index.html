@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<!-- CSP: només el codi de l'app; Python (Pyodide) i el nucli corren al Web Worker nucli.js, del mateix origen -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2A3B">
+<meta name="description" content="XoriguerAPPplans: el teu pla d'entrenament de Xoriguer al mòbil.">
+<title>XoriguerAPPplans</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icones/icona-192.png">
+<link rel="apple-touch-icon" href="icones/apple-180.png">
+<style>
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("fonts/Montserrat-SemiBold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Montserrat"; font-weight: 800; src: url("fonts/Montserrat-ExtraBold.ttf") format("truetype"); font-display: swap; }
+:root {
+  --taronja: #ff8a00; --negre: #1E2A3B; --fons2: #27354A; --fons3: #31405A; --vora: #41506A;
+  --text: #f2f4f7; --suau: #B9B2A5; --verd: #2ecc71; --groc: #f5c518; --vermell: #ff5a52; --blau: #4ea1ff;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: linear-gradient(180deg,#24344A 0%,#1A2533 100%) fixed, var(--negre); color: var(--text); }
+body { font-family: "Segoe UI", "Segoe UI Variable", Roboto, system-ui, sans-serif; font-weight: 400; font-size: 15px; line-height: 1.45;
+       padding-bottom: calc(72px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-weight: 800; margin: 0; }
+h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 15px; }
+a { color: var(--taronja); }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
+         padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: rgba(26,37,51,.95);
+         backdrop-filter: blur(8px); border-bottom: 1px solid var(--vora); }
+header img { width: 34px; height: 34px; border-radius: 8px; }
+header .marca { font-weight: 800; font-size: 17px; letter-spacing: .2px; }
+header .marca b { color: var(--taronja); }
+header .marca { white-space: nowrap; }
+header .marca .xm-sub { font-size: 11px; letter-spacing: .18em; margin-left: 4px; }
+#estat { margin-left: auto; font-size: 12px; color: var(--suau); display: flex; align-items: center; gap: 6px; }
+#estat .punt { width: 8px; height: 8px; border-radius: 50%; background: var(--groc); }
+#estat.llest .punt { background: var(--verd); }
+#estat.error .punt { background: var(--vermell); }
+
+main { padding: 14px 14px 24px; max-width: 640px; margin: 0 auto; }
+.pantalla { display: none; } .pantalla.activa { display: block; }
+.titol { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 2px 12px; }
+.titol small { color: var(--suau); font-size: 13px; }
+
+.targeta { background: var(--fons2); border: 1px solid var(--vora); border-radius: var(--r); padding: 14px; margin-bottom: 12px; }
+.targeta.destacada { border-color: var(--taronja); }
+.etiqueta { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--fons3); color: var(--suau); margin: 0 4px 4px 0; }
+.etiqueta.t { background: rgba(255,138,0,.16); color: var(--taronja); }
+.etiqueta.v { background: rgba(46,204,113,.15); color: var(--verd); }
+.etiqueta.b { background: rgba(78,161,255,.15); color: var(--blau); }
+.etiqueta.g { background: rgba(245,197,24,.15); color: var(--groc); }
+.xifres { display: flex; gap: 16px; margin: 8px 0 4px; }
+.xifres div { display: flex; flex-direction: column; }
+.xifres b { font-weight: 800; font-size: 20px; }
+.xifres span { font-size: 12px; color: var(--suau); }
+.bloc { margin-top: 12px; }
+.bloc h4 { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: var(--taronja); text-transform: uppercase; letter-spacing: .6px; }
+.bloc p { margin: 0; white-space: pre-line; }
+.suau { color: var(--suau); font-size: 13px; }
+.avis-pla { color: var(--suau); font-size: 12px; margin-top: 18px; padding: 0 4px; }
+
+.boto { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px;
+        border-radius: 12px; border: 1px solid var(--vora); background: var(--fons3); font-weight: 800; cursor: pointer; text-decoration: none; color: var(--text); }
+.boto.principal { background: var(--taronja); border-color: var(--taronja); color: #111; }
+.boto.perill { color: var(--vermell); }
+.boto.ample { width: 100%; }
+.boto:disabled { opacity: .5; }
+.botons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.botons .boto { flex: 1 1 auto; }
+
+.dia { display: flex; gap: 12px; align-items: stretch; padding: 10px 12px; border-radius: 12px; background: var(--fons2);
+       border: 1px solid var(--vora); margin-bottom: 8px; cursor: pointer; }
+.dia.avui { border-color: var(--taronja); }
+.dia .data { width: 46px; text-align: center; flex: none; }
+.dia .data b { display: block; font-size: 20px; font-weight: 800; }
+.dia .data span { font-size: 12px; color: var(--suau); text-transform: uppercase; }
+.dia .ses { flex: 1; min-width: 0; }
+.dia .ses div { display: flex; align-items: center; gap: 8px; }
+.dia .ses div + div { margin-top: 4px; }
+.dia .ses .nom { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.semafor { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--vora); }
+.semafor.feta { background: var(--verd); } .semafor.passada { background: var(--vermell); }
+.semafor.avui { background: var(--taronja); } .semafor.adaptada { background: var(--blau); }
+.descans { color: var(--suau); font-size: 13px; }
+.navset { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.navset .boto { min-width: 44px; padding: 8px; }
+.navset .info { flex: 1; text-align: center; }
+
+form label { display: block; font-size: 13px; color: var(--suau); margin: 12px 0 4px; }
+input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--vora);
+                          background: var(--fons3); font-size: 16px; }
+textarea { min-height: 70px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fila3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+fieldset { border: 1px solid var(--vora); border-radius: var(--r); margin: 14px 0 0; padding: 4px 12px 12px; }
+legend { font-weight: 800; color: var(--taronja); padding: 0 6px; }
+.check { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; color: var(--text); font-size: 15px; }
+.check input { width: 22px; min-height: 22px; height: 22px; accent-color: var(--taronja); }
+details summary { cursor: pointer; color: var(--taronja); margin-top: 12px; }
+.comarques { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.comarques .check { margin: 6px 0 0; font-size: 14px; }
+.errors { background: rgba(255,90,82,.12); border: 1px solid var(--vermell); border-radius: 12px; padding: 10px 12px; margin-top: 12px; }
+.errors ul { margin: 0; padding-left: 18px; }
+
+.segment { display: flex; gap: 6px; }
+.segment button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--vora); background: var(--fons3); font-weight: 800; }
+.segment button.sel { background: var(--taronja); border-color: var(--taronja); color: #111; }
+.extrems { display: flex; justify-content: space-between; font-size: 12px; color: var(--suau); margin-top: 4px; }
+input[type=range] { padding: 0; accent-color: var(--taronja); background: none; border: 0; }
+.valoracio { margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: var(--fons3); }
+
+nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; background: rgba(26,37,51,.97);
+      border-top: 1px solid var(--vora); padding-bottom: env(safe-area-inset-bottom); }
+nav button { flex: 1; background: none; border: 0; padding: 8px 0 10px; color: var(--suau); font-size: 12px; font-weight: 800;
+             display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+nav button .ic { font-size: 20px; line-height: 1.2; }
+nav button.activa { color: var(--taronja); }
+
+.fons-modal { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.6); display: none; align-items: flex-end; justify-content: center; }
+.fons-modal.obert { display: flex; }
+.modal { width: 100%; max-width: 640px; max-height: 92vh; overflow: auto; background: var(--fons2); border-radius: 18px 18px 0 0;
+         border: 1px solid var(--vora); padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); }
+.modal .tancar { float: right; background: none; border: 0; color: var(--suau); font-size: 24px; line-height: 1; cursor: pointer; }
+
+#carrega { text-align: center; padding: 40px 20px; color: var(--suau); }
+.roda { width: 42px; height: 42px; margin: 0 auto 14px; border: 4px solid var(--vora); border-top-color: var(--taronja); border-radius: 50%; animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+#toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+         background: var(--fons3); border: 1px solid var(--vora); padding: 10px 16px; border-radius: 12px; display: none; max-width: 90vw; }
+#toast.visible { display: block; }
+
+/* ---------------- Relleu 3D dels botons (30/11/2026, com a Xoriguer Trucades: «es veuen massa plans») ----------------
+ * Llum a dalt (degradat + filet clar), cantell gruixut a sota (ombra sòlida) i ombra suau. En prémer, el botó «baixa».
+ * Les icones soles, les pestanyes i els enllaços es queden plans. */
+:root {
+  --vora3d: #141D29;                                   /* cantell de sota (ombra sòlida, no és un fons) */
+  --llum3d: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.18);
+  --ombra3d: 0 5px 0 var(--vora3d), 0 9px 15px rgba(6,10,18,.45);
+  --ombra3d-premut: 0 1px 0 var(--vora3d), 0 2px 5px rgba(6,10,18,.4);
+}
+.boto:not(.principal), .segment button {
+  background: linear-gradient(180deg, #4A5C7A 0%, #34445E 55%, #2A374C 100%);
+  border: 1px solid #5A6C8A; border-bottom-color: #1E2838;
+  box-shadow: var(--llum3d), var(--ombra3d);
+}
+.boto.principal {
+  background: linear-gradient(180deg, #FFC56A 0%, #FFA82E 45%, #F2650F 100%); border: 1px solid #FFD38A; border-bottom-color: #B84A0A;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(120,40,0,.25), 0 5px 0 #9A3D08, 0 9px 18px rgba(242,101,15,.35);
+}
+.boto:not(.principal), .segment button, .boto.principal { margin-bottom: 5px; transition: background .12s, transform .07s, box-shadow .07s; }   /* lloc per al cantell */
+.boto:not(.principal):active:not(:disabled), .segment button:active:not(:disabled) { transform: translateY(4px); box-shadow: inset 0 2px 4px rgba(0,0,0,.25), var(--ombra3d-premut); }
+.boto.principal:active:not(:disabled) { transform: translateY(4px); box-shadow: inset 0 2px 4px rgba(120,40,0,.3), 0 1px 0 #9A3D08, 0 2px 6px rgba(242,101,15,.3); }
+.segment button.sel {
+  transform: translateY(4px); box-shadow: inset 0 3px 6px rgba(6,10,18,.45), 0 1px 0 var(--vora3d);   /* el filtre triat queda «premut» */
+}
+/* targetes una mica aixecades */
+.targeta { background: linear-gradient(180deg, #2C3B52 0%, #25334A 100%); border-color: #4A5A75; border-bottom-color: #1E2838;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 0 #1A2331, 0 10px 18px rgba(6,10,18,.35); }
+</style>
+  <link rel="stylesheet" href="marca/marca.css">
+</head>
+<body>
+<header>
+  <img src="icones/icona-192.png" alt="">
+  <div class="marca"><span class="xm-mot" aria-label="Xoriguer"><svg class="xm-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="currentColor" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><i class="xm-resta">ORIGUER</i></span> <span class="xm-sub">APP PLANS</span></div>
+  <div id="estat"><span class="punt"></span><span id="estat-text"></span></div>
+</header>
+
+<main>
+  <div id="carrega"><div class="roda"></div><div id="carrega-text"></div></div>
+
+  <section id="p-avui" class="pantalla"></section>
+  <section id="p-setmana" class="pantalla"></section>
+  <section id="p-perfil" class="pantalla"></section>
+  <section id="p-mes" class="pantalla"></section>
+</main>
+
+<nav>
+  <button data-p="avui"><span class="ic">☀</span><span data-t="Avui"></span></button>
+  <button data-p="setmana"><span class="ic">📅</span><span data-t="Setmana"></span></button>
+  <button data-p="perfil"><span class="ic">👤</span><span data-t="Perfil"></span></button>
+  <button data-p="mes"><span class="ic">⋯</span><span data-t="Més"></span></button>
+</nav>
+
+<div class="fons-modal" id="modal"><div class="modal" id="modal-cos"></div></div>
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

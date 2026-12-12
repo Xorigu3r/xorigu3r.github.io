@@ -1,0 +1,51 @@
+{
+  "name": "xoriguer-futbol",
+  "version": "2.18.1",
+  "description": "Xoriguer Futbol",
+  "author": "Xoriguer",
+  "main": "main.js",
+  "private": true,
+  "build": {
+    "appId": "cat.xoriguer.futbol",
+    "productName": "XoriguerFutbol",
+    "copyright": "Xoriguer",
+    "directories": {
+      "output": "../../dist/escriptori"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icona.png",
+      "www/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icona.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xoriguer Futbol",
+      "uninstallDisplayName": "Xoriguer Futbol",
+      "installerIcon": "icona.ico",
+      "uninstallerIcon": "icona.ico",
+      "installerHeaderIcon": "icona.ico",
+      "language": "1027",
+      "installerLanguages": [
+        "ca_ES"
+      ],
+      "warningsAsErrors": false,
+      "include": "installer.nsh",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "XoriguerFutbol-Instalador.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

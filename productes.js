@@ -199,6 +199,17 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "club", cat: "bicicleta", nom: "Xoriguer Club", icona: "img/club.png", beta: true,
+    versio: "club/versio.json",        // instal·lador de Windows + APK + web (xoriguer.dev/versions/club/), beta (12/12/2026)
+    web: "https://xoriguer.dev/xoriguer-club/",
+    desc: {
+      ca: "L'app del club ciclista: calendari de sortides amb un recorregut per a cada grup de ritme, cap de grup i escombra, i el temps previst a l'hora de sortir (pluja, vent i ratxes). Rutes GPX o TCX amb mapa, perfil i port més dur. Socis amb llicència, quota i fitxa d'emergència, passar llista, classificació de quilòmetres i repte del mes, cotxes compartits, comandes d'equipació i el protocol de seguretat. Comparteix cada sortida al grup amb un enllaç o un QR. Per al mòbil i per a l'ordinador. Sense compte, sense anuncis i amb les dades a l'aparell.",
+      es: "La app del club ciclista: calendario de salidas con un recorrido para cada grupo de ritmo, jefe de grupo y escoba, y el tiempo previsto a la hora de salir (lluvia, viento y rachas). Rutas GPX o TCX con mapa, perfil y puerto más duro. Socios con licencia, cuota y ficha de emergencia, pasar lista, clasificación de kilómetros y reto del mes, coches compartidos, pedidos de equipación y el protocolo de seguridad. Comparte cada salida en el grupo con un enlace o un QR. Para el móvil y para el ordenador. Sin cuenta, sin anuncios y con los datos en el dispositivo.",
+      fr: "L'appli du club cycliste : calendrier des sorties avec un parcours pour chaque groupe de niveau, capitaine de route et serre-file, et la météo prévue à l'heure du départ (pluie, vent et rafales). Parcours GPX ou TCX avec carte, profil et col le plus dur. Membres avec licence, cotisation et fiche d'urgence, appel des présents, classement des kilomètres et défi du mois, covoiturage, commandes de tenues et protocole de sécurité. Partagez chaque sortie au groupe avec un lien ou un QR. Sur téléphone et sur ordinateur. Sans compte, sans publicité, avec les données sur l'appareil.",
+      en: "The cycling club app: a ride calendar with a route for each pace group, ride leader and sweeper, and the forecast at start time (rain, wind and gusts). GPX or TCX routes with map, elevation profile and hardest climb. Members with licence, fee and emergency card, roll call, mileage standings and a monthly challenge, car sharing, kit orders and the safety protocol. Share every ride with the group by link or QR code. On your phone and your computer. No account, no ads, data stays on your device.",
+    },
+  },
+  {
     id: "fit", cat: "bicicleta", nom: "Xoriguer FIT", icona: "img/fit.png",
     versio: "fit/versio.json",         // instal·lador de Windows + APK (xoriguer.dev/versions/fit/)
     web: "https://xorigu3r.github.io/xoriguer-fit/",

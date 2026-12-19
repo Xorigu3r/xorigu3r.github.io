@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: només codi de l'app; xarxa només per buscar actualitzacions (xoriguer.dev i mirall) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://xoriguer.dev https://xorigu3r.github.io; media-src 'self' data: blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2A3B">
+  <title>Xoriguer Gimnàs</title>
+  <meta name="description" content="Entrenador a casa: escalfament, força amb cinta elàstica i recuperació. Una figura en 3D et mostra cada exercici i et guia amb la veu.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="idioma-inici.js"></script>
+</head>
+<body>
+  <header class="cap" id="cap">
+    <div class="marca" data-no-t>
+      <div class="marca-mot" aria-label="Xoriguer">
+        <svg class="marca-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="#F6EFE2" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><span class="marca-resta">ORIGUER</span>
+      </div>
+      <div class="marca-sub">GIMNÀS</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= INICI ================= -->
+    <section id="v-inici" class="vista activa">
+      <div id="avui" class="targeta avui"></div>
+      <div id="programes"></div>
+      <div id="rutines"></div>
+      <h2>Les meves rutines</h2>
+      <div id="meves"></div>
+      <button class="ample" data-fes="novaRutina">＋ Crea una rutina</button>
+    </section>
+
+    <!-- ================= EXERCICIS ================= -->
+    <section id="v-exercicis" class="vista">
+      <h1>Exercicis</h1>
+      <input type="search" id="cerca-ex" class="cerca" placeholder="Busca un exercici" autocomplete="off">
+      <div class="xips" id="filtre-cat"></div>
+      <div class="xips" id="filtre-zona"></div>
+      <div class="xips" id="filtre-mat"></div>
+      <p class="suau petit" id="n-ex" data-no-t></p>
+      <div id="llista-ex" class="graella"></div>
+    </section>
+
+    <!-- ================= PROGRÉS ================= -->
+    <section id="v-progres" class="vista">
+      <h1>Progrés</h1>
+      <div class="xifres" id="xifres"></div>
+      <h2>Darreres setmanes</h2>
+      <div id="calendari" class="calendari"></div>
+      <button class="ample" data-fes="informe">📄 Informe per al metge o el fisio (PDF)</button>
+      <h2>Reptes</h2>
+      <div id="reptes"></div>
+      <h2>Medalles <small class="suau" id="n-medalles" data-no-t></small></h2>
+      <div id="medalles" class="medalles" data-no-t></div>
+      <h2>Els teus rècords</h2>
+      <div id="recs"></div>
+      <h2>Sessions</h2>
+      <div id="historial"></div>
+    </section>
+
+    <!-- ================= AJUSTOS ================= -->
+    <section id="v-ajustos" class="vista">
+      <h1>Ajustos</h1>
+      <div class="targeta">
+        <label>Idioma
+          <select id="aj-idioma" data-no-t>
+            <option value="">Automàtic</option><option value="ca">Català</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option>
+          </select>
+        </label>
+        <label class="interruptor"><input type="checkbox" id="aj-veu"> <span>La veu et guia (compte enrere, repeticions, descansos)</span></label>
+        <label class="interruptor"><input type="checkbox" id="aj-sons"> <span>Xiulets als últims segons</span></label>
+        <label class="interruptor" id="aj-baixa-bloc"><input type="checkbox" id="aj-baixa"> <span>Abaixa la música (Spotify, YouTube...) mentre parla la veu</span></label>
+        <label class="interruptor"><input type="checkbox" id="aj-pantalla"> <span>La pantalla no s'apaga durant la sessió</span></label>
+        <label class="interruptor"><input type="checkbox" id="aj-subtitols"> <span>Subtítols: el que diu la veu, escrit a la pantalla</span></label>
+        <label class="interruptor"><input type="checkbox" id="aj-gran"> <span>Pantalla gran: lletra i persona més grans (ordinador o tele)</span></label>
+        <label>Ritme dels exercicis
+          <select id="aj-ritme"><option value="0.8">Lent</option><option value="1">Normal</option><option value="1.2">Ràpid</option></select>
+        </label>
+        <label>Descans entre exercicis
+          <select id="aj-descans"><option value="0">El de cada rutina</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">1 min</option></select>
+        </label>
+        <label>Qui et fa els exercicis
+          <select id="aj-model"><option value="home">Home</option><option value="dona">Dona</option></select>
+        </label>
+        <label>Color de la cinta (com la teva)
+          <select id="aj-cinta"><option value="groga">Groga (molt suau)</option><option value="verda">Verda (suau)</option><option value="vermella">Vermella (mitjana)</option><option value="blava">Blava (forta)</option><option value="negra">Negra (molt forta)</option></select>
+        </label>
+      </div>
+      <div class="targeta">
+        <h3>El teu cos</h3>
+        <p class="suau petit">Em fa mal o ho he de cuidar:</p>
+        <div class="xips" id="aj-dolors" data-no-t></div>
+        <p class="suau petit">Els exercicis que carreguen aquestes zones es canviaran per uns altres de més suaus.</p>
+        <label class="interruptor"><input type="checkbox" id="aj-auto"> <span>Afegeix escalfament i estiraments a les rutines de força</span></label>
+      </div>
+      <div class="targeta" id="aj-pols-bloc">
+        <h3>Pulsacions</h3>
+        <label>Pulsacions màximes (les que t'hagi dit el metge)
+          <input type="number" id="aj-polsmax" min="60" max="220" inputmode="numeric" placeholder="—"></label>
+        <p class="suau petit">Si les passes durant la sessió, la veu t'avisarà que baixis el ritme.</p>
+        <p class="suau" id="aj-pols-estat" data-no-t></p>
+        <button id="aj-pols-boto" data-fes="connectaPols" data-no-t></button>
+        <p class="suau petit">Funciona amb bandes de pit i rellotges que emeten les pulsacions per Bluetooth. Al Garmin: Ajustos › Sensors i accessoris › Freqüència cardíaca de canell › Emet freqüència cardíaca.</p>
+      </div>
+      <div class="targeta" id="aj-rec-bloc">
+        <h3>Recordatori</h3>
+        <label class="interruptor"><input type="checkbox" id="aj-rec"> <span>Recorda'm cada dia que toca entrenar</span></label>
+        <label>Hora<input type="time" id="aj-rec-hora" value="18:00"></label>
+        <p class="suau petit" id="aj-rec-nota">El recordatori arriba com un avís del mòbil, encara que l'app estigui tancada.</p>
+      </div>
+      <div class="targeta">
+        <h3>Salut</h3>
+        <p class="suau petit">Aquesta app no substitueix cap metge ni fisioterapeuta. Si tens una lesió, dolor o alguna malaltia, consulta-ho abans. Para si un exercici et fa mal.</p>
+      </div>
+      <div class="targeta">
+        <div class="botons">
+          <button data-fes="exporta">Desa una còpia</button>
+          <button data-fes="importa">Recupera una còpia</button>
+          <button class="perill" data-fes="esborraTot">Esborra l'historial</button>
+        </div>
+        <input type="file" id="fitxer-copia" accept=".json,application/json" hidden>
+        <p class="suau petit" id="versio"></p>
+        <button id="b-actualitza" data-fes="buscaActualitzacio">Busca actualitzacions</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="peu" id="peu">
+    <button class="activa" data-vista="v-inici"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></span>Inici</button>
+    <button data-vista="v-exercicis"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2"/><path d="M19 12h2"/><rect x="5" y="8" width="3" height="8" rx="1"/><rect x="16" y="8" width="3" height="8" rx="1"/><path d="M8 12h8"/></svg></span>Exercicis</button>
+    <button data-vista="v-progres"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Progrés</button>
+    <button data-vista="v-ajustos"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Ajustos</button>
+  </nav>
+
+  <!-- ================= FITXA D'UN EXERCICI ================= -->
+  <div id="m-fitxa" class="pantalla" hidden>
+    <div class="pantalla-cap">
+      <button class="icona" data-fes="tanca" aria-label="Tanca">←</button>
+      <h1 id="fx-nom" class="espai" data-no-t></h1>
+    </div>
+    <div class="escenari"><canvas id="fx-canvas"></canvas>
+      <div class="escenari-ajuda" id="fx-ajuda">Arrossega per girar la figura</div>
+      <div class="escenari-botons">
+        <button class="icona" data-fes="fxCostat" id="fx-costat" aria-label="Canvia de costat">⇄</button>
+        <button class="icona" data-fes="fxPausa" id="fx-pausa" aria-label="Pausa">⏸</button>
+      </div>
+    </div>
+    <div class="pantalla-cos">
+      <div id="fx-etiquetes" class="xips" data-no-t></div>
+      <p id="fx-passos" data-no-t></p>
+      <p class="consell" id="fx-consell" data-no-t></p>
+      <button class="primari ample" data-fes="provaEx">▶ Fes-lo ara</button>
+    </div>
+  </div>
+
+  <!-- ================= RUTINA ================= -->
+  <div id="m-rutina" class="pantalla" hidden>
+    <div class="pantalla-cap">
+      <button class="icona" data-fes="tanca" aria-label="Tanca">←</button>
+      <h1 id="ru-nom" class="espai" data-no-t></h1>
+      <button class="icona" data-fes="comparteix" aria-label="Envia-la a algú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4"/><path d="m8.3 13.2 7.4 4.4"/></svg></button>
+      <button class="icona" id="ru-edita" data-fes="editaRutina" aria-label="Edita">✏️</button>
+    </div>
+    <div class="pantalla-cos">
+      <p class="suau" id="ru-desc" data-no-t></p>
+      <div class="targeta rebuda" id="ru-rebuda" hidden>
+        <p id="ru-rebuda-text" data-no-t></p>
+        <div class="dos"><button data-fes="desaRebuda">＋ Desa-la a les meves rutines</button><button id="ru-altra" data-fes="unaAltra">🔄 Fes-ne una altra</button></div>
+      </div>
+      <label class="interruptor" id="ru-extres-bloc"><input type="checkbox" id="ru-extres"> <span>Amb escalfament al principi i estiraments al final</span></label>
+      <div class="targeta canvis" id="ru-canvis" hidden data-no-t></div>
+      <div class="xips" id="ru-xips" data-no-t></div>
+      <div id="ru-llista"></div>
+      <div class="pantalla-peu"><button class="primari ample gran" data-fes="comenca">▶ Comença</button></div>
+    </div>
+  </div>
+
+  <!-- ================= PROGRAMA DE 4 SETMANES ================= -->
+  <div id="m-programa" class="pantalla" hidden>
+    <div class="pantalla-cap">
+      <button class="icona" data-fes="tanca" aria-label="Tanca">←</button>
+      <h1 id="pr-nom" class="espai" data-no-t></h1>
+    </div>
+    <div class="pantalla-cos">
+      <p class="suau" id="pr-desc" data-no-t></p>
+      <div id="pr-setmanes"></div>
+      <div class="botons dreta"><button class="perill" id="pr-deixa" data-fes="deixaPrograma">Deixa el programa</button></div>
+      <div class="pantalla-peu"><button class="primari ample gran" id="pr-comenca" data-fes="programaSeguent">▶ Comença</button></div>
+    </div>
+  </div>
+
+  <!-- ================= EDITOR DE RUTINES ================= -->
+  <div id="m-editor" class="pantalla" hidden>
+    <div class="pantalla-cap">
+      <button class="icona" data-fes="tanca" aria-label="Tanca">←</button>
+      <h1 class="espai">La meva rutina</h1>
+    </div>
+    <div class="pantalla-cos">
+      <label>Nom<input id="ed-nom" maxlength="40"></label>
+      <label>Descans entre exercicis (s)<select id="ed-descans"><option>10</option><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></label>
+      <div id="ed-llista"></div>
+      <button class="ample" data-fes="edPart">＋ Afegeix una part (escalfament, força, estiraments...)</button>
+      <div class="botons dreta">
+        <button class="perill" id="ed-esborra" data-fes="edEsborra">Esborra la rutina</button>
+        <button class="primari" data-fes="edDesa">Desa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SESSIÓ ================= -->
+  <div id="m-sessio" class="sessio" hidden>
+    <div class="ses-dalt">
+      <div class="ses-barra"><div id="ses-progres"></div></div>
+      <div class="ses-cap">
+        <button class="icona" data-fes="surt" aria-label="Surt">✕</button>
+        <div class="espai centre"><div id="ses-fase" class="ses-fase"></div><div id="ses-nom" class="ses-nom" data-no-t></div></div>
+        <button class="icona" data-fes="sesCanvia" aria-label="Canvia l'exercici"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></button>
+        <button class="icona" data-fes="tele" aria-label="Mira-ho a la tele"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button>
+        <button class="icona" data-fes="pantallaCompleta" id="ses-complet" aria-label="Pantalla completa" hidden>⛶</button>
+        <button class="icona" data-fes="sesVeu" id="ses-veu" aria-label="Veu">🔊</button>
+      </div>
+    </div>
+    <div class="escenari ses-escenari"><canvas id="ses-canvas"></canvas>
+      <div id="ses-costat" class="ses-costat" hidden></div>
+      <div id="ses-pols" class="ses-pols" hidden data-no-t></div>
+      <div id="ses-sub" class="ses-sub" hidden data-no-t></div>
+    </div>
+    <div class="ses-baix">
+      <div class="ses-compte"><span id="ses-n">0</span><small id="ses-de"></small></div>
+      <p id="ses-consell" class="ses-consell" data-no-t></p>
+      <div class="ses-botons">
+        <button class="icona gran" data-fes="sesAnterior" aria-label="Anterior">⏮</button>
+        <button class="icona gran primari" data-fes="sesPausa" id="ses-pausa" aria-label="Pausa">⏸</button>
+        <button class="icona gran" data-fes="sesSeguent" aria-label="Següent">⏭</button>
+      </div>
+    </div>
+    <div id="ses-esforc" class="ses-esforc" hidden>
+      <div class="esforc-caixa">
+        <div class="ses-fase" id="ef-part" data-no-t></div>
+        <h2>Quin esforç has fet en aquesta part?</h2>
+        <div class="escala" data-escala="part"></div>
+        <p class="suau petit">0 = gens · 5 = dur · 10 = el màxim que pots</p>
+        <button data-fes="ometEsforc">Omet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FINAL ================= -->
+  <div id="m-final" class="pantalla" hidden>
+    <div class="pantalla-cos centre final">
+      <div class="final-icona">🏆</div>
+      <h1>Ben fet!</h1>
+      <p id="fi-resum" class="suau" data-no-t></p>
+      <h2>Quin esforç has fet?</h2>
+      <div class="escala" data-escala="final"></div>
+      <p class="suau petit">0 = gens · 5 = dur · 10 = el màxim que pots</p>
+      <p class="suau petit">La propera vegada ajustaré les repeticions segons el que diguis.</p>
+      <div id="fi-medalles" class="fi-bloc" hidden data-no-t></div>
+      <div id="fi-recs" class="fi-bloc" hidden data-no-t></div>
+      <div class="fi-bloc esquerra">
+        <label>Pulsacions ara (opcional)
+          <span class="fila"><input type="number" id="fi-pols" min="30" max="230" inputmode="numeric" placeholder="—"><button data-fes="polsDelRellotge">❤ Del rellotge</button></span></label>
+        <p class="suau petit" id="fi-pols-info" data-no-t></p>
+        <label>Com t'has trobat? (sortirà a l'informe)
+          <textarea id="fi-nota" rows="2" maxlength="300" placeholder="Per exemple: m'ha fet mal l'espatlla dreta"></textarea></label>
+      </div>
+      <button data-fes="valora" data-v="">Ara no</button>
+    </div>
+  </div>
+
+  <!-- ================= SESSIÓ A MIDA ================= -->
+  <div id="m-mida" class="pantalla" hidden>
+    <div class="pantalla-cap">
+      <button class="icona" data-fes="tanca" aria-label="Tanca">←</button>
+      <h1 class="espai">Sessió a mida</h1>
+    </div>
+    <div class="pantalla-cos">
+      <h3>Quant temps tens?</h3>
+      <div class="xips" id="mi-temps" data-no-t></div>
+      <h3>Què tens a casa?</h3>
+      <label class="interruptor"><input type="checkbox" id="mi-cinta"> <span>Cinta elàstica</span></label>
+      <label class="interruptor"><input type="checkbox" id="mi-estoreta"> <span>Estoreta (per fer exercicis a terra)</span></label>
+      <label class="interruptor"><input type="checkbox" id="mi-moble"> <span>Cadira, esglaó o taula</span></label>
+      <label class="interruptor"><input type="checkbox" id="mi-assegut"> <span>Ho vull fer tot assegut a la cadira</span></label>
+      <h3>Què vols treballar?</h3>
+      <div class="xips" id="mi-focus" data-no-t></div>
+      <div class="pantalla-peu"><button class="primari ample gran" data-fes="generaMida">Prepara la sessió</button></div>
+    </div>
+  </div>
+  <!-- ================= INFORME ================= -->
+  <div id="m-informe" class="modal" hidden><div class="modal-caixa">
+    <div class="barra"><h2 class="espai">Informe per al metge</h2><button class="icona" data-fes="tanca" aria-label="Tanca">✕</button></div>
+    <p class="suau petit">Un PDF amb les sessions, l'esforç, les pulsacions i les notes que has escrit en acabar.</p>
+    <label>Nom (opcional)<input id="in-nom" maxlength="60" autocomplete="name"></label>
+    <label>Quines setmanes
+      <select id="in-setmanes"><option value="2">Les 2 darreres</option><option value="4" selected>Les 4 darreres</option><option value="8">Les 8 darreres</option><option value="12">Els 3 darrers mesos</option></select></label>
+    <div class="botons dreta"><button class="primari" data-fes="fesInforme">Fes el PDF</button></div>
+  </div></div>
+  <!-- ================= VÍDEO ================= -->
+  <div id="m-video" class="modal" hidden><div class="modal-caixa">
+    <h2>Vídeo de la rutina</h2>
+    <p id="vi-text" class="suau" data-no-t></p>
+    <div class="barra-prog gran"><div id="vi-barra"></div></div>
+    <p class="suau petit">Deixa l'app oberta mentre es fa. Quan acabi, el podràs enviar.</p>
+    <div class="botons dreta"><button data-fes="cancelaVideo">Cancel·la</button></div>
+  </div></div>
+  <!-- ================= TRIA UN EXERCICI / LLISTA / CONFIRMA ================= -->
+  <div id="m-llista" class="modal" hidden><div class="modal-caixa">
+    <div class="barra"><h2 id="ml-titol" class="espai" data-no-t></h2><button class="icona" data-fes="tanca" aria-label="Tanca">✕</button></div>
+    <div id="ml-cos"></div>
+  </div></div>
+  <div id="m-confirma" class="modal" hidden><div class="modal-caixa">
+    <p id="conf-text" data-no-t></p>
+    <div class="botons dreta"><button id="conf-no" data-no-t></button><button id="conf-si" class="primari" data-no-t></button></div>
+  </div></div>
+  <div id="m-salut" class="modal" hidden><div class="modal-caixa">
+    <h2>Abans de començar</h2>
+    <p>Aquesta app t'ensenya exercicis senzills per fer a casa, però <b>no substitueix cap metge ni fisioterapeuta</b>.</p>
+    <p>Si tens una lesió, dolor, estàs embarassada o tens alguna malaltia del cor, consulta-ho abans. Si un exercici et fa mal, para.</p>
+    <div class="botons dreta"><button class="primari" data-fes="acceptaSalut">D'acord</button></div>
+  </div></div>
+  <div id="avis" class="avis" hidden></div>
+
+  <script src="capacitor.js"></script>
+  <script src="i18n.js"></script>
+  <script src="traduccions.js"></script>
+  <script src="poses.js"></script>
+  <script src="exercicis.js"></script>
+  <script src="rutines.js"></script>
+  <script src="pdf.js"></script>
+  <script src="xoriguer-actualitza.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: només codi de l'app. Mapes (ICGC, IGN, OpenTopoMap, Esri, Waymarked Trails), senders i punts (Overpass),
+       cerca de llocs (Photon), camins (BRouter, OSRM), altitud i temps (Open-Meteo), comunitat (api.xoriguer.dev),
+       actualitzacions (xoriguer.dev i mirall) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://geoserveis.icgc.cat https://www.ign.es https://*.tile.opentopomap.org https://server.arcgisonline.com https://tile.waymarkedtrails.org https://api.xoriguer.dev; font-src 'self' data:; connect-src 'self' blob: data: https://xoriguer.dev https://xorigu3r.github.io https://api.xoriguer.dev https://geoserveis.icgc.cat https://www.ign.es https://*.tile.opentopomap.org https://server.arcgisonline.com https://tile.waymarkedtrails.org https://hiking.waymarkedtrails.org https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://maps.mail.ru https://photon.komoot.io https://brouter.de https://routing.openstreetmap.de https://api.open-meteo.com; media-src 'self' blob: data:; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2A3B">
+  <title>Xoriguer Senderisme</title>
+  <meta name="description" content="Rutes de muntanya: descobreix-les, segueix-les amb avís de fora de ruta, grava les teves i comparteix-les. Mapes sense connexió gratis.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="idioma-inici.js"></script>
+</head>
+<body>
+  <header class="cap" id="cap">
+    <div class="marca" data-no-t>
+      <div class="marca-mot" aria-label="Xoriguer">
+        <svg class="marca-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="#F6EFE2" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><span class="marca-resta">ORIGUER</span>
+      </div>
+      <div class="marca-sub">SENDERISME</div>
+    </div>
+    <span class="espai"></span>
+    <button id="b-sos" class="cap-sos" data-fes="obreSos" aria-label="Emergència">SOS</button>
+  </header>
+
+  <main>
+    <!-- ================= DESCOBREIX ================= -->
+    <section id="v-descobreix" class="vista activa">
+      <div class="cerca-fila">
+        <input id="cerca" type="search" placeholder="Cerca un lloc, un cim, un poble…" autocomplete="off" enterkeyhint="search">
+        <button class="icona" data-fes="filtres" aria-label="Filtres">⚙</button>
+      </div>
+      <div id="cerca-res" class="cerca-res" hidden></div>
+      <div id="xips-act" class="xips"></div>
+      <div class="mapa-gran">
+        <div id="mapa-desc" class="mapa"></div>
+        <button class="icona mapa-boto mb-1" data-fes="onSoc" aria-label="On sóc">◎</button>
+        <button class="icona mapa-boto mb-2" data-fes="triaCapa" aria-label="Tipus de mapa">🗺</button>
+        <button id="b-cerca-aqui" class="mapa-cerca" data-fes="cercaAqui">Cerca rutes aquí</button>
+      </div>
+      <div class="barra">
+        <h2 class="espai" id="desc-titol">Rutes a la zona</h2>
+        <select id="ordre" class="filtre petit" aria-label="Ordena">
+          <option value="prop">Més a prop</option>
+          <option value="valor">Més ben valorades</option>
+          <option value="curta">Més curtes</option>
+          <option value="llarga">Més llargues</option>
+          <option value="desn">Menys desnivell</option>
+        </select>
+      </div>
+      <div id="desc-estat" class="suau petit"></div>
+      <div id="desc-llista" class="llista-rutes"></div>
+    </section>
+
+    <!-- ================= PLANIFICA ================= -->
+    <section id="v-planifica" class="vista">
+      <div class="barra"><h1 class="espai">Planifica una ruta</h1></div>
+      <p class="suau petit" id="pl-ajuda">Toca el mapa per posar punts. La ruta segueix els camins sola.</p>
+      <div class="mapa-gran alt">
+        <div id="mapa-pl" class="mapa"></div>
+        <button class="icona mapa-boto mb-1" data-fes="onSocPl" aria-label="On sóc">◎</button>
+        <button class="icona mapa-boto mb-2" data-fes="triaCapa" aria-label="Tipus de mapa">🗺</button>
+      </div>
+      <div class="xips">
+        <button class="xip" data-fes="plDesfes">↶ Desfés</button>
+        <button class="xip" data-fes="plTanca">⟲ Torna a l'inici</button>
+        <button class="xip" data-fes="plInverteix">⇄ Inverteix</button>
+        <label class="interruptor xip-int"><input type="checkbox" id="pl-camins" checked><span></span>Pels camins</label>
+        <button class="xip perill" data-fes="plEsborra">🗑 Esborra</button>
+      </div>
+      <div class="targeta" id="pl-xifres"></div>
+      <div id="pl-perfil" class="perfil"></div>
+      <div class="botons"><button class="primari ample" data-fes="plDesa">Desa la ruta</button></div>
+    </section>
+
+    <!-- ================= GRAVA ================= -->
+    <section id="v-grava" class="vista">
+      <div id="avis-pendent" class="targeta avis-pendent" hidden>
+        <b>Hi ha una ruta que no es va acabar de desar.</b>
+        <p class="suau petit" id="pendent-info" data-no-t></p>
+        <div class="botons">
+          <button class="primari" data-fes="pendentContinua">Continua-la</button>
+          <button data-fes="pendentDesa">Acaba i desa</button>
+          <button class="discret" data-fes="pendentDescarta">Descarta</button>
+        </div>
+      </div>
+      <div class="mapa-prep">
+        <div id="mapa-prep" class="mapa"></div>
+        <div class="gps-xip" id="gps-xip"><span class="punt"></span><span id="gps-txt">Buscant GPS…</span></div>
+      </div>
+      <label>Activitat
+        <select id="g-act"></select>
+      </label>
+      <div class="targeta" id="g-ruta-tria">
+        <div class="barra"><span class="espai"><small>Ruta per seguir</small><b id="g-ruta-nom">Cap: només gravar</b></span>
+          <button data-fes="triaRutaSegueix">Tria</button><button class="discret" id="b-treu-ruta" data-fes="treuRutaSegueix" hidden>✕</button></div>
+      </div>
+      <div class="opcions-rapides">
+        <label class="interruptor"><input type="checkbox" id="g-veu"><span></span>Avisos de veu</label>
+        <label class="interruptor"><input type="checkbox" id="g-pantalla"><span></span>Pantalla encesa</label>
+        <label class="interruptor"><input type="checkbox" id="g-estalvi"><span></span>🍃 Estalvi de bateria</label>
+      </div>
+      <button class="boto-comenca" data-fes="comenca">COMENÇA</button>
+      <p class="suau petit centre">Grava amb la pantalla apagada. Mentre camines pots afegir punts d'interès amb foto.</p>
+    </section>
+
+    <!-- ================= LES MEVES ================= -->
+    <section id="v-calor" class="vista">
+      <div class="barra"><button class="icona discret" data-fes="enrere" aria-label="Enrere">←</button><h1 class="espai">El meu mapa</h1></div>
+      <p class="suau petit" id="calor-resum" data-no-t></p>
+      <div class="mapa-gran alt"><div id="mapa-calor" class="mapa"></div>
+        <button class="icona mapa-boto mb-2" data-fes="triaCapa" aria-label="Tipus de mapa">🗺</button></div>
+      <p class="suau petit">Tots els camins que has gravat. Com més vegades hi has passat, més intens es veu. Així trobes zones on encara no has anat.</p>
+    </section>
+
+    <section id="v-meves" class="vista">
+      <div class="barra"><h1 class="espai">Les meves rutes</h1>
+        <button data-fes="obreCalor">🔥 El meu mapa</button>
+        <button data-fes="importa">⤓ Importa</button></div>
+      <div class="xips" id="meves-filtre">
+        <button class="xip actiu" data-filtre="totes">Totes</button>
+        <button class="xip" data-filtre="gravada">Gravades</button>
+        <button class="xip" data-filtre="desada">Desades</button>
+        <button class="xip" data-filtre="planificada">Planificades</button>
+        <button class="xip" data-filtre="baixada">Sense connexió</button>
+      </div>
+      <div class="targeta resum-meves" id="meves-resum"></div>
+      <div id="meves-llista" class="llista-rutes"></div>
+      <input type="file" id="fitxer" accept=".gpx,.kml,.geojson,.json,application/gpx+xml,application/vnd.google-earth.kml+xml,application/json" multiple hidden>
+    </section>
+
+    <!-- ================= AJUSTOS ================= -->
+    <section id="v-ajustos" class="vista">
+      <h1>Ajustos</h1>
+      <div class="targeta">
+        <label>Idioma
+          <select id="aj-idioma">
+            <option value="">Automàtic</option><option value="ca">Català</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option>
+          </select>
+        </label>
+        <label>Unitats
+          <select id="aj-unitats"><option value="km">Quilòmetres i metres</option><option value="mi">Milles i peus</option></select>
+        </label>
+        <label>Mapa
+          <select id="aj-mapa"></select>
+        </label>
+        <label class="interruptor"><input type="checkbox" id="aj-senders"><span></span>Marca els senders senyalitzats (GR, PR, SL) al mapa</label>
+        <label>Ritme per calcular la durada
+          <select id="aj-ritme"><option value="0.8">Tranquil</option><option value="1" selected>Normal</option><option value="1.2">Ràpid</option></select>
+        </label>
+      </div>
+      <h2>Avisos mentre camines</h2>
+      <div class="targeta">
+        <label class="interruptor"><input type="checkbox" id="aj-veu"><span></span>Avisos de veu (fora de ruta, quilòmetres, arribada)</label>
+        <label>Avís de veu cada
+          <select id="aj-veu-cada"><option value="0">Mai (només fora de ruta)</option><option value="1">1 km</option><option value="2">2 km</option><option value="5">5 km</option></select>
+        </label>
+        <label class="interruptor"><input type="checkbox" id="aj-fosc" checked><span></span>Avisa'm si es farà fosc abans d'arribar</label>
+        <label class="interruptor"><input type="checkbox" id="aj-autopausa" checked><span></span>Pausa automàtica quan t'aturis</label>
+      </div>
+      <h2>Seguretat</h2>
+      <div class="targeta">
+        <p class="suau petit">Si ho actives, mentre graves, quan fa estona que no et mous o si caus, el mòbil et pregunta si estàs bé i, si no respons, envia un SMS amb la teva posició.</p>
+        <label>Telèfons per avisar (separats per comes)<input id="aj-telefons" type="tel" placeholder="600 000 000"></label>
+        <div class="dos">
+          <label>Avisa si no em moc
+            <select id="aj-quiet"><option value="0">Mai</option><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="60">1 hora</option></select>
+          </label>
+          <label class="interruptor" style="margin-top:34px"><input type="checkbox" id="aj-caigudes"><span></span>Caigudes</label>
+        </div>
+      </div>
+      <h2>Comunitat</h2>
+      <div class="targeta" id="aj-comunitat"></div>
+      <h2>Mapes sense connexió</h2>
+      <div class="targeta">
+        <p class="suau petit">Baixa una zona per tenir el mapa a la muntanya sense cobertura. També pots baixar només el mapa d'una ruta des de la seva fitxa.</p>
+        <button class="ample" data-fes="obreBaixaZona">Baixa una zona del mapa</button>
+        <label class="interruptor"><input type="checkbox" id="aj-auto-baixa" checked><span></span>Baixa sol el mapa de les rutes que deso i de les 5 darreres que miro</label>
+        <label class="interruptor"><input type="checkbox" id="aj-auto-wifi" checked><span></span>Només amb Wi-Fi</label>
+        <div id="zones-llista"></div>
+        <p class="suau petit" id="zones-total"></p>
+      </div>
+      <h2>Les teves dades</h2>
+      <div class="targeta">
+        <div class="botons">
+          <button data-fes="copiaFes">Fes una còpia de seguretat</button>
+          <button data-fes="copiaRecupera">Recupera una còpia</button>
+        </div>
+        <input type="file" id="fitxer-copia" accept=".json,application/json" hidden>
+        <p class="suau petit">Les rutes que no publiques no surten mai del mòbil.</p>
+      </div>
+      <h2>Quant a</h2>
+      <div class="targeta">
+        <p><b>Xoriguer Senderisme</b> <span id="aj-versio" data-no-t></span></p>
+        <p class="suau petit">Gratis, sense anuncis i sense compte. Mapes: © ICGC, © IGN, © OpenTopoMap, © Esri, © Waymarked Trails. Senders i punts: © col·laboradors d'OpenStreetMap (ODbL). Altitud i temps: Open-Meteo.</p>
+        <button id="b-actualitza" data-fes="buscaActualitzacio">Busca actualitzacions</button>
+        <p class="suau petit" id="act-estat"></p>
+      </div>
+    </section>
+
+    <!-- ================= FITXA DE RUTA ================= -->
+    <section id="v-fitxa" class="vista">
+      <div class="barra"><button class="icona discret" data-fes="enrere" aria-label="Enrere">←</button>
+        <h1 class="espai" id="f-nom" data-no-t></h1>
+        <button class="icona discret" data-fes="fitxaMenu" aria-label="Més opcions">⋮</button></div>
+      <div id="f-origen" class="f-origen" data-no-t></div>
+      <div class="mapa-gran fitxa">
+        <div id="mapa-fitxa" class="mapa"></div>
+        <button class="icona mapa-boto mb-2" data-fes="triaCapa" aria-label="Tipus de mapa">🗺</button>
+      </div>
+      <div class="botons fitxa-accions">
+        <button class="primari" data-fes="fitxaSegueix">▶ Segueix-la</button>
+        <button id="f-b-desa" data-fes="fitxaDesa">☆ Desa</button>
+        <button id="f-b-baixa" data-fes="fitxaBaixa">⤓ Sense connexió</button>
+        <button data-fes="fitxaComparteix">↗ Comparteix</button>
+      </div>
+      <div id="f-xifres" class="xifres"></div>
+      <div id="f-perfil" class="perfil"></div>
+      <div id="f-avisos"></div>
+      <div id="f-valora" class="targeta" hidden></div>
+      <div id="f-notes" class="targeta" hidden></div>
+      <div id="f-desc" class="targeta" hidden></div>
+      <div id="f-temps" class="targeta" hidden></div>
+      <div id="f-fonts" class="targeta" hidden></div>
+      <div id="f-pois"></div>
+      <div id="f-propers" class="targeta" hidden></div>
+    </section>
+  </main>
+
+  <nav class="peu" id="peu">
+    <button data-vista="v-descobreix" class="actiu"><span>🧭</span>Descobreix</button>
+    <button data-vista="v-planifica"><span>✏️</span>Planifica</button>
+    <button data-vista="v-grava" class="peu-grava"><span>⏺</span>Grava</button>
+    <button data-vista="v-meves"><span>🥾</span>Les meves</button>
+    <button data-vista="v-ajustos"><span>⚙️</span>Ajustos</button>
+  </nav>
+
+  <!-- ================= GRAVANT / SEGUINT ================= -->
+  <div id="gravant" class="gravant" hidden>
+    <div class="g-mapa"><div id="mapa-grava" class="mapa"></div>
+      <button class="icona mapa-boto mb-1" data-fes="gCentra" aria-label="Centra">◎</button>
+      <button class="icona mapa-boto mb-2" data-fes="triaCapa" aria-label="Tipus de mapa">🗺</button>
+      <div id="g-fora" class="g-fora" hidden>⚠ <span>Fora de la ruta</span> <b id="g-fora-m" data-no-t></b></div>
+      <div id="g-estat" class="g-estat" data-no-t></div>
+    </div>
+    <div class="g-panell">
+      <div id="g-ruta-prog" class="g-prog" hidden><div id="g-prog-barra"></div></div>
+      <div id="g-font" class="g-font" hidden data-no-t></div>
+      <div id="g-extra" class="g-extra" hidden data-no-t></div>
+      <div class="g-graella" id="g-graella"></div>
+      <div id="g-perfil" class="perfil petit-perfil" hidden></div>
+      <div class="g-botons">
+        <button class="icona gran" data-fes="gPoi" aria-label="Afegeix un punt d'interès">📍</button>
+        <button id="b-pausa" class="g-pausa" data-fes="gPausa">⏸ Pausa</button>
+        <button id="b-acaba" class="g-acaba" data-fes="gAcaba" hidden>■ Acaba</button>
+        <button class="icona gran" data-fes="gMes" aria-label="Més">⋯</button>
+      </div>
+    </div>
+    <div id="g-alarma" class="g-alarma" hidden>
+      <h2>Estàs bé?</h2><p id="g-alarma-txt"></p><b id="g-alarma-compte" data-no-t></b>
+      <button class="primari ample" data-fes="esticBe">Estic bé</button>
+    </div>
+  </div>
+
+  <!-- ================= DESA LA RUTA GRAVADA ================= -->
+  <div id="desa" class="full" hidden>
+    <div class="full-in">
+      <h1>Desa la ruta</h1>
+      <div id="desa-xifres" class="xifres"></div>
+      <label>Nom<input id="d-nom" maxlength="80"></label>
+      <label>Activitat<select id="d-act"></select></label>
+      <label>Dificultat<select id="d-dific"></select></label>
+      <label>Explica-la (opcional)<textarea id="d-desc" rows="4" maxlength="4000" placeholder="Per on passa, què hi ha per veure, on aparcar…"></textarea></label>
+      <label class="interruptor"><input type="checkbox" id="d-publica"><span></span>Publica-la a la comunitat perquè altres la puguin seguir</label>
+      <p class="suau petit" id="d-publica-txt">Es publica el recorregut, el nom, la descripció i els punts d'interès amb les fotos (sense la ubicació de dins de la foto). No es publica cap dada teva fora del sobrenom.</p>
+      <div class="botons dreta">
+        <button class="discret perill" data-fes="desaDescarta">Descarta</button>
+        <button class="primari" data-fes="desaRuta">Desa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FINESTRES ================= -->
+  <div id="m-poi" class="modal" hidden>
+    <div class="modal-in">
+      <h2 id="poi-titol">Punt d'interès</h2>
+      <div id="poi-tipus" class="tipus-poi"></div>
+      <label>Nom<input id="poi-nom" maxlength="60"></label>
+      <label>Nota (opcional)<textarea id="poi-desc" rows="2" maxlength="500"></textarea></label>
+      <div class="botons"><button data-fes="poiFoto">📷 Foto</button><span id="poi-foto-ok" class="suau petit" hidden>✓ Foto afegida</span></div>
+      <input type="file" id="poi-fitxer" accept="image/*" capture="environment" hidden>
+      <div class="botons dreta"><button class="discret" data-fes="tancaModal">Cancel·la</button><button class="primari" data-fes="poiDesa">Desa el punt</button></div>
+    </div>
+  </div>
+
+  <div id="m-filtres" class="modal" hidden>
+    <div class="modal-in">
+      <h2>Filtres</h2>
+      <label>Distància màxima: <b id="fl-dist-v" data-no-t></b><input type="range" id="fl-dist" min="2" max="60" step="1"></label>
+      <label>Desnivell màxim: <b id="fl-desn-v" data-no-t></b><input type="range" id="fl-desn" min="100" max="3000" step="100"></label>
+      <label>Dificultat<select id="fl-dific"></select></label>
+      <label>Tipus<select id="fl-forma"><option value="">Qualsevol</option><option value="circ">Circular</option><option value="lin">Lineal (anar)</option></select></label>
+      <label>Origen<select id="fl-origen"><option value="">Comunitat i senders oficials</option><option value="com">Només comunitat</option><option value="osm">Només senders oficials (GR, PR, SL…)</option></select></label>
+      <div class="botons dreta"><button class="discret" data-fes="filtresReset">Treu els filtres</button><button class="primari" data-fes="filtresAplica">Aplica</button></div>
+    </div>
+  </div>
+
+  <div id="m-capa" class="modal" hidden>
+    <div class="modal-in">
+      <h2>Tipus de mapa</h2>
+      <div id="capes-llista" class="capes-llista"></div>
+      <label class="interruptor"><input type="checkbox" id="capa-senders"><span></span>Senders senyalitzats</label>
+      <label class="interruptor"><input type="checkbox" id="capa-fonts"><span></span>💧 Fonts d'aigua</label>
+      <label class="interruptor"><input type="checkbox" id="capa-punts"><span></span>Refugis, cims i miradors</label>
+      <div class="botons dreta"><button class="primari" data-fes="tancaModal">Fet</button></div>
+    </div>
+  </div>
+
+  <div id="m-llista" class="modal" hidden>
+    <div class="modal-in">
+      <h2 id="ml-titol"></h2>
+      <div id="ml-cos"></div>
+      <div class="botons dreta"><button class="discret" data-fes="tancaModal">Tanca</button></div>
+    </div>
+  </div>
+
+  <div id="m-baixa" class="full" hidden>
+    <div class="full-in">
+      <div class="barra"><h1 class="espai">Baixa una zona</h1><button class="icona discret" data-fes="tancaBaixa" aria-label="Tanca">✕</button></div>
+      <p class="suau petit">Mou el mapa fins a la zona que vols. Es baixa el que veus al requadre.</p>
+      <div class="mapa-gran alt"><div id="mapa-baixa" class="mapa"></div><div class="requadre"></div></div>
+      <label>Detall màxim
+        <select id="bz-zoom"><option value="14">Normal (camins)</option><option value="15" selected>Alt</option><option value="16">Molt alt (més MB)</option></select>
+      </label>
+      <p id="bz-estima" class="suau petit"></p>
+      <p id="bz-progres" class="petit"></p>
+      <button class="primari ample" data-fes="baixaZona">Baixa aquesta zona</button>
+    </div>
+  </div>
+
+  <div id="m-sos" class="modal" hidden>
+    <div class="modal-in">
+      <h2>Emergència</h2>
+      <p>A tot Europa, truca al <b>112</b>. Digues on ets amb aquestes coordenades:</p>
+      <div id="sos-coords" class="sos-coords" data-no-t>…</div>
+      <div class="botons">
+        <a class="boto primari" href="tel:112">📞 Truca al 112</a>
+        <button data-fes="sosComparteix">↗ Envia la meva posició</button>
+      </div>
+      <p class="suau petit">Si no tens cobertura per trucar, prova d'enviar un SMS: a vegades passa quan la trucada no. Estalvia bateria i queda't on ets si estàs perdut.</p>
+      <div class="botons dreta"><button class="discret" data-fes="tancaModal">Tanca</button></div>
+    </div>
+  </div>
+
+  <div id="m-confirma" class="modal" hidden>
+    <div class="modal-in"><p id="conf-text"></p>
+      <div class="botons dreta"><button id="conf-no" class="discret"></button><button id="conf-si" class="primari"></button></div></div>
+  </div>
+
+  <div id="avis" class="avis" role="status" aria-live="polite" hidden></div>
+
+  <script src="capacitor.js"></script>
+  <script src="lib/leaflet.js"></script>
+  <script src="i18n.js"></script>
+  <script src="traduccions.js"></script>
+  <script src="calcul.js"></script>
+  <script src="natiu.js"></script>
+  <script src="db.js"></script>
+  <script src="rutes.js"></script>
+  <script src="app.js"></script>
+  <script src="mapes.js"></script>
+  <script src="osm.js"></script>
+  <script src="comunitat.js"></script>
+  <script src="descobreix.js"></script>
+  <script src="fitxa.js"></script>
+  <script src="planifica.js"></script>
+  <script src="grava.js"></script>
+  <script src="meves.js"></script>
+  <script src="xoriguer-actualitza.js"></script>
+  <script src="inici.js"></script>
+</body>
+</html>

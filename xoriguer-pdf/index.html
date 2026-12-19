@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: només codi de l'app (pdf.js amb el seu worker i wasm per a JPX/JBIG2); imatges data:/blob: (miniatures, signatures); actualitzacions de xoriguer.dev i del mirall -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' blob: data: https://xoriguer.dev https://xorigu3r.github.io; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2A3B">
+  <title>Xoriguer PDF</title>
+  <meta name="description" content="Lector i editor de PDF complet: anota, signa, omple formularis, organitza pàgines, combina, protegeix i molt més. Gratuït, sense anuncis i sense pujar res a Internet.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/pdfjs/pdf_viewer.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Icones (traç de 2 px, 24×24) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-obre" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-desa" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v5h8V3M7 21v-7h10v7"/></symbol>
+  <symbol id="i-imprimeix" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></symbol>
+  <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+  <symbol id="i-desfes" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-refes" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-mes" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></symbol>
+  <symbol id="i-tanca" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-comparteix" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-ajuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-opcions" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></symbol>
+  <symbol id="i-ma" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></symbol>
+  <symbol id="i-textsel" viewBox="0 0 24 24"><path d="M9 4h6M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-ressalta" viewBox="0 0 24 24"><path d="M9 11l-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></symbol>
+  <symbol id="i-subratlla" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></symbol>
+  <symbol id="i-ratlla" viewBox="0 0 24 24"><path d="M16 5H10a3 3 0 0 0-1 5.8M14 12a3.5 3.5 0 0 1 0 7H7M4 12h16"/></symbol>
+  <symbol id="i-llapis" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/></symbol>
+  <symbol id="i-cercle" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7.5"/></symbol>
+  <symbol id="i-linia" viewBox="0 0 24 24"><path d="M5 19L19 5"/></symbol>
+  <symbol id="i-fletxa" viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9"/></symbol>
+  <symbol id="i-goma" viewBox="0 0 24 24"><path d="M20 20H8l-4.3-4.3a1.5 1.5 0 0 1 0-2.1L13.6 3.7a1.5 1.5 0 0 1 2.1 0l4.6 4.6a1.5 1.5 0 0 1 0 2.1L10.5 20M18 13l-7-7"/></symbol>
+  <symbol id="i-signatura" viewBox="0 0 24 24"><path d="M3 17c3-3 4-10 6-10s-1 9 1 9 3-5 4-5 1 3 3 3 2-1 4-1M3 21h18"/></symbol>
+  <symbol id="i-imatge" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-segell" viewBox="0 0 24 24"><path d="M5 22h14M19 18H5v-3a2 2 0 0 1 2-2h3l-1-4a3 3 0 1 1 6 0l-1 4h3a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-punt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-pagines" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-gira" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-giraesq" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-paperera" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></symbol>
+  <symbol id="i-extreu" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></symbol>
+  <symbol id="i-mes1" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menys" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-duplica" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></symbol>
+  <symbol id="i-combina" viewBox="0 0 24 24"><path d="M6 3v5l6 6v7M18 3v5l-6 6M9 18l3 3 3-3"/></symbol>
+  <symbol id="i-divideix" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></symbol>
+  <symbol id="i-comprimeix" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+  <symbol id="i-cadenat" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-obert" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/></symbol>
+  <symbol id="i-aigua" viewBox="0 0 24 24"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/></symbol>
+  <symbol id="i-numera" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></symbol>
+  <symbol id="i-retalla" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+  <symbol id="i-tapa" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="1" fill="currentColor"/><path d="M3 15h18M3 19h12"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-fulltext" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-capes" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-index" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-marcador" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-adjunt" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+  <symbol id="i-ant" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-seg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-amunt" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></symbol>
+  <symbol id="i-avall" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-completa" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-presenta" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M10 7l5 3-5 3z"/></symbol>
+  <symbol id="i-veu" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-atura" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+  <symbol id="i-lluna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-continu" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="9" rx="1"/><rect x="6" y="13" width="12" height="9" rx="1"/></symbol>
+  <symbol id="i-pagina" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/></symbol>
+  <symbol id="i-doble" viewBox="0 0 24 24"><rect x="2" y="4" width="9" height="16" rx="1"/><rect x="13" y="4" width="9" height="16" rx="1"/></symbol>
+  <symbol id="i-amplada" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+  <symbol id="i-actualitza" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-descarrega" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></symbol>
+  <symbol id="i-formulari" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 14h10M14 9h3"/></symbol>
+</svg>
+
+<!-- ================= INICI (sense document) ================= -->
+<div id="inici">
+  <header class="cap" data-no-t>
+    <img class="cap-falco" src="icons/simbol.png" alt="">
+    <div class="marca">
+      <div class="marca-mot" aria-label="Xoriguer">
+        <svg class="marca-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="#F6EFE2" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><span class="marca-resta">ORIGUER</span>
+      </div>
+      <div class="marca-sub">PDF</div>
+    </div>
+    <button id="b-instal" class="instal" hidden>Instal·la</button>
+    <button class="ic-boto" id="b-guia-inici" title="Guia d'ús"><svg class="ic"><use href="#i-ajuda"/></svg></button>
+    <button class="ic-boto" id="b-opcions-inici" title="Opcions"><svg class="ic"><use href="#i-opcions"/></svg></button>
+  </header>
+
+  <main class="inici-main">
+    <label class="zona" id="zona-obrir" tabindex="0">
+      <svg class="zona-ico"><use href="#i-pdf"/></svg>
+      <b>Obre un PDF</b>
+      <small>Toca per triar-lo o arrossega'l aquí</small>
+    </label>
+
+    <h2 class="sec">Eines ràpides</h2>
+    <div class="rapides">
+      <button data-rapida="combina"><svg class="ic"><use href="#i-combina"/></svg><span>Combina PDF</span></button>
+      <button data-rapida="imatges"><svg class="ic"><use href="#i-imatge"/></svg><span>Imatges a PDF</span></button>
+      <button data-rapida="signa"><svg class="ic"><use href="#i-signatura"/></svg><span>Signa un PDF</span></button>
+      <button data-rapida="protegeix"><svg class="ic"><use href="#i-cadenat"/></svg><span>Protegeix un PDF</span></button>
+      <button data-rapida="comprimeix"><svg class="ic"><use href="#i-comprimeix"/></svg><span>Redueix la mida</span></button>
+      <button data-rapida="organitza"><svg class="ic"><use href="#i-pagines"/></svg><span>Organitza pàgines</span></button>
+    </div>
+
+    <div id="recents" class="targeta" hidden>
+      <div class="fila-titol"><h2>Recents</h2><button class="discret petit" id="b-esborra-recents">Esborra la llista</button></div>
+      <ul id="llista-recents" class="llista-recents"></ul>
+    </div>
+
+    <div class="targeta">
+      <h2>Tot es queda al teu aparell</h2>
+      <p class="suau">Els documents no es pugen enlloc: s'obren, s'editen i es desen dins del teu ordinador o mòbil. Funciona sense connexió, sense anuncis i sense comptes.</p>
+    </div>
+    <p class="suau petit centre" id="versio-inici" data-no-t></p>
+  </main>
+</div>
+
+<!-- ================= VISOR ================= -->
+<div id="visor" hidden>
+  <div class="barra">
+    <button class="ic-boto" id="b-panell" title="Panell lateral"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <button class="ic-boto falco-boto" id="b-inici" title="Inici"><img src="icons/simbol.png" alt=""></button>
+    <div class="doc-nom"><b id="doc-nom" data-no-t></b><small id="doc-estat"></small></div>
+    <button class="ic-boto" id="b-obre" title="Obre (Ctrl+O)"><svg class="ic"><use href="#i-obre"/></svg></button>
+    <button class="ic-boto" id="b-cerca" title="Cerca (Ctrl+F)"><svg class="ic"><use href="#i-cerca"/></svg></button>
+    <button class="ic-boto" id="b-desfes" title="Desfés (Ctrl+Z)" disabled><svg class="ic"><use href="#i-desfes"/></svg></button>
+    <button class="ic-boto" id="b-refes" title="Refés (Ctrl+Y)" disabled><svg class="ic"><use href="#i-refes"/></svg></button>
+    <button class="ic-boto amaga-mobil" id="b-imprimeix" title="Imprimeix (Ctrl+P)"><svg class="ic"><use href="#i-imprimeix"/></svg></button>
+    <button class="primari desa" id="b-desa" title="Desa (Ctrl+S)"><svg class="ic"><use href="#i-desa"/></svg><span class="amaga-mobil">Desa</span></button>
+    <button class="ic-boto" id="b-menu" title="Més opcions"><svg class="ic"><use href="#i-mes"/></svg></button>
+  </div>
+
+  <div class="pestanyes-docs" id="pestanyes-docs" hidden data-no-t>
+    <div class="pd-llista"></div>
+    <button class="ic-boto pd-nova" id="b-pestanya-nova" title="Obre un altre PDF"><svg class="ic"><use href="#i-mes1"/></svg></button>
+  </div>
+
+  <div class="barra-cerca" id="barra-cerca" hidden>
+    <svg class="ic suau"><use href="#i-cerca"/></svg>
+    <input id="cerca-text" type="search" placeholder="Cerca al document" autocomplete="off" enterkeyhint="search">
+    <span id="cerca-compte" class="suau petit" data-no-t></span>
+    <button class="ic-boto" id="cerca-ant" title="Anterior (Maj+Retorn)"><svg class="ic"><use href="#i-amunt"/></svg></button>
+    <button class="ic-boto" id="cerca-seg" title="Següent (Retorn)"><svg class="ic"><use href="#i-avall"/></svg></button>
+    <label class="xip-check" title="Distingeix majúscules"><input type="checkbox" id="cerca-maj"><span>Aa</span></label>
+    <label class="xip-check" title="Paraula sencera"><input type="checkbox" id="cerca-paraula"><span>Paraula</span></label>
+    <label class="xip-check" title="Distingeix accents"><input type="checkbox" id="cerca-accents"><span>àé</span></label>
+    <button class="ic-boto" id="cerca-tanca" title="Tanca la cerca"><svg class="ic"><use href="#i-tanca"/></svg></button>
+  </div>
+
+  <nav class="modes" id="modes">
+    <button data-mode="llegeix" class="activa">Llegeix</button>
+    <button data-mode="anota">Anota</button>
+    <button data-mode="signa">Omple i signa</button>
+    <button data-mode="pagines">Pàgines</button>
+    <button data-mode="eines">Eines</button>
+  </nav>
+
+  <!-- Tires d'eines (una per mode) -->
+  <div class="tira" id="tira-llegeix" data-tira="llegeix">
+    <button class="eina activa" data-eina="selecciona-text" title="Selecciona text"><svg class="ic"><use href="#i-textsel"/></svg><span>Text</span></button>
+    <button class="eina" data-eina="ma" title="Mà: arrossega la pàgina"><svg class="ic"><use href="#i-ma"/></svg><span>Mà</span></button>
+    <span class="sep"></span>
+    <button class="opc" data-vista="continu" title="Desplaçament continu"><svg class="ic"><use href="#i-continu"/></svg><span>Continu</span></button>
+    <button class="opc" data-vista="pagina" title="Pàgina a pàgina"><svg class="ic"><use href="#i-pagina"/></svg><span>Pàgina</span></button>
+    <button class="opc" data-vista="doble" title="Dues pàgines"><svg class="ic"><use href="#i-doble"/></svg><span>Doble</span></button>
+    <span class="sep"></span>
+    <button data-accio="gira-vista" title="Gira la vista"><svg class="ic"><use href="#i-gira"/></svg><span>Gira</span></button>
+    <button data-accio="tema" title="Tema de lectura: normal, sèpia o nit"><svg class="ic"><use href="#i-lluna"/></svg><span id="tema-nom">Normal</span></button>
+    <button data-accio="veu" title="Llegeix en veu alta"><svg class="ic"><use href="#i-veu"/></svg><span>Veu alta</span></button>
+    <button data-accio="presenta" title="Presentació (F5)"><svg class="ic"><use href="#i-presenta"/></svg><span>Presentació</span></button>
+    <button data-accio="marcador" title="Afegeix un marcador a aquesta pàgina"><svg class="ic"><use href="#i-marcador"/></svg><span>Marcador</span></button>
+  </div>
+
+  <div class="tira" id="tira-anota" data-tira="anota" hidden>
+    <button class="eina" data-eina="selecciona" title="Selecciona i mou anotacions"><svg class="ic"><use href="#i-cursor"/></svg><span>Selecciona</span></button>
+    <button class="eina" data-eina="ressalta" title="Ressalta text"><svg class="ic"><use href="#i-ressalta"/></svg><span>Ressalta</span></button>
+    <button class="eina" data-eina="subratlla" title="Subratlla text"><svg class="ic"><use href="#i-subratlla"/></svg><span>Subratlla</span></button>
+    <button class="eina" data-eina="ratlla" title="Ratlla text"><svg class="ic"><use href="#i-ratlla"/></svg><span>Ratlla</span></button>
+    <button class="eina" data-eina="llapis" title="Dibuix lliure"><svg class="ic"><use href="#i-llapis"/></svg><span>Llapis</span></button>
+    <button class="eina" data-eina="text" title="Quadre de text"><svg class="ic"><use href="#i-text"/></svg><span>Text</span></button>
+    <button class="eina" data-eina="nota" title="Nota adhesiva (comentari)"><svg class="ic"><use href="#i-nota"/></svg><span>Nota</span></button>
+    <button class="eina" data-eina="rect" title="Rectangle"><svg class="ic"><use href="#i-rect"/></svg><span>Rectangle</span></button>
+    <button class="eina" data-eina="cercle" title="El·lipse"><svg class="ic"><use href="#i-cercle"/></svg><span>Cercle</span></button>
+    <button class="eina" data-eina="linia" title="Línia"><svg class="ic"><use href="#i-linia"/></svg><span>Línia</span></button>
+    <button class="eina" data-eina="fletxa" title="Fletxa"><svg class="ic"><use href="#i-fletxa"/></svg><span>Fletxa</span></button>
+    <button class="eina" data-eina="goma" title="Goma: toca una anotació per esborrar-la"><svg class="ic"><use href="#i-goma"/></svg><span>Goma</span></button>
+  </div>
+
+  <div class="tira" id="tira-signa" data-tira="signa" hidden>
+    <button class="eina" data-eina="selecciona" title="Selecciona i mou"><svg class="ic"><use href="#i-cursor"/></svg><span>Selecciona</span></button>
+    <button data-accio="signatura" title="Afegeix la teva signatura"><svg class="ic"><use href="#i-signatura"/></svg><span>Signatura</span></button>
+    <button data-accio="inicials" title="Afegeix les teves inicials"><svg class="ic"><use href="#i-signatura"/></svg><span>Inicials</span></button>
+    <button class="eina" data-eina="text" title="Escriu text a qualsevol lloc"><svg class="ic"><use href="#i-text"/></svg><span>Text</span></button>
+    <button class="eina" data-eina="marca-check" title="Marca ✓"><svg class="ic"><use href="#i-check"/></svg><span>Marca</span></button>
+    <button class="eina" data-eina="marca-creu" title="Creu ✗"><svg class="ic"><use href="#i-tanca"/></svg><span>Creu</span></button>
+    <button class="eina" data-eina="marca-punt" title="Punt ●"><svg class="ic"><use href="#i-punt"/></svg><span>Punt</span></button>
+    <button class="eina" data-eina="data" title="Data d'avui"><svg class="ic"><use href="#i-data"/></svg><span>Data</span></button>
+    <button data-accio="segell" title="Segell (Aprovat, Rebut, Confidencial…)"><svg class="ic"><use href="#i-segell"/></svg><span>Segell</span></button>
+    <button data-accio="imatge" title="Insereix una imatge"><svg class="ic"><use href="#i-imatge"/></svg><span>Imatge</span></button>
+    <span class="sep"></span>
+    <span class="nota-tira" id="nota-formulari"><svg class="ic"><use href="#i-formulari"/></svg> Els camps del formulari s'omplen tocant-los.</span>
+  </div>
+
+  <div class="tira" id="tira-pagines" data-tira="pagines" hidden>
+    <button data-pag="tot" title="Selecciona totes les pàgines"><span>Totes</span></button>
+    <button data-pag="cap" title="Treu la selecció"><span>Cap</span></button>
+    <span class="sep"></span>
+    <button data-pag="giraesq" title="Gira a l'esquerra"><svg class="ic"><use href="#i-giraesq"/></svg><span>Esquerra</span></button>
+    <button data-pag="gira" title="Gira a la dreta"><svg class="ic"><use href="#i-gira"/></svg><span>Dreta</span></button>
+    <button data-pag="esborra" title="Esborra les pàgines triades"><svg class="ic"><use href="#i-paperera"/></svg><span>Esborra</span></button>
+    <button data-pag="duplica" title="Duplica"><svg class="ic"><use href="#i-duplica"/></svg><span>Duplica</span></button>
+    <button data-pag="extreu" title="Desa les pàgines triades en un PDF nou"><svg class="ic"><use href="#i-extreu"/></svg><span>Extreu</span></button>
+    <button data-pag="blanc" title="Insereix una pàgina en blanc"><svg class="ic"><use href="#i-mes1"/></svg><span>En blanc</span></button>
+    <button data-pag="fitxer" title="Insereix pàgines d'un altre PDF o imatges"><svg class="ic"><use href="#i-obre"/></svg><span>Des d'un fitxer</span></button>
+    <span class="sep"></span>
+    <span class="nota-tira" id="pag-sel-compte"></span>
+  </div>
+
+  <div class="tira" id="tira-eines" data-tira="eines" hidden>
+    <button data-eines="combina"><svg class="ic"><use href="#i-combina"/></svg><span>Combina</span></button>
+    <button data-eines="divideix"><svg class="ic"><use href="#i-divideix"/></svg><span>Divideix</span></button>
+    <button data-eines="comprimeix"><svg class="ic"><use href="#i-comprimeix"/></svg><span>Redueix la mida</span></button>
+    <button data-eines="protegeix"><svg class="ic"><use href="#i-cadenat"/></svg><span>Contrasenya</span></button>
+    <button data-eines="aigua"><svg class="ic"><use href="#i-aigua"/></svg><span>Marca d'aigua</span></button>
+    <button data-eines="numera"><svg class="ic"><use href="#i-numera"/></svg><span>Numera pàgines</span></button>
+    <button data-eines="retalla"><svg class="ic"><use href="#i-retalla"/></svg><span>Retalla marges</span></button>
+    <button class="eina" data-eina="tapa" title="Tapa informació de manera definitiva"><svg class="ic"><use href="#i-tapa"/></svg><span>Tapa (redacció)</span></button>
+    <button data-eines="imatges"><svg class="ic"><use href="#i-imatge"/></svg><span>Exporta imatges</span></button>
+    <button data-eines="text"><svg class="ic"><use href="#i-fulltext"/></svg><span>Exporta text</span></button>
+    <button data-eines="aplana"><svg class="ic"><use href="#i-capes"/></svg><span>Aplana</span></button>
+    <button data-eines="metadades"><svg class="ic"><use href="#i-info"/></svg><span>Propietats</span></button>
+  </div>
+
+  <!-- Propietats de l'eina / de l'anotació triada -->
+  <div class="props" id="props" hidden>
+    <div class="colors" id="props-colors"></div>
+    <label class="prop" id="prop-gruix"><span>Gruix</span><input type="range" id="p-gruix" min="0.5" max="12" step="0.5" value="2"><output id="p-gruix-v" data-no-t></output></label>
+    <label class="prop" id="prop-mida"><span>Mida</span><input type="range" id="p-mida" min="6" max="48" step="1" value="14"><output id="p-mida-v" data-no-t></output></label>
+    <label class="prop" id="prop-opac"><span>Opacitat</span><input type="range" id="p-opac" min="0.1" max="1" step="0.05" value="1"><output id="p-opac-v" data-no-t></output></label>
+    <label class="prop check-prop" id="prop-farcit"><input type="checkbox" id="p-farcit"><span>Farcit</span></label>
+    <span class="props-sel" id="props-sel" hidden>
+      <button id="b-anot-comenta" title="Afegeix un comentari"><svg class="ic"><use href="#i-nota"/></svg><span>Comentari</span></button>
+      <button id="b-anot-esborra" title="Esborra (Supr)"><svg class="ic"><use href="#i-paperera"/></svg><span>Esborra</span></button>
+    </span>
+    <span class="props-tapa" id="props-tapa" hidden>
+      <button class="primari" id="b-tapa-aplica">Aplica la redacció</button>
+    </span>
+  </div>
+
+  <div class="cos">
+    <aside class="panell" id="panell" hidden>
+      <div class="panell-tabs" id="panell-tabs">
+        <button data-panell="miniatures" class="activa" title="Miniatures"><svg class="ic"><use href="#i-pagines"/></svg></button>
+        <button data-panell="index" title="Índex"><svg class="ic"><use href="#i-index"/></svg></button>
+        <button data-panell="comentaris" title="Comentaris"><svg class="ic"><use href="#i-nota"/></svg></button>
+        <button data-panell="marcadors" title="Marcadors"><svg class="ic"><use href="#i-marcador"/></svg></button>
+        <button data-panell="adjunts" title="Adjunts i capes"><svg class="ic"><use href="#i-adjunt"/></svg></button>
+      </div>
+      <div class="panell-cos">
+        <div data-pcos="miniatures" id="miniatures" class="miniatures"></div>
+        <div data-pcos="index" hidden><h3>Índex</h3><div id="index-arbre" class="arbre"></div><p id="index-buit" class="suau petit" hidden>Aquest document no té índex.</p></div>
+        <div data-pcos="comentaris" hidden><h3>Comentaris</h3><div id="comentaris-llista"></div><p id="comentaris-buit" class="suau petit" hidden>Encara no hi ha cap anotació.</p></div>
+        <div data-pcos="marcadors" hidden>
+          <h3>Els meus marcadors</h3>
+          <button class="gran-petit" id="b-afegeix-marcador"><svg class="ic"><use href="#i-mes1"/></svg> Marca aquesta pàgina</button>
+          <ul id="marcadors-llista" class="mini-llista"></ul>
+          <p id="marcadors-buit" class="suau petit">Desa les pàgines que vulguis trobar ràpid. Es recorden per a aquest document.</p>
+        </div>
+        <div data-pcos="adjunts" hidden>
+          <h3>Fitxers adjunts</h3><ul id="adjunts-llista" class="mini-llista"></ul><p id="adjunts-buit" class="suau petit">No hi ha fitxers adjunts.</p>
+          <h3>Capes</h3><ul id="capes-llista" class="mini-llista"></ul><p id="capes-buit" class="suau petit">No hi ha capes.</p>
+        </div>
+      </div>
+    </aside>
+    <div class="zona-doc" id="zona-doc">
+      <div id="contenidor" class="contenidor" tabindex="0" data-no-t><div id="visor-pdf" class="pdfViewer"></div></div>
+      <div id="organitza" class="organitza" hidden></div>
+      <div class="veu-control" id="veu-control" hidden>
+        <svg class="ic"><use href="#i-veu"/></svg><span id="veu-estat"></span>
+        <button class="ic-boto" id="veu-pausa" title="Pausa"><svg class="ic"><use href="#i-pausa"/></svg></button>
+        <button class="ic-boto" id="veu-atura" title="Atura"><svg class="ic"><use href="#i-atura"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="peu">
+    <div class="pag-ctrl">
+      <button class="ic-boto" id="b-pag-ant" title="Pàgina anterior"><svg class="ic"><use href="#i-ant"/></svg></button>
+      <input id="pag-num" inputmode="numeric" aria-label="Pàgina" data-no-t><span class="suau" id="pag-total" data-no-t></span>
+      <button class="ic-boto" id="b-pag-seg" title="Pàgina següent"><svg class="ic"><use href="#i-seg"/></svg></button>
+    </div>
+    <div class="zoom-ctrl">
+      <button class="ic-boto" id="b-zoom-menys" title="Redueix (Ctrl −)"><svg class="ic"><use href="#i-menys"/></svg></button>
+      <select id="zoom-sel" aria-label="Zoom">
+        <option value="auto">Automàtic</option>
+        <option value="page-width">Amplada de pàgina</option>
+        <option value="page-fit">Pàgina sencera</option>
+        <option value="page-actual">Mida real</option>
+        <option value="0.5" data-no-t>50 %</option>
+        <option value="0.75" data-no-t>75 %</option>
+        <option value="1" data-no-t>100 %</option>
+        <option value="1.25" data-no-t>125 %</option>
+        <option value="1.5" data-no-t>150 %</option>
+        <option value="2" data-no-t>200 %</option>
+        <option value="3" data-no-t>300 %</option>
+        <option value="4" data-no-t>400 %</option>
+        <option value="personal" id="zoom-personal" hidden data-no-t></option>
+      </select>
+      <button class="ic-boto" id="b-zoom-mes" title="Amplia (Ctrl +)"><svg class="ic"><use href="#i-mes1"/></svg></button>
+      <button class="ic-boto amaga-mobil" id="b-completa" title="Pantalla completa"><svg class="ic"><use href="#i-completa"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- Menú ⋯ -->
+<div class="menu" id="menu" hidden>
+  <button data-menu="desacom"><svg class="ic"><use href="#i-desa"/></svg>Desa com…</button>
+  <button data-menu="comparteix"><svg class="ic"><use href="#i-comparteix"/></svg>Comparteix</button>
+  <button data-menu="imprimeix"><svg class="ic"><use href="#i-imprimeix"/></svg>Imprimeix</button>
+  <button data-menu="propietats"><svg class="ic"><use href="#i-info"/></svg>Propietats del document</button>
+  <hr>
+  <button data-menu="guia"><svg class="ic"><use href="#i-ajuda"/></svg>Guia d'ús</button>
+  <button data-menu="opcions"><svg class="ic"><use href="#i-opcions"/></svg>Opcions</button>
+  <hr>
+  <button data-menu="tanca"><svg class="ic"><use href="#i-tanca"/></svg>Tanca el document</button>
+</div>
+
+<!-- Diàleg genèric (el contingut el posa app) -->
+<dialog id="dlg">
+  <form method="dialog" class="dlg-form">
+    <div class="dlg-cap"><h2 id="dlg-titol"></h2><button value="cancel" class="ic-boto" aria-label="Tanca"><svg class="ic"><use href="#i-tanca"/></svg></button></div>
+    <div id="dlg-cos"></div>
+    <div class="dlg-accions" id="dlg-accions"></div>
+  </form>
+</dialog>
+
+<!-- Signatura -->
+<dialog id="dlg-signa" class="ample">
+  <div class="dlg-cap"><h2 id="signa-titol">La teva signatura</h2><button class="ic-boto" id="signa-tanca" aria-label="Tanca"><svg class="ic"><use href="#i-tanca"/></svg></button></div>
+  <div id="signa-desades" class="signa-desades"></div>
+  <div class="xips" id="signa-tabs">
+    <button class="xip activa" data-st="dibuixa">Dibuixa</button>
+    <button class="xip" data-st="escriu">Escriu</button>
+    <button class="xip" data-st="imatge">Imatge</button>
+  </div>
+  <div data-sp="dibuixa"><canvas id="signa-llenc" class="signa-llenc" width="1200" height="400"></canvas>
+    <div class="fila"><span class="suau petit">Signa amb el ratolí, el dit o el llapis.</span><button class="discret" id="signa-neteja">Neteja</button></div></div>
+  <div data-sp="escriu" hidden><input id="signa-text" class="camp-text" placeholder="Escriu el teu nom" autocomplete="name">
+    <div id="signa-fonts" class="signa-fonts"></div></div>
+  <div data-sp="imatge" hidden><label class="zona petita"><input type="file" id="signa-fitxer" accept="image/*" hidden><b>Tria una imatge de la signatura</b><small>Millor amb fons blanc o transparent</small></label><canvas id="signa-previa" class="signa-llenc" width="1200" height="400" hidden></canvas></div>
+  <div class="fila colors-signa" id="signa-colors"></div>
+  <label class="check"><input type="checkbox" id="signa-desa" checked> <span>Recorda-la en aquest aparell</span></label>
+  <div class="dlg-accions"><button id="signa-cancel">Cancel·la</button><button class="primari" id="signa-ok">Col·loca-la</button></div>
+</dialog>
+
+<!-- Progrés -->
+<dialog id="dlg-progres" class="progres-dlg">
+  <h2 id="pr-titol">Un moment…</h2>
+  <div class="barra-progres" id="pr-barra"><span></span></div>
+  <p id="pr-text" class="suau petit"></p>
+</dialog>
+
+<!-- Impressió -->
+<div id="imprimir" aria-hidden="true"></div>
+<input type="file" id="f-obrir" accept="application/pdf,.pdf" hidden>
+<div class="avis-flotant" id="avis" hidden></div>
+<div id="cobertor-arrossega" hidden><div><svg class="ic"><use href="#i-pdf"/></svg><b>Deixa anar per obrir</b></div></div>
+
+<script src="capacitor.js"></script>
+<script src="xoriguer-actualitza.js"></script>
+<script src="i18n.js"></script>
+<script src="traduccions.js"></script>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

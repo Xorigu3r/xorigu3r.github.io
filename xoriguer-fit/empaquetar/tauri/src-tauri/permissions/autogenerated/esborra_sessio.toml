@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-esborra-sessio"
+description = "Enables the esborra_sessio command without any pre-configured scope."
+commands.allow = ["esborra_sessio"]
+
+[[permission]]
+identifier = "deny-esborra-sessio"
+description = "Denies the esborra_sessio command without any pre-configured scope."
+commands.deny = ["esborra_sessio"]

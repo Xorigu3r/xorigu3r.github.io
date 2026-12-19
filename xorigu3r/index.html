@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<!-- CSP: només codi de l'app; la lletra Roboto Condensed de Google Fonts (full d'estil per camí; els fitxers de lletra, Google els serveix amb camins variables); comprovar versions a xoriguer.dev -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css2; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://xoriguer.dev; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xorigu3r</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap">
+<link rel="stylesheet" href="estil.css">
+<link rel="stylesheet" href="capes.css">
+<link rel="stylesheet" href="millores.css">
+<link rel="stylesheet" href="extres.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <svg viewBox="0 0 48 48" width="34" height="34"><rect width="48" height="48" rx="11" fill="#27354A"/><path d="M9 33 A16 16 0 1 1 39 33" fill="none" stroke="#41506A" stroke-width="5" stroke-linecap="round"/><path d="M9 33 A16 16 0 0 1 30 10" fill="none" stroke="#FFA82E" stroke-width="5" stroke-linecap="round"/><line x1="24" y1="27" x2="33" y2="16" stroke="#F6EFE2" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="27" r="3.5" fill="#F2650F"/></svg>
+    <div><b data-t="titol"></b><small data-t="sub"></small></div>
+  </div>
+  <div class="eines">
+    <select id="dispositiu" title=""></select>
+    <select id="zona" data-tt="zona_t"></select>
+    <div class="commuta"><button id="bDia" class="on" data-t="dia"></button><button id="bNit" data-t="nit"></button></div>
+    <button id="bSimula" class="bot sec"><span class="pt"></span><span data-t="simula"></span></button>
+    <span class="sep"></span>
+    <button id="bDesfes" class="bot ico" data-tt="desfes">↶</button>
+    <button id="bRefes" class="bot ico" data-tt="refes">↷</button>
+    <span class="sep"></span>
+    <button id="bNou" class="bot sec" data-t="nou"></button>
+    <button id="bObre" class="bot sec" data-t="obre"></button>
+    <button id="bDesa" class="bot sec" data-t="desa"></button>
+    <button id="bImporta" class="bot sec" data-t="importa"></button>
+    <select id="idioma"><option value="ca">CA</option><option value="es">ES</option><option value="fr">FR</option><option value="en">EN</option></select>
+    <button id="bOpcions" class="bot sec" data-tt="opcions"><span aria-hidden="true">⚙</span> <span data-t="opcions"></span></button>
+    <button id="bEnvia" class="bot pri" data-t="envia"></button>
+  </div>
+</header>
+
+<main class="cos">
+  <aside class="paleta">
+    <nav class="pestanyes">
+      <button data-p="caselles" class="on" data-t="t_caselles"></button>
+      <button data-p="dades" data-t="t_dades"></button>
+      <button data-p="fetes" data-t="t_fetes"></button>
+      <button data-p="basiques" data-t="t_basiques"></button>
+      <button data-p="plantilles" data-t="t_plantilles"></button>
+      <button data-p="fonsp" data-t="t_fonsp"></button>
+      <button data-p="meves" data-t="t_meves"></button>
+    </nav>
+    <div class="deixa" data-t="deixa_meves"></div>
+    <p class="ajuda" id="ajudaPaleta"></p>
+    <div id="llistaPeces" class="graella-peces"></div>
+  </aside>
+
+  <aside class="capes" id="capes"></aside>
+  <section class="taula" id="taula">
+    <div class="marc" id="marc">
+      <canvas id="regles"></canvas>
+      <canvas id="cv"></canvas>
+      <canvas id="sobre"></canvas>
+    </div>
+    <div class="peu">
+      <span id="info"></span>
+      <div class="vista" data-tt="v_ajuda">
+        <button id="vRegles" class="xip"><span aria-hidden="true">📏</span> <span data-t="v_regles"></span></button>
+        <button id="vCentre" class="xip"><span aria-hidden="true">✛</span> <span data-t="v_centre"></span></button>
+        <label class="xip sel"><span aria-hidden="true">▦</span> <span data-t="v_quad"></span>
+          <select id="vQuad"><option value="0" data-t="q_cap"></option><option value="10">10 px</option><option value="20">20 px</option><option value="-2" data-t="q_meitats"></option><option value="-3" data-t="q_tercos"></option><option value="-4" data-t="q_quarts"></option></select>
+        </label>
+      </div>
+      <span class="dreceres" data-t="dreceres"></span>
+    </div>
+  </section>
+
+  <aside class="props" id="props"></aside>
+</main>
+
+<div class="modal" id="mEnvia" hidden>
+  <div class="caixa">
+    <h2 data-t="env_titol"></h2>
+    <div class="usb" id="usbCaixa">
+      <h3 data-t="usb_titol"></h3>
+      <p class="suau" id="usbNota"></p>
+      <div class="fila" style="justify-content:flex-start"><button id="bBuscaEdge" class="bot pri" data-t="usb_busca"></button><span id="usbRes"></span></div>
+      <div id="usbLlista"></div>
+    </div>
+    <h3 class="sub-env" data-t="env_gc"></h3>
+    <textarea id="codiSortida" readonly spellcheck="false"></textarea>
+    <div class="fila"><span id="codiMida" class="suau"></span><button id="bCopia" class="bot pri" data-t="copia"></button></div>
+    <ol class="passos"><li data-th="env_1"></li><li data-th="env_2"></li><li data-th="env_3"></li><li data-th="env_4"></li></ol>
+    <p class="suau nota-act" data-th="env_5"></p>
+    <div class="fila dreta"><button class="bot sec tanca" data-t="tanca"></button></div>
+  </div>
+</div>
+
+<div class="modal" id="mImporta" hidden>
+  <div class="caixa">
+    <h2 data-t="importa"></h2>
+    <p data-t="importa_t"></p>
+    <textarea id="codiEntrada" spellcheck="false"></textarea>
+    <p id="errImporta" class="err"></p>
+    <div class="fila dreta"><button class="bot sec tanca" data-t="tanca"></button><button id="bAcceptaImp" class="bot pri" data-t="accepta"></button></div>
+  </div>
+</div>
+
+<div class="modal" id="mOpcions" hidden>
+  <div class="caixa ampla">
+    <div class="fila"><h2 data-t="opcions" style="margin:0"></h2><button class="bot sec tanca" data-t="tanca"></button></div>
+    <div class="pestanyes op-pest"><button data-o="quant" class="on" data-t="op_quant"></button><button data-o="act" data-t="op_act"></button><button data-o="guia" data-t="op_guia"></button></div>
+    <section class="op-sec" data-o="quant">
+      <div class="quant"><img src="icona.png" alt="" width="72" height="72"><div><h3>Xorigu3r <span id="opVersio" class="etq"></span></h3><p data-t="op_quant_1"></p></div></div>
+      <p data-t="op_quant_2"></p>
+      <p class="suau" data-th="op_quant_3"></p>
+    </section>
+    <section class="op-sec" data-o="act" hidden>
+      <p data-t="op_act_1"></p>
+      <p><button id="bMiraAct" class="bot pri" data-t="op_act_mira"></button></p>
+      <p id="opActRes"></p>
+    </section>
+    <section class="op-sec guia" data-o="guia" hidden><div data-th="op_guia_html"></div></section>
+  </div>
+</div>
+
+<div class="modal" id="mNom" hidden>
+  <div class="caixa petita">
+    <h2 data-t="nom_meva_t"></h2>
+    <div class="nom-meva"><canvas id="miniMeva" width="200" height="160"></canvas>
+      <div><label for="nomMeva" class="suau" data-t="nom_peca"></label><input type="text" id="nomMeva" maxlength="40" autocomplete="off"></div></div>
+    <div class="fila dreta"><button class="bot sec tanca" data-t="tanca"></button><button id="bAcceptaNom" class="bot pri" data-t="accepta"></button></div>
+  </div>
+</div>
+
+<div class="modal" id="mDesa" hidden>
+  <div class="caixa petita">
+    <h2 data-t="dp_titol"></h2>
+    <div class="nom-meva"><canvas id="miniDesa" width="200" height="300"></canvas>
+      <div><label for="nomDesa" class="suau" data-t="dp_nom"></label><input type="text" id="nomDesa" maxlength="50" autocomplete="off">
+        <p class="suau" data-t="dp_nota"></p></div></div>
+    <div class="fila"><button id="bDesaFitxer" class="bot sec" data-t="dp_fitxer"></button><span><button class="bot sec tanca" data-t="tanca"></button> <button id="bDesaLlista" class="bot pri" data-t="dp_llista"></button></span></div>
+  </div>
+</div>
+
+<div class="modal" id="mObre" hidden>
+  <div class="caixa ampla">
+    <div class="fila" style="margin-top:0"><h2 data-t="ob_titol" style="margin:0"></h2><button class="bot sec tanca" data-t="tanca"></button></div>
+    <p class="suau" id="obNota"></p>
+    <div id="llistaPantalles" class="pantalles"></div>
+    <div class="fila"><button id="bObreFitxer" class="bot sec" data-t="ob_fitxer"></button></div>
+  </div>
+</div>
+
+<div id="avisFet" class="avis-fet" hidden></div>
+
+<input type="file" id="fitxer" accept=".xgv,.json,.txt" hidden>
+
+<script src="dispositius.js"></script>
+<script src="i18n.js"></script>
+<script src="capes.js"></script>
+<script src="dades.js"></script>
+<script src="render.js"></script>
+<script src="peces.js"></script>
+<script src="plantilles.js"></script>
+<script src="millores.js"></script>
+<script src="fons.js"></script>
+<script src="extres.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-migra-fet"
+description = "Enables the migra_fet command without any pre-configured scope."
+commands.allow = ["migra_fet"]
+
+[[permission]]
+identifier = "deny-migra-fet"
+description = "Denies the migra_fet command without any pre-configured scope."
+commands.deny = ["migra_fet"]

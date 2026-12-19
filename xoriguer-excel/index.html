@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<!-- CSP: només codi de l'app; WebAssembly per a ZXing i Tesseract (tot local); xoriguer.dev i el mirall (actualitzacions); -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://xoriguer.dev https://xorigu3r.github.io; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#1E2A3B">
+<meta name="color-scheme" content="dark">
+<title>Xoriguer Excel</title>
+<meta name="description" content="Crea, obre i edita fulls de càlcul Excel, ODS i CSV. Gratuït i sense anuncis.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="i18n.js"></script>
+<script src="traduccions.js"></script>
+<script src="vendor/xlsx.full.min.js" defer></script>
+<script src="capacitor.js"></script>
+<script src="xoriguer-actualitza.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-nou" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></symbol>
+  <symbol id="i-obre" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-desa" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-desfes" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-refes" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-esq" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+  <symbol id="i-centre" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+  <symbol id="i-dreta" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+  <symbol id="i-ajusta" viewBox="0 0 24 24"><path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4M4 18h5"/><path d="M15 16l-2 2 2 2"/></symbol>
+  <symbol id="i-combina" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h10M9 10l-2 2 2 2M15 10l2 2-2 2"/></symbol>
+  <symbol id="i-vores" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-suma" viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12"/></symbol>
+  <symbol id="i-az" viewBox="0 0 24 24"><path d="M4 17V9a2 2 0 0 1 4 0v8M4 13h4M12 7h5l-5 10h5M20 5v14M18 17l2 2 2-2"/></symbol>
+  <symbol id="i-za" viewBox="0 0 24 24"><path d="M12 7h5l-5 10h5M4 17V9a2 2 0 0 1 4 0v8M4 13h4M20 19V5M18 7l2-2 2 2"/></symbol>
+  <symbol id="i-insfila" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><path d="M12 14v6M9 17h6"/></symbol>
+  <symbol id="i-inscol" viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18" rx="1"/><path d="M14 12h6M17 9v6"/></symbol>
+  <symbol id="i-delfila" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><path d="M9 15l6 5M15 15l-6 5"/></symbol>
+  <symbol id="i-delcol" viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18" rx="1"/><path d="M14 9l6 6M20 9l-6 6"/></symbol>
+  <symbol id="i-cerca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-fixa" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></symbol>
+  <symbol id="i-amunt" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-avall" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-mes" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menys" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-retalla" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 16L18 4M16 16L6 4"/></symbol>
+  <symbol id="i-enganxa" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-filtre" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/></symbol>
+  <symbol id="i-grafic" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-codi" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M9.5 6v12M13 6v12M15 6v12M18 6v12M20 6v12"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-fitxa" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></symbol>
+  <symbol id="i-neteja" viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M11 7l6 6"/></symbol>
+  <symbol id="i-compara" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/><path d="M6 9h2M6 13h2M16 9h2M16 13h2"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></symbol>
+  <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="i-ull" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<!-- ============ INICI ============ -->
+<section id="inici">
+  <header class="cap" data-no-t>
+    <img class="cap-falco" src="icons/simbol.png" alt="">
+    <div class="marca">
+      <div class="marca-mot" aria-label="Xoriguer">
+        <svg class="marca-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="#F6EFE2" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><span class="marca-resta">ORIGUER</span>
+      </div>
+      <div class="marca-sub">EXCEL</div>
+    </div>
+    <button id="b-menu-inici" class="ic-boto" type="button" aria-label="Menú" title="Menú"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </header>
+  <main class="inici-cos">
+    <div class="inici-botons">
+      <button id="b-nou" type="button" class="gran primari"><svg class="ic"><use href="#i-nou"/></svg><span>Full de càlcul nou</span></button>
+      <button id="b-obre" type="button" class="gran"><svg class="ic"><use href="#i-obre"/></svg><span>Obre un fitxer</span></button>
+    </div>
+    <p class="suau petit centre formats">Excel (.xlsx · .xls · .xlsm · .xlsb) · OpenDocument (.ods) · CSV · Numbers · i més</p>
+    <h2 id="recents-cap" hidden>Recents</h2>
+    <ul id="recents"></ul>
+    <p class="suau petit centre deixa">També pots deixar anar un fitxer aquí.</p>
+    <p class="suau petit centre" id="versio-inici" data-no-t></p>
+  </main>
+</section>
+
+<!-- ============ DOCUMENT ============ -->
+<section id="doc" hidden>
+  <header class="cap cap-doc">
+    <button id="b-inici" class="ic-boto" type="button" aria-label="Tanca i torna a l'inici" title="Tanca i torna a l'inici"><svg class="ic"><use href="#i-casa"/></svg></button>
+    <img class="cap-falco petit" src="icons/simbol.png" alt="">
+    <button id="titol-doc" type="button" class="titol-doc" title="Canvia el nom" data-no-t></button>
+    <span id="punt-canvis" class="punt" hidden title="Canvis sense desar"></span>
+    <span class="espai"></span>
+    <button id="b-desfes" class="ic-boto" type="button" aria-label="Desfés" title="Desfés (Ctrl+Z)"><svg class="ic"><use href="#i-desfes"/></svg></button>
+    <button id="b-refes" class="ic-boto" type="button" aria-label="Refés" title="Refés (Ctrl+Y)"><svg class="ic"><use href="#i-refes"/></svg></button>
+    <button id="b-imprimeix-cap" class="ic-boto cap-impr" type="button" data-m="imprimeix" title="Imprimeix o desa en PDF (Ctrl+P)"><svg class="ic"><use href="#i-pdf"/></svg></button>
+    <button id="b-desa" class="primari desa" type="button" title="Desa (Ctrl+S)"><svg class="ic"><use href="#i-desa"/></svg><span>Desa</span></button>
+    <button id="b-menu" class="ic-boto" type="button" aria-label="Menú" title="Menú"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </header>
+
+  <div id="cinta" class="cinta">
+    <div class="cinta-pestanyes" role="tablist">
+      <button type="button" class="pest-fitxer" data-pest="fitxer">Fitxer</button>
+      <button type="button" data-pest="inici" class="activa">Inici</button>
+      <button type="button" data-pest="insereix">Insereix</button>
+      <button type="button" data-pest="dades">Dades</button>
+      <button type="button" data-pest="vista">Vista</button>
+      <button type="button" data-pest="imprimeix">Imprimeix</button>
+      <span class="espai"></span>
+      <button type="button" id="b-plega" class="ic-boto petit" title="Amaga o mostra la cinta" data-ajuda="Deixa més espai per al full. Toca una pestanya per tornar-la a veure."><svg class="ic"><use href="#i-amunt"/></svg></button>
+    </div>
+    <div class="cinta-cos">
+      <!-- INICI -->
+      <div class="cinta-panell" data-pest="inici">
+        <div class="grup"><div class="grup-botons">
+          <button id="b-enganxa" class="bc gran" type="button" title="Enganxa (Ctrl+V)" data-ajuda="Posa el que has copiat a la cel·la seleccionada. També enganxa taules copiades de l'Excel o d'una web."><svg class="ic"><use href="#i-enganxa"/></svg><span>Enganxa</span></button>
+          <div class="col"><button id="b-retalla" class="bc" type="button" title="Retalla (Ctrl+X)" data-ajuda="Treu les cel·les seleccionades per posar-les en un altre lloc."><svg class="ic"><use href="#i-retalla"/></svg><span>Retalla</span></button>
+          <button id="b-copia" class="bc" type="button" title="Copia (Ctrl+C)" data-ajuda="Copia les cel·les seleccionades, amb el format i les fórmules."><svg class="ic"><use href="#i-copia"/></svg><span>Copia</span></button></div>
+        </div><div class="grup-nom">Porta-retalls</div></div>
+        <div class="grup"><div class="grup-botons col">
+          <div class="fila"><select id="tria-font" class="tria-font" title="Tipus de lletra" data-ajuda="Canvia la lletra de les cel·les seleccionades. Inclou les fonts de codis de barres." data-no-t></select>
+          <select id="tria-mida" class="tria-mida" title="Mida de la lletra" data-ajuda="Fa la lletra més gran o més petita." data-no-t></select></div>
+          <div class="fila">
+          <button id="b-negreta" class="ic-boto lletra" type="button" title="Negreta (Ctrl+B)" data-ajuda="Lletra gruixuda."><b>B</b></button>
+          <button id="b-cursiva" class="ic-boto lletra" type="button" title="Cursiva (Ctrl+I)" data-ajuda="Lletra inclinada."><i>I</i></button>
+          <button id="b-subratllat" class="ic-boto lletra" type="button" title="Subratllat (Ctrl+U)" data-ajuda="Línia a sota del text."><u>U</u></button>
+          <button id="b-ratllat" class="ic-boto lletra" type="button" title="Ratllat" data-ajuda="Línia pel mig del text."><s>S</s></button>
+          <button id="b-color" class="ic-boto lletra" type="button" title="Color del text" data-ajuda="Tria el color de les lletres."><span class="a-color">A</span></button>
+          <button id="b-fons" class="ic-boto" type="button" title="Color de fons" data-ajuda="Pinta el fons de les cel·les."><svg class="ic" viewBox="0 0 24 24"><path d="M5 14l7-9 7 9a7 7 0 0 1-14 0z" fill="#FFA82E" stroke="#FFA82E"/></svg></button>
+          <button id="b-vores" class="ic-boto" type="button" title="Vores" data-ajuda="Posa línies al voltant de les cel·les."><svg class="ic"><use href="#i-vores"/></svg></button></div>
+        </div><div class="grup-nom">Lletra</div></div>
+        <div class="grup"><div class="grup-botons col">
+          <div class="fila"><button id="b-esq" class="ic-boto" type="button" title="Alinea a l'esquerra" data-ajuda="El text comença a l'esquerra de la cel·la."><svg class="ic"><use href="#i-esq"/></svg></button>
+          <button id="b-centre" class="ic-boto" type="button" title="Centra" data-ajuda="El text queda al mig de la cel·la."><svg class="ic"><use href="#i-centre"/></svg></button>
+          <button id="b-dreta" class="ic-boto" type="button" title="Alinea a la dreta" data-ajuda="El text s'acaba a la dreta de la cel·la."><svg class="ic"><use href="#i-dreta"/></svg></button></div>
+          <div class="fila"><button id="b-ajusta" class="ic-boto" type="button" title="Ajusta el text" data-ajuda="El text llarg passa a la línia de sota dins la mateixa cel·la."><svg class="ic"><use href="#i-ajusta"/></svg></button>
+          <button id="b-combina" class="ic-boto" type="button" title="Combina / separa cel·les" data-ajuda="Ajunta les cel·les seleccionades en una de sola (o les torna a separar)."><svg class="ic"><use href="#i-combina"/></svg></button></div>
+        </div><div class="grup-nom">Alineació</div></div>
+        <div class="grup"><div class="grup-botons col">
+          <select id="format-num" class="format-num" title="Format de nombre" data-ajuda="Com es mostren els nombres: moneda, percentatge, data, hora..."></select>
+          <div class="fila"><button id="b-menys-dec" class="ic-boto lletra petita" type="button" title="Menys decimals" data-ajuda="Mostra menys xifres després de la coma.">,0</button>
+          <button id="b-mes-dec" class="ic-boto lletra petita" type="button" title="Més decimals" data-ajuda="Mostra més xifres després de la coma.">,00</button></div>
+        </div><div class="grup-nom">Nombre</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button id="b-suma" class="bc gran" type="button" title="Suma automàtica (Alt+=)" data-ajuda="Suma els nombres de sobre (o de l'esquerra) de la cel·la activa."><svg class="ic"><use href="#i-suma"/></svg><span>Suma</span></button>
+          <div class="col"><button id="b-az" class="bc" type="button" title="Ordena de A a Z" data-ajuda="Ordena la taula per la columna de la cel·la activa, de menys a més."><svg class="ic"><use href="#i-az"/></svg><span>A → Z</span></button>
+          <button id="b-za" class="bc" type="button" title="Ordena de Z a A" data-ajuda="Ordena la taula per la columna de la cel·la activa, de més a menys."><svg class="ic"><use href="#i-za"/></svg><span>Z → A</span></button></div>
+          <div class="col"><button id="b-filtre" class="bc" type="button" title="Filtre" data-ajuda="Posa fletxes als títols de la taula per veure només les files que vulguis."><svg class="ic"><use href="#i-filtre"/></svg><span>Filtre</span></button>
+          <button id="b-cerca" class="bc" type="button" title="Cerca i substitueix (Ctrl+F)" data-ajuda="Troba un text a tot el llibre i, si vols, el canvia per un altre."><svg class="ic"><use href="#i-cerca"/></svg><span>Cerca</span></button></div>
+        </div><div class="grup-nom">Edició</div></div>
+      </div>
+      <!-- INSEREIX -->
+      <div class="cinta-panell" data-pest="insereix" hidden>
+        <div class="grup"><div class="grup-botons">
+          <button id="b-ins-fila" class="bc gran" type="button" title="Insereix files" data-ajuda="Afegeix una fila buida a sobre de la cel·la activa (o tantes com files seleccionades)."><svg class="ic"><use href="#i-insfila"/></svg><span>Fila</span></button>
+          <button id="b-ins-col" class="bc gran" type="button" title="Insereix columnes" data-ajuda="Afegeix una columna buida a l'esquerra de la cel·la activa."><svg class="ic"><use href="#i-inscol"/></svg><span>Columna</span></button>
+          <div class="col"><button id="b-del-fila" class="bc" type="button" title="Elimina files" data-ajuda="Esborra les files seleccionades i puja les de sota."><svg class="ic"><use href="#i-delfila"/></svg><span>Elimina fila</span></button>
+          <button id="b-del-col" class="bc" type="button" title="Elimina columnes" data-ajuda="Esborra les columnes seleccionades i mou les de la dreta."><svg class="ic"><use href="#i-delcol"/></svg><span>Elimina columna</span></button></div>
+        </div><div class="grup-nom">Files i columnes</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button id="b-imatge" class="bc gran" type="button" title="Imatge" data-ajuda="Posa una foto o un logotip a sobre del full, a la cel·la activa."><svg class="ic"><use href="#i-foto"/></svg><span>Imatge</span></button>
+          <button id="b-grafic" class="bc gran" type="button" title="Gràfic" data-ajuda="Fa un gràfic de columnes, línies o formatge amb les dades seleccionades."><svg class="ic"><use href="#i-grafic"/></svg><span>Gràfic</span></button>
+        </div><div class="grup-nom">Il·lustracions</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button id="b-codi" class="bc gran" type="button" title="Codi de barres o QR" data-ajuda="Dibuixa un codi de barres o un QR dins la cel·la a partir d'un text o d'una altra cel·la."><svg class="ic"><use href="#i-codi"/></svg><span>Codi / QR</span></button>
+          <button id="b-escaneja" class="bc gran" type="button" title="Escaneja amb la càmera" data-ajuda="Llegeix codis de barres i QR amb la càmera i els escriu al full (o suma quantitats)."><svg class="ic"><use href="#i-camera"/></svg><span>Escaneja</span></button>
+        </div><div class="grup-nom">Codis</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button class="bc gran" type="button" data-m="foto" title="Taula des d'una foto" data-ajuda="Fes una foto d'una taula en paper i l'app la passa a un full nou, sense Internet."><svg class="ic"><use href="#i-foto"/></svg><span>Des d'una foto</span></button>
+        </div><div class="grup-nom">Taula</div></div>
+      </div>
+      <!-- DADES -->
+      <div class="cinta-panell" data-pest="dades" hidden>
+        <div class="grup"><div class="grup-botons">
+          <button class="bc gran" type="button" data-acc="az" title="Ordena de A a Z" data-ajuda="Ordena la taula per la columna de la cel·la activa, de menys a més."><svg class="ic"><use href="#i-az"/></svg><span>A → Z</span></button>
+          <button class="bc gran" type="button" data-acc="za" title="Ordena de Z a A" data-ajuda="Ordena la taula per la columna de la cel·la activa, de més a menys."><svg class="ic"><use href="#i-za"/></svg><span>Z → A</span></button>
+          <button class="bc gran" type="button" data-acc="filtre" title="Filtre" data-ajuda="Posa fletxes als títols de la taula per veure només les files que vulguis."><svg class="ic"><use href="#i-filtre"/></svg><span>Filtre</span></button>
+        </div><div class="grup-nom">Ordena i filtra</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button class="bc gran" type="button" data-m="neteja" title="Neteja les dades" data-ajuda="Treu files repetides o buides, espais de més, separa columnes, converteix text en nombres..."><svg class="ic"><use href="#i-neteja"/></svg><span>Neteja</span></button>
+          <button class="bc gran" type="button" data-m="compara" title="Compara amb un altre fitxer" data-ajuda="Marca en groc què ha canviat entre aquest full i una altra versió del fitxer."><svg class="ic"><use href="#i-compara"/></svg><span>Compara</span></button>
+          <button class="bc gran" type="button" data-m="cerca" title="Cerca i substitueix" data-ajuda="Troba un text a tot el llibre i, si vols, el canvia per un altre."><svg class="ic"><use href="#i-cerca"/></svg><span>Substitueix</span></button>
+        </div><div class="grup-nom">Eines de dades</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button class="bc gran" type="button" data-m="escaneja" title="Escaneja codis al full" data-ajuda="Inventari amb el mòbil: cada codi que llegeix la càmera suma 1 a la seva quantitat."><svg class="ic"><use href="#i-camera"/></svg><span>Inventari</span></button>
+        </div><div class="grup-nom">Codis</div></div>
+      </div>
+      <!-- VISTA -->
+      <div class="cinta-panell" data-pest="vista" hidden>
+        <div class="grup"><div class="grup-botons">
+          <button id="b-fixa" class="bc gran" type="button" title="Fixa files i columnes" data-ajuda="Les primeres files o columnes (els títols) no es mouen quan baixes pel full."><svg class="ic"><use href="#i-fixa"/></svg><span>Fixa títols</span></button>
+          <button id="b-fitxa" class="bc gran" type="button" title="Vista fitxa" data-ajuda="Mostra cada fila com un formulari gran, còmode per omplir amb el dit."><svg class="ic"><use href="#i-fitxa"/></svg><span>Fitxa</span></button>
+        </div><div class="grup-nom">Mostra</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button class="bc gran" type="button" data-acc="zoom+" title="Apropa" data-ajuda="Fa el full més gran (també amb Ctrl + roda del ratolí o amb dos dits)."><svg class="ic"><use href="#i-mes"/></svg><span>Apropa</span></button>
+          <button class="bc gran" type="button" data-acc="zoom-" title="Allunya" data-ajuda="Fa el full més petit per veure'n més."><svg class="ic"><use href="#i-menys"/></svg><span>Allunya</span></button>
+          <button class="bc gran" type="button" data-acc="zoom1" title="100 %" data-ajuda="Torna a la mida normal."><b class="ic-text">100%</b><span>Normal</span></button>
+        </div><div class="grup-nom">Zoom</div></div>
+      </div>
+      <!-- IMPRIMEIX -->
+      <div class="cinta-panell" data-pest="imprimeix" hidden>
+        <div class="grup"><div class="grup-botons">
+          <button class="bc gran" type="button" data-m="imprimeix" title="Imprimeix o desa en PDF" data-ajuda="Vista prèvia, tria el paper i l'orientació, i imprimeix o desa un PDF."><svg class="ic"><use href="#i-pdf"/></svg><span>Imprimeix / PDF</span></button>
+        </div><div class="grup-nom">Full</div></div>
+        <div class="grup"><div class="grup-botons">
+          <button class="bc gran" type="button" data-m="etiquetes" title="Imprimeix etiquetes" data-ajuda="Fa etiquetes amb nom, preu i codi de barres de cada fila, en fulls A4 o per a etiquetadora."><svg class="ic"><use href="#i-etiqueta"/></svg><span>Etiquetes</span></button>
+        </div><div class="grup-nom">Etiquetes</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- panell Fitxer (com l'Excel de Microsoft) -->
+  <div id="fitxer" class="fitxer-panell" hidden>
+    <nav class="fitxer-menu">
+      <button type="button" data-fm="tanca-panell" class="fitxer-torna" title="Torna al full"><svg class="ic"><use href="#i-casa"/></svg><span>Torna</span></button>
+      <button type="button" data-m="nou"><svg class="ic"><use href="#i-nou"/></svg><span>Nou</span></button>
+      <button type="button" data-m="obre"><svg class="ic"><use href="#i-obre"/></svg><span>Obre</span></button>
+      <button type="button" data-m="desa" class="nomes-doc"><svg class="ic"><use href="#i-desa"/></svg><span>Desa</span></button>
+      <button type="button" data-m="desacom" class="nomes-doc"><svg class="ic"><use href="#i-desa"/></svg><span>Desa com a</span></button>
+      <button type="button" data-m="imprimeix" class="nomes-doc"><svg class="ic"><use href="#i-pdf"/></svg><span>Imprimeix</span></button>
+      <button type="button" data-m="etiquetes" class="nomes-doc"><svg class="ic"><use href="#i-etiqueta"/></svg><span>Etiquetes</span></button>
+      <button type="button" data-m="comparteix" class="nomes-doc"><svg class="ic"><use href="#i-refes"/></svg><span>Comparteix</span></button>
+      <button type="button" data-m="tanca" class="nomes-doc"><svg class="ic"><use href="#i-x"/></svg><span>Tanca</span></button>
+      <span class="espai"></span>
+      <button type="button" data-m="idioma"><span class="ic"></span><span>Idioma</span></button>
+      <button type="button" data-m="dreceres"><span class="ic"></span><span>Dreceres de teclat</span></button>
+      <button type="button" data-m="versio"><span class="ic"></span><span>Busca actualitzacions</span></button>
+      <button type="button" data-m="quant"><span class="ic"></span><span>Quant a</span></button>
+    </nav>
+    <div class="fitxer-cos">
+      <h2 id="fitxer-titol" data-no-t></h2>
+      <div class="fitxer-targetes">
+        <button type="button" data-m="nou"><svg class="ic"><use href="#i-nou"/></svg><b>Full de càlcul nou</b><small>Un llibre en blanc.</small></button>
+        <button type="button" data-m="obre"><svg class="ic"><use href="#i-obre"/></svg><b>Obre un fitxer</b><small>Excel, OpenDocument, CSV, Numbers...</small></button>
+        <button type="button" data-m="desacom" class="nomes-doc"><svg class="ic"><use href="#i-desa"/></svg><b>Desa com a…</b><small>.xlsx, .xls, .ods, .csv, PDF...</small></button>
+        <button type="button" data-m="imprimeix" class="nomes-doc"><svg class="ic"><use href="#i-pdf"/></svg><b>Imprimeix o desa en PDF</b><small>Amb vista prèvia.</small></button>
+        <button type="button" data-m="etiquetes" class="nomes-doc"><svg class="ic"><use href="#i-etiqueta"/></svg><b>Imprimeix etiquetes</b><small>Nom, preu i codi de barres de cada fila.</small></button>
+        <button type="button" data-m="comparteix" class="nomes-doc"><svg class="ic"><use href="#i-refes"/></svg><b>Comparteix</b><small>Envia el fitxer per correu, WhatsApp...</small></button>
+      </div>
+      <h3 class="fitxer-rec">Recents</h3>
+      <ul id="fitxer-recents" class="fitxer-recents"></ul>
+    </div>
+  </div>
+  <div id="ajuda" class="ajuda" hidden data-no-t></div>
+
+  <div class="barra-fx">
+    <input id="nomcel" class="nomcel" spellcheck="false" autocomplete="off" aria-label="Cel·la" title="Ves a una cel·la (Ctrl+G)">
+    <button id="b-cancel" class="ic-boto petit edicio" type="button" title="Cancel·la"><svg class="ic"><use href="#i-x"/></svg></button>
+    <button id="b-confirma" class="ic-boto petit edicio" type="button" title="Confirma"><svg class="ic"><use href="#i-ok"/></svg></button>
+    <button id="b-fx" class="ic-boto petit fx-ic" type="button" title="Insereix una funció"><i>fx</i></button>
+    <input id="fx" class="fx" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Contingut de la cel·la">
+  </div>
+
+  <div id="cerca" class="cerca" hidden>
+    <div class="cerca-fila">
+      <svg class="ic"><use href="#i-cerca"/></svg>
+      <input id="cerca-text" placeholder="Cerca…" spellcheck="false" autocomplete="off">
+      <span id="cerca-res" class="suau petit"></span>
+      <button id="b-cerca-ant" class="ic-boto" type="button" title="Anterior"><svg class="ic"><use href="#i-amunt"/></svg></button>
+      <button id="b-cerca-seg" class="ic-boto" type="button" title="Següent"><svg class="ic"><use href="#i-avall"/></svg></button>
+      <button id="b-cerca-mes" class="ic-boto lletra petita" type="button" title="Substitueix">a→b</button>
+      <button id="b-cerca-tanca" class="ic-boto" type="button" title="Tanca"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="cerca-subst" class="cerca-fila" hidden>
+      <input id="cerca-per" placeholder="Substitueix per…" spellcheck="false" autocomplete="off">
+      <button id="b-subst" type="button">Substitueix</button>
+      <button id="b-subst-tot" type="button">Totes</button>
+    </div>
+  </div>
+
+  <div id="graella" class="graella">
+    <canvas id="llenc"></canvas>
+    <div id="desplaca" class="desplaca" tabindex="0"><div id="mida"></div></div>
+    <textarea id="editor" class="editor sink" spellcheck="false" autocomplete="off" autocapitalize="off" rows="1"></textarea>
+    <div id="nansa" class="nansa" hidden></div>
+  </div>
+
+  <footer class="peu">
+    <button id="b-full-nou" class="ic-boto" type="button" title="Full nou"><svg class="ic"><use href="#i-mes"/></svg></button>
+    <button id="b-fulls-amagats" class="ic-boto" type="button" title="Fulls amagats" hidden><svg class="ic"><use href="#i-ull"/></svg></button>
+    <div id="pestanyes" class="pestanyes" data-no-t></div>
+    <span id="estat-sel" class="estat-sel" data-no-t></span>
+    <div class="zoom">
+      <button id="b-zoom-menys" class="ic-boto petit" type="button" title="Allunya"><svg class="ic"><use href="#i-menys"/></svg></button>
+      <span id="zoom-txt" data-no-t>100%</span>
+      <button id="b-zoom-mes" class="ic-boto petit" type="button" title="Apropa"><svg class="ic"><use href="#i-mes"/></svg></button>
+    </div>
+  </footer>
+</section>
+
+<!-- menú principal -->
+<div id="menu" class="menu" hidden>
+  <button type="button" data-m="nou"><svg class="ic"><use href="#i-nou"/></svg><span>Nou</span><kbd>Ctrl+N</kbd></button>
+  <button type="button" data-m="obre"><svg class="ic"><use href="#i-obre"/></svg><span>Obre…</span><kbd>Ctrl+O</kbd></button>
+  <button type="button" data-m="desa" class="nomes-doc"><svg class="ic"><use href="#i-desa"/></svg><span>Desa</span><kbd>Ctrl+S</kbd></button>
+  <button type="button" data-m="desacom" class="nomes-doc"><svg class="ic"><use href="#i-desa"/></svg><span>Desa com a… (altres formats)</span></button>
+  <button type="button" data-m="comparteix" class="nomes-doc"><span class="ic"></span><span>Comparteix</span></button>
+  <button type="button" data-m="imprimeix" class="nomes-doc"><svg class="ic"><use href="#i-pdf"/></svg><span>Imprimeix o desa en PDF</span></button>
+  <button type="button" data-m="etiquetes" class="nomes-doc"><svg class="ic"><use href="#i-etiqueta"/></svg><span>Imprimeix etiquetes</span></button>
+  <hr class="nomes-doc">
+  <button type="button" data-m="neteja" class="nomes-doc"><svg class="ic"><use href="#i-neteja"/></svg><span>Neteja les dades</span></button>
+  <button type="button" data-m="compara" class="nomes-doc"><svg class="ic"><use href="#i-compara"/></svg><span>Compara amb un altre fitxer</span></button>
+  <button type="button" data-m="foto" class="nomes-doc"><svg class="ic"><use href="#i-foto"/></svg><span>Taula des d'una foto</span></button>
+  <button type="button" data-m="escaneja" class="nomes-doc"><svg class="ic"><use href="#i-camera"/></svg><span>Escaneja codis al full</span></button>
+  <button type="button" data-m="fitxa" class="nomes-doc"><svg class="ic"><use href="#i-fitxa"/></svg><span>Vista fitxa</span></button>
+  <hr class="nomes-doc">
+  <button type="button" data-m="cerca" class="nomes-doc"><svg class="ic"><use href="#i-cerca"/></svg><span>Cerca i substitueix</span><kbd>Ctrl+H</kbd></button>
+  <button type="button" data-m="fixa" class="nomes-doc"><svg class="ic"><use href="#i-fixa"/></svg><span>Fixa files i columnes</span></button>
+  <hr>
+  <button type="button" data-m="idioma"><span class="ic"></span><span>Idioma</span></button>
+  <button type="button" data-m="dreceres"><span class="ic"></span><span>Dreceres de teclat</span></button>
+  <button type="button" data-m="versio"><span class="ic"></span><span>Busca actualitzacions</span></button>
+  <button type="button" data-m="quant"><span class="ic"></span><span>Quant a Xoriguer Excel</span></button>
+  <hr class="nomes-doc">
+  <button type="button" data-m="tanca" class="nomes-doc"><svg class="ic"><use href="#i-x"/></svg><span>Tanca el document</span></button>
+</div>
+<div id="menu-flotant" class="menu" hidden data-no-t></div>
+<div id="suggeriments" class="suggeriments" hidden data-no-t></div>
+<div id="carregant" class="carregant" hidden><div class="roda"></div><span>Obrint…</span></div>
+<div id="avis" class="avis" hidden role="status" data-no-t></div>
+<div class="deixa-aqui"><span>Deixa anar el fitxer per obrir-lo</span></div>
+</body>
+</html>

@@ -1,0 +1,725 @@
+/* XORIGUER FUTBOL · estils propis (els comuns són a app.css) */
+.b.desactivat { opacity: .5; }
+.botons.fi { justify-content: flex-end; margin-bottom: 0; }
+.dialeg-cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.dialeg-cap h3 { margin: 0; }
+.xips { display: flex; flex-wrap: wrap; gap: 6px; }
+.xip-tria { background: var(--camp); color: var(--gris); border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; font-weight: 600; box-shadow: inset 0 0 0 1px var(--linia); }
+.xip-tria.on { background: var(--fons3); color: var(--crema); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--taronja) 70%, transparent); }
+.enllac { background: none; border: 0; color: var(--taronja); font: inherit; font-weight: 600; padding: 10px 0 0; text-decoration: underline; text-underline-offset: 3px; }
+.buit.gran { padding: 44px 18px; }
+.buit.gran b { display: block; color: var(--crema); font-size: 1.15rem; margin-bottom: 6px; }
+.buit.gran p { max-width: 380px; margin: 0 auto 18px; }
+.xifres { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
+.segments.petits button { padding: 5px 10px; font-size: .85rem; }
+
+/* dorsal: com el número de la samarreta */
+.dorsal { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; flex: none; font-weight: 800;
+  background: var(--fons3); color: var(--crema); font-size: .95rem; font-variant-numeric: tabular-nums; box-shadow: inset 0 -2px 0 rgba(10, 16, 26, .25); }
+.dorsal.por { background: #5B5326; color: #F5E7A0; }
+
+/* proper partit */
+.proper-dia { color: var(--taronja); font-weight: 600; font-size: .88rem; margin-bottom: 2px; }
+.proper-dia::first-letter { text-transform: uppercase; }
+.proper h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.resultat-xip { font-size: .92rem; padding: 3px 9px; }
+
+/* marcador del partit en directe: el rètol del camp */
+.marcador-f { padding: 0; margin-top: 14px; overflow: hidden; }
+.mf-equips { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; background: #1A2638; }
+.mf-equip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; text-align: center; padding: 14px 8px 12px; }
+.mf-equip span { font-weight: 600; font-size: .88rem; color: var(--gris); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mf-gols { background: var(--crema); color: #1E2A3B; min-width: 62px; padding: 2px 10px; border-radius: 8px; font-size: 2.7rem; line-height: 1.1; font-weight: 800;
+  font-variant-numeric: tabular-nums; box-shadow: inset 0 -3px 0 rgba(30, 42, 59, .18); }
+.mf-mig { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 6px; }
+.mf-part { font-size: .78rem; color: var(--gris2); font-weight: 600; }
+.mf-rellotge { font-size: 1.9rem; color: var(--taronja); font-variant-numeric: tabular-nums; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.mf-mig small { font-size: .76rem; }
+.mf-botons { justify-content: center; margin: 0; padding: 12px 12px 0; }
+.mf-gols-botons { justify-content: center; margin: 0; padding: 8px 12px 14px; }
+.mf-gols-botons .b { flex: 1; max-width: 220px; }
+.mf-botons:last-child { padding-bottom: 14px; }
+
+/* canvis suggerits */
+.suggeriments { padding-bottom: 8px; }
+.suggeriments h3 { display: flex; align-items: center; gap: 8px; font-size: .98rem; margin-bottom: 4px; }
+.suggeriments h3 .ic { color: var(--verd); }
+.sug { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--linia); }
+.sug:first-of-type { border-top: 0; }
+.sug .cos { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.sug .entra { color: var(--verd); font-weight: 700; } .sug .surt { color: var(--gris); font-weight: 600; }
+.sug small { color: var(--gris2); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* camp dibuixat */
+.camp-futbol { position: relative; aspect-ratio: 4 / 4.6; max-height: 72vh; margin: 0 auto 4px; border-radius: var(--r); overflow: hidden;
+  background: repeating-linear-gradient(180deg, #2C5A44 0 10%, #29543F 10% 20%); box-shadow: var(--ombra); }
+.cf-linies, .cf-linies i { position: absolute; pointer-events: none; }
+.cf-linies { inset: 4%; border: 2px solid rgba(246, 239, 226, .32); border-radius: 2px; }
+.cf-mig { left: 0; right: 0; top: 50%; border-top: 2px solid rgba(246, 239, 226, .32); }
+.cf-cercle { left: 50%; top: 50%; width: 26%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px solid rgba(246, 239, 226, .32); border-radius: 50%; }
+.cf-area { left: 24%; right: 24%; bottom: 0; height: 15%; border: 2px solid rgba(246, 239, 226, .32); border-bottom: 0; }
+.cf-area.dalt { top: 0; bottom: auto; border: 2px solid rgba(246, 239, 226, .32); border-top: 0; }
+.fitxa-camp { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 2px;
+  font: inherit; color: var(--crema); width: 25%; max-width: 110px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.fc-dorsal { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--crema); color: #1E2A3B; font-weight: 800; font-size: 1rem;
+  font-variant-numeric: tabular-nums; box-shadow: 0 2px 6px rgba(10, 16, 26, .35), inset 0 -3px 0 rgba(30, 42, 59, .15); transition: transform .1s; }
+.fitxa-camp.por .fc-dorsal { background: var(--groc); }
+.fitxa-camp.poc .fc-dorsal { box-shadow: 0 0 0 3px var(--vermell), 0 2px 6px rgba(10, 16, 26, .35); }
+.fitxa-camp.triat .fc-dorsal { background: var(--taronja); transform: scale(1.12); box-shadow: 0 0 0 3px rgba(255, 168, 46, .35), 0 2px 8px rgba(10, 16, 26, .4); }
+.fc-nom { font-size: .8rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 2px rgba(10, 16, 26, .7); }
+.fc-min { font-size: .72rem; font-weight: 600; color: rgba(246, 239, 226, .8); background: rgba(20, 30, 44, .55); padding: 0 5px; border-radius: 4px; }
+.cf-buit { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20%; margin: 0; color: rgba(246, 239, 226, .8); font-size: .92rem; }
+
+/* jugadors a la banqueta */
+.jugadors-f .jf { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--linia); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.jugadors-f .jf:first-child { border-top: 0; }
+.jf .cos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.jf .cos b { display: flex; align-items: center; overflow: hidden; white-space: nowrap; font-weight: 600; }
+.jf .barra { height: 4px; }
+.jf-min { font-weight: 600; min-width: 48px; text-align: right; color: var(--gris); }
+.jugadors-f .jf.triat { background: color-mix(in srgb, var(--taronja) 14%, var(--fons2)); box-shadow: inset 3px 0 0 var(--taronja); }
+.gol { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--linia); }
+.gol:first-of-type { border-top: 0; }
+.gol .num { color: var(--taronja); font-weight: 700; min-width: 34px; }
+.gol.rival .num, .gol.rival .cos { color: var(--gris); }
+.gol .cos { flex: 1; }
+.resultat-gran { font-size: 1.3rem; font-weight: 800; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+.minuts-fila .barra { margin-top: 6px; height: 4px; }
+
+/* calendari */
+.event .dia { width: 46px; flex: none; text-align: center; background: var(--camp); border-radius: 8px; padding: 4px 0 5px; line-height: 1.1; }
+.event .dia small { display: block; font-size: .7rem; color: var(--gris2); font-weight: 600; }
+.event .dia b { font-size: 1.2rem; font-weight: 700; }
+.event.partit .dia { box-shadow: inset 0 2px 0 var(--taronja); }
+.triar { max-height: 46vh; overflow: auto; box-shadow: none; background: var(--camp); }
+.check-fila { cursor: pointer; padding: 8px 14px; display: flex; gap: 10px; align-items: flex-start; }
+.check-fila input { width: 22px; height: 22px; accent-color: var(--taronja); flex: none; box-shadow: none; }
+.asis { background: transparent; border: 0; color: var(--gris2); border-radius: 7px; padding: 5px 10px; font: inherit; font-size: .85rem; font-weight: 600; min-width: 104px;
+  box-shadow: inset 0 0 0 1px var(--linia); }
+.asis.si { background: color-mix(in srgb, var(--verd) 16%, transparent); color: var(--verd); box-shadow: none; }
+.asis.no { background: color-mix(in srgb, var(--vermell) 16%, transparent); color: #ff9a9d; box-shadow: none; }
+
+/* plantilla */
+.justos h3 { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+.justos h3 .ic { color: var(--gris2); }
+.barres-justos { position: relative; display: flex; flex-direction: column; gap: 7px; }
+.bj { display: grid; grid-template-columns: minmax(70px, 30%) 1fr 40px; gap: 10px; align-items: center; font-size: .88rem; }
+.bj-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bj .num { text-align: right; color: var(--gris); font-weight: 600; }
+.bj.poc .bj-nom, .bj.poc .num { color: #ff9a9d; }
+.bj.poc .barra i { background: var(--vermell); }
+.stats-dreta { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.stats-dreta b { font-size: 1.05rem; font-weight: 700; }
+.stats-dreta b.poc { color: #ff9a9d; }
+.stats-dreta small { color: var(--gris); font-size: .78rem; }
+
+/* quotes */
+.quota-cap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.quota-cap .cos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.quota.pagada { box-shadow: var(--ombra), inset 3px 0 0 var(--verd); }
+.pendent { color: var(--taronja); }
+
+/* pla de rotació */
+.pla-buit { display: flex; align-items: center; gap: 12px; }
+.pla-buit .cos { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.pla-buit small { color: var(--gris); font-size: .86rem; }
+.pla-cap { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.pla-cap b { display: flex; align-items: center; gap: 8px; }
+.pla-cap .ic { color: var(--gris2); }
+.pla-cap .enllac { padding: 0; font-size: .9rem; }
+.pla.toca { box-shadow: var(--ombra), inset 0 0 0 1px color-mix(in srgb, var(--taronja) 70%, transparent); }
+.pla.toca .pla-cap .ic { color: var(--taronja); }
+.pla-ara { margin: 0 0 6px; font-weight: 700; color: var(--taronja); }
+.pla-canvi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid var(--linia); font-weight: 600; }
+.pla-canvi span { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pla-canvi .entra { color: var(--verd); } .pla-canvi .surt { color: var(--gris); }
+.pla-canvi .ic { width: 16px; height: 16px; flex: none; }
+.graella-pla-emb { overflow-x: auto; background: var(--camp); border-radius: 8px; padding: 6px 4px; }
+.graella-pla { border-collapse: separate; border-spacing: 2px; width: 100%; font-variant-numeric: tabular-nums; }
+.graella-pla th { font-size: .74rem; color: var(--gris2); font-weight: 600; padding: 2px 2px 4px; text-align: center; white-space: nowrap; }
+.graella-pla th.gp-part { color: var(--gris); border-bottom: 1px solid var(--linia); }
+.gp-nom { font-size: .86rem; font-weight: 600; white-space: nowrap; padding-right: 8px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+tr.por .gp-nom { color: #F5E7A0; }
+.gp-c { height: 22px; min-width: 26px; border-radius: 4px; background: rgba(185, 178, 165, .07); }
+.gp-c.dins { background: color-mix(in srgb, var(--verd) 55%, var(--fons3)); }
+.gp-c.entra { background: var(--verd); }
+.gp-tot { text-align: right; font-weight: 700; font-size: .88rem; padding-left: 8px; }
+.llegenda { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; }
+.llegenda .lg { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+.llegenda .lg.dins { background: color-mix(in srgb, var(--verd) 55%, var(--fons3)); }
+.llegenda .lg.entra { background: var(--verd); margin-left: 10px; }
+/* posicions */
+.gp-c { font-size: 9px; font-weight: 700; text-align: center; color: rgba(246, 239, 226, .85); letter-spacing: .02em; }
+.rota-pos { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; }
+.rota-pos .cos { display: flex; flex-direction: column; gap: 2px; }
+.rep-pos { margin: 4px 0 14px; }
+.rp-barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--fons3); }
+.rp-llegenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 13px; color: var(--gris); }
+.rp-llegenda span { display: inline-flex; align-items: center; gap: 6px; }
+.rp-llegenda i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.rp-POR { background: #E7B63A; } .rp-DEF { background: #4E8FD6; } .rp-MIG { background: #3FB07A; } .rp-DAV { background: #F2650F; }
+/* informe per a les famílies */
+.informe-text { white-space: pre-wrap; font: 14px/1.5 inherit; font-family: inherit; background: var(--fons3); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; color: var(--crema); max-height: 40vh; overflow: auto; }
+.full-informe { page-break-after: always; break-after: page; font-family: Georgia, serif; color: #000; }
+.full-informe:last-child { page-break-after: auto; break-after: auto; }
+.full-informe .fi-equip { font: 600 11pt system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #F2650F; margin: 0; }
+.full-informe h1 { font-size: 26pt; margin: 4mm 0 1mm; color: #000; }
+.full-informe .fi-sub { color: #555; margin: 0 0 8mm; }
+.full-informe table { border-collapse: collapse; width: 100%; font-size: 12pt; }
+.full-informe th { text-align: left; width: 32%; padding: 3mm 4mm 3mm 0; color: #555; font-weight: 600; vertical-align: top; border-top: 1px solid #ddd; }
+.full-informe td { padding: 3mm 0; border-top: 1px solid #ddd; }
+.full-informe .fi-coment { margin-top: 10mm; }
+.full-informe .fi-coment h2 { font-size: 13pt; color: #000; }
+.full-informe .fi-coment p { white-space: pre-wrap; font-size: 12pt; line-height: 1.5; }
+/* sessions d'entrenament */
+.grup-ex { margin: 14px 0 6px; }
+.exercici small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.resum-sessio { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; background: var(--fons3); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+.resum-sessio small { color: var(--gris); }
+.items-sessio .item { gap: 8px; padding: 8px 10px; }
+.items-sessio .is-ini { color: var(--gris2); font-size: 13px; min-width: 30px; }
+.items-sessio .min-item { width: 58px; text-align: center; padding: 6px 4px; }
+.items-sessio .boto-ic[disabled] { opacity: .3; }
+.sessio-viva { text-align: center; padding: 22px 18px; }
+.sessio-viva .sv-pas { color: var(--gris); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+.sessio-viva .sv-nom { font-size: 24px; margin: 0 0 6px; }
+.sessio-viva .sv-crono { display: block; font-size: clamp(56px, 18vw, 110px); line-height: 1.05; color: var(--crema); letter-spacing: -.02em; }
+.sessio-viva.aturada .sv-crono { color: var(--gris2); }
+.sessio-viva .barra { margin: 10px 0 8px; }
+.sessio-viva > small { display: block; }
+.sessio-viva .sv-mat { display: flex; justify-content: center; gap: 6px; align-items: center; color: var(--taronja); margin: 12px 0 0; }
+.sessio-viva .sv-mat .ic { width: 16px; height: 16px; }
+.sessio-viva .sv-desc { color: var(--gris); margin: 8px auto 0; max-width: 520px; line-height: 1.5; }
+.sv-botons { justify-content: center; margin: 18px 0 0; }
+.sv-seg { margin-top: 10px; }
+/* fotos */
+.dorsal.foto { background-size: cover; background-position: center; color: transparent; border-radius: 50%; position: relative; }
+.dorsal.foto.por { box-shadow: 0 0 0 2px var(--groc); }
+.dorsal.foto:not([data-n=""])::after, .fc-dorsal.amb-foto:not([data-n=""])::after { content: attr(data-n); position: absolute; right: -5px; bottom: -4px; min-width: 17px; height: 17px;
+  padding: 0 3px; border-radius: 9px; background: var(--fons); color: var(--crema); font-size: 10px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 1.5px var(--fons2); }
+.fc-dorsal.amb-foto { background-size: cover; background-position: center; color: transparent; position: relative; }
+.fitxa-camp.por .fc-dorsal.amb-foto { box-shadow: 0 0 0 3px var(--groc), 0 2px 6px rgba(10, 16, 26, .35); }
+.foto-editor { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; }
+.foto-gran { width: 84px; height: 84px; border-radius: 50%; background: var(--fons3) center/cover no-repeat; display: grid; place-items: center; flex: none; }
+.foto-gran .ic { width: 30px; height: 30px; color: var(--gris2); }
+.fe-botons { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.full-informe .fi-foto { float: right; width: 34mm; height: 34mm; border-radius: 50%; object-fit: cover; }
+/* baixes, targetes, rivals, calendari */
+.xip-baixa { margin-left: 6px; }
+.tg { display: inline-block; width: 10px; height: 14px; border-radius: 2px; vertical-align: -2px; margin-right: 2px; }
+.tg.groga { background: #F2C230; } .tg.vermella { background: #E5484D; }
+.xifra-tg { display: flex; align-items: center; gap: 4px; }
+.xifra-tg .tg:last-of-type { margin-left: 8px; }
+.tria-targeta button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.historial-rival { border-top: 1px solid var(--linia); padding-top: 10px; margin: 0 0 12px; }
+.historial-rival .etiq { margin-bottom: 6px; }
+.hr-fila { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: .9rem; }
+.hr-fila .xip { min-width: 52px; justify-content: center; }
+.afegeix-cal { display: flex; align-items: center; gap: 12px; }
+.afegeix-cal .cos { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.afegeix-cal small { color: var(--gris); }
+/* club: diversos equips */
+.cap-equip { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; max-width: 42vw; min-width: 0; background: var(--fons2); border: 0;
+  color: var(--crema); border-radius: 10px; padding: 5px 9px; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.cap-equip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cap-equip img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+.cap-equip .ic { width: 16px; height: 16px; flex: none; color: var(--gris); }
+.cap-equip:not([hidden]) + .cap-idioma { margin-left: 8px; }
+.club-cap { display: flex; gap: 16px; align-items: flex-start; }
+.club-cap .cos { flex: 1; min-width: 0; }
+.escut-gran { width: 76px; height: 76px; border-radius: 16px; background: var(--fons3); display: grid; place-items: center; flex: none; }
+.escut-gran img { width: 64px; height: 64px; object-fit: contain; }
+.escut-gran .ic { width: 30px; height: 30px; color: var(--gris2); }
+.equips-club { max-height: 46vh; overflow: auto; }
+.equips-club .item.actiu { background: color-mix(in srgb, var(--taronja) 9%, var(--fons2)); }
+.equips-club .item .ic { color: var(--taronja); }
+.full-informe .fi-escut { float: left; width: 16mm; height: 16mm; object-fit: contain; margin: 0 4mm 0 0; }
+.per-imprimir { display: none; }
+@media print {
+  body { background: #fff !important; color: #000; }
+  body > *:not(.per-imprimir) { display: none !important; }
+  .per-imprimir { display: block !important; padding: 10mm; }
+  .per-imprimir h2 { color: #000; font-size: 16pt; }
+  .per-imprimir .segments, .per-imprimir .camp { display: none; }
+  .per-imprimir .ajuda, .per-imprimir .gris { color: #333; }
+  .per-imprimir .graella-pla-emb { background: none; }
+  .per-imprimir .graella-pla th, .per-imprimir .gp-nom, .per-imprimir .gp-tot { color: #000; }
+  .per-imprimir .full-informe small { display: block; color: #555; }
+  .per-imprimir .gp-c { color: #000;  background: #fff; border: 1px solid #bbb; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .per-imprimir .gp-c.dins, .per-imprimir .llegenda .lg.dins { background: #9ad1b4; }
+  .per-imprimir .gp-c.entra, .per-imprimir .llegenda .lg.entra { background: #2e9e68; }
+}
+
+/* ordinador: pantalla ampla */
+@media (min-width: 900px) {
+  .cap, .pestanyes, main { max-width: 1180px; }
+  .directe { display: grid; grid-template-columns: minmax(340px, 430px) 1fr; grid-template-areas: "esq dre" "peu dre"; gap: 0 26px; align-items: start; }
+  .d-esq { grid-area: esq; } .d-dre { grid-area: dre; } .d-peu { grid-area: peu; }
+  .d-dre > h2:first-child { margin-top: 14px; }
+  .camp-futbol { aspect-ratio: 4 / 3.6; max-height: 62vh; }
+  .fc-dorsal { width: 44px; height: 44px; font-size: 1.1rem; }
+  .fc-nom { font-size: .9rem; }
+  .jugadors-f { display: grid; grid-template-columns: 1fr 1fr; }
+  .jugadors-f .jf:nth-child(2) { border-top: 0; }
+  .jugadors-f .jf:nth-child(even) { box-shadow: inset 1px 0 0 var(--linia); }
+}
+
+/* club sincronitzat (2.0) */
+.club-sessio { display: flex; align-items: center; gap: 12px; }
+.club-sessio .cos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sinc-error { color: #ff9a9d; }
+.guia-club { max-height: 62vh; overflow: auto; }
+.passos { margin: 8px 0 14px; padding-left: 22px; color: var(--crema); line-height: 1.45; }
+.passos li { margin: 6px 0; }
+.passos a, .guia-club a { color: var(--taronja); }
+.guia-club h4 { margin: 16px 0 6px; font-size: .95rem; color: var(--crema); }
+.avis-club { display: flex; gap: 8px; align-items: flex-start; background: var(--fons3); border-radius: 10px; padding: 10px 12px; font-size: .9rem; color: var(--crema); }
+.avis-club .ic { flex: none; color: var(--taronja); margin-top: 2px; }
+.progres-club { display: flex; align-items: center; gap: 12px; padding: 6px 0 4px; }
+.progres-club .ajuda { margin: 0; }
+.roda { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 3px solid var(--fons3); border-top-color: var(--taronja); animation: roda 0.9s linear infinite; }
+@keyframes roda { to { transform: rotate(360deg); } }
+.trenca { word-break: break-all; }
+.hist .item { padding-top: 9px; padding-bottom: 9px; }
+.hist-cap { align-items: center; justify-content: space-between; margin-top: 18px; }
+.hist-cap h2 { margin: 0; }
+.hist-cap select { max-width: 52%; }
+.usuaris .apagat { opacity: .55; }
+.equips-usuari { max-height: 34vh; overflow: auto; }
+pre.invitacio { white-space: pre-wrap; word-break: break-all; background: var(--fons3); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: .88rem; color: var(--crema); margin: 8px 0 12px; }
+
+/* gestió del club (2.1 i 2.2) */
+.seg-club { margin-bottom: 14px; flex-wrap: wrap; }
+.seg-club button { white-space: nowrap; flex: 1 1 auto; }
+.seccio-fitxa { margin: 12px 0 0; border-radius: 12px; background: var(--fons3); }
+.seccio-fitxa > summary { cursor: pointer; padding: 11px 14px; font-weight: 700; color: var(--crema); list-style: none; display: flex; justify-content: space-between; }
+.seccio-fitxa > summary::-webkit-details-marker { display: none; }
+.seccio-fitxa > summary::after { content: '+'; color: var(--taronja); font-weight: 800; }
+.seccio-fitxa[open] > summary::after { content: '–'; }
+.seccio-cos { padding: 0 14px 12px; }
+.seccio-cos .check-fila { padding: 6px 0; display: flex; align-items: center; gap: 10px; }
+.xips-docs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.verd-t { color: var(--verd); }
+.talles .item { gap: 10px; padding: 8px 0; background: none; }
+.talles select { max-width: 92px; }
+.check-mini { display: flex; align-items: center; gap: 5px; font-size: .85rem; color: var(--gris); }
+.check-mini input { width: 18px; height: 18px; accent-color: var(--taronja); box-shadow: none; }
+.crit { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+.crit > span { color: var(--crema); font-weight: 600; }
+.estrelles button { min-width: 38px; }
+.xips-inst { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.quadre .item { gap: 12px; }
+.quadre .xip { margin-top: 5px; white-space: normal; }
+.quadre .conflicte { box-shadow: inset 3px 0 0 var(--vermell); }
+.quadre .meu { box-shadow: inset 3px 0 0 var(--taronja); }
+.hora-fr { display: flex; flex-direction: column; align-items: center; min-width: 46px; font-variant-numeric: tabular-nums; }
+.hora-fr small { color: var(--gris2); }
+.comanda { margin-bottom: 10px; }
+.comanda .clic { cursor: pointer; }
+.talles-com { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.talla { background: var(--fons3); border-radius: 8px; padding: 4px 9px; font-variant-numeric: tabular-nums; color: var(--gris); }
+.talla b { color: var(--crema); }
+.full-informe .fi-aval { margin-top: 8mm; }
+.full-informe .fi-aval h2 { font-size: 13pt; color: #000; }
+.full-informe .fi-aval th { width: auto; }
+.full-informe .punts { letter-spacing: 1px; color: #F2650F; font-family: system-ui, sans-serif; }
+.full-informe .fi-signa { margin-top: 22mm; padding-top: 2mm; border-top: 1px solid #999; width: 70mm; color: #555; font-size: 10pt; }
+.full-informe .fi-legal { font-size: 9.5pt; line-height: 1.45; color: #333; margin-top: 8mm; }
+.full-informe .buit-linia { display: inline-block; width: 100%; min-height: 6mm; }
+.full-mandat h1 { font-size: 18pt; }
+
+/* 2.3: famílies, inscripcions, quant a */
+body.mode-sol #nav, body.mode-sol #equip-actiu { display: none !important; }
+.ev-fam { padding: 12px 14px; margin-bottom: 10px; }
+.ev-fam .fila { align-items: center; gap: 12px; flex-wrap: nowrap; }
+.ev-fam .cos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ev-fam.no-conv { opacity: .72; }
+.ev-fam .resposta { margin-top: 10px; }
+.ev-fam .resposta .b { flex: 1; justify-content: center; }
+.enllac-fam { width: 100%; font-size: 13px; word-break: break-all; resize: vertical; }
+.accessos .item { padding: 8px 10px; }
+.ins-rebuda .cos { display: flex; flex-direction: column; gap: 2px; }
+.quant-cap { display: flex; gap: 12px; align-items: center; }
+.quant-cap img { width: 44px; height: 44px; flex: none; }
+.check-fila .xip, .item .cos .xip { margin-left: 4px; }
+#v-inscripcio .targeta { margin-bottom: 10px; }
+#v-inscripcio .check-fila { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+#v-inscripcio .check-fila input { flex: none; margin-top: 3px; width: 20px; height: 20px; }
+#v-inscripcio .targeta > small { display: block; }
+
+/* 2.4: club de la FCF, classificació, comunicats, cotxes, panell i temporada nova */
+.passos-fcf { margin: 8px 0 12px; padding-left: 20px; color: var(--gris); font-size: 14px; line-height: 1.45; }
+.passos-fcf li { margin-bottom: 4px; }
+.fcf-cerca { align-items: flex-end; gap: 8px; flex-wrap: nowrap; }
+.fcf-cerca .camp { flex: 1; margin: 0; }
+.fcf-recull .item { padding: 8px 10px; gap: 10px; }
+.fcf-recull .cos { display: flex; flex-direction: column; gap: 2px; }
+.fcf-equip { margin-top: 14px; }
+.fcf-equip .item { padding: 7px 10px; }
+.kits { display: flex; gap: 14px; margin: 4px 0 8px; }
+.kit-c { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+svg.kit { width: 40px; height: 48px; }
+table.classif, table.panell { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+table.classif th, table.panell th { color: var(--gris2); font-weight: 600; font-size: 12px; text-align: center; padding: 6px 4px; border-bottom: 1px solid var(--linia); }
+table.classif td, table.panell td { text-align: center; padding: 7px 4px; border-bottom: 1px solid var(--linia); }
+table.classif .nom, table.panell .nom { text-align: left; }
+table.classif tr.nostre td { color: var(--taronja); font-weight: 700; }
+.taula-panell { overflow-x: auto; margin: 12px 0 6px; }
+table.panell tr.clic { cursor: pointer; }
+table.panell td.poc { color: var(--vermell); font-weight: 600; }
+table.panell td.pendent { color: var(--taronja); }
+.classif-curta { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 4px; }
+.classif-curta .cos { flex: 1; display: flex; flex-direction: column; }
+.comunicat { padding: 12px 14px; margin-bottom: 10px; border-left: 3px solid var(--taronja); }
+.comunicat.llegit { border-left-color: var(--linia); }
+.text-comunicat { white-space: pre-wrap; margin: 8px 0; line-height: 1.45; }
+.fill-nom { font-size: 12px; color: var(--taronja); font-weight: 600; }
+.cotxe-fam { justify-content: space-between; align-items: center; margin-top: 8px; }
+.cotxes { padding: 10px 12px; margin-top: 12px; }
+.targeta.fills .item { padding: 8px 10px; }
+.temporada-fila { gap: 10px; flex-wrap: wrap; }
+.temporada-fila select { max-width: 55%; }
+.directiva { margin-top: 10px; }
+.directiva summary, .com-llegits summary { cursor: pointer; color: var(--gris); font-size: 14px; padding: 6px 0; }
+.directiva .item { padding: 6px 10px; }
+.alertes { padding: 10px 12px; }
+.alertes .avis-club { margin: 4px 0; }
+/* 2.5: autoritzacions signades, informe a la família, voluntaris, acta, comptes, campus */
+.firma-caixa { margin-top: 4px; }
+canvas.firma { display: block; width: 100%; max-width: 520px; aspect-ratio: 600 / 220; background: var(--crema); border-radius: 10px; touch-action: none; cursor: crosshair; }
+img.firma-mini { height: 30px; width: auto; background: var(--crema); border-radius: 6px; padding: 1px 4px; flex: none; }
+.comunicat.autoritzacio { border-left-color: var(--blau); }
+.comunicat.autoritzacio.llegit { border-left-color: var(--linia); }
+.informe-fam { padding: 12px 14px; margin-bottom: 10px; }
+.informe-fam summary { cursor: pointer; }
+table.taula-informe { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 14px; }
+table.taula-informe th { text-align: left; color: var(--gris); font-weight: 600; width: 34%; padding: 6px 8px 6px 0; vertical-align: top; border-top: 1px solid var(--linia); }
+table.taula-informe td { padding: 6px 0; border-top: 1px solid var(--linia); }
+.aval-fam { margin-top: 10px; }
+.voluntaris { margin-top: 14px; }
+.voluntaris .item { padding: 7px 10px; }
+.cat-compte { padding: 7px 0; }
+.cat-compte + .cat-compte { border-top: 1px solid var(--linia); }
+.barra-compte { position: relative; height: 8px; border-radius: 4px; background: var(--fons3); margin-top: 6px; }
+.barra-compte i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--verd); }
+.barra-compte i.despesa { background: var(--taronja2); }
+.barra-compte u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--crema); text-decoration: none; }
+.ingres-t { color: var(--verd); font-variant-numeric: tabular-nums; }
+.despesa-t { color: var(--taronja); font-variant-numeric: tabular-nums; }
+.pressu-fila { align-items: center; gap: 10px; padding: 4px 0; }
+.opcions-camp { display: flex; flex-direction: column; gap: 8px; margin: 6px 0; }
+.opcio-fila { gap: 8px; align-items: center; }
+.opcio-fila input:first-child { flex: 1; min-width: 0; }
+.num-ins { color: var(--gris2); font-size: 13px; min-width: 22px; text-align: right; }
+.pagat-ins { padding: 0 !important; gap: 4px !important; align-items: center !important; }
+.item.gris { opacity: .55; }
+/* fulls impresos: autoritzacions i acta */
+.full-informe .fi-text { white-space: pre-wrap; font-size: 11pt; line-height: 1.45; margin: 0 0 6mm; }
+.full-informe table.fi-taula { font-size: 10pt; margin-bottom: 4mm; }
+.full-informe table.fi-taula th { width: auto; padding: 2mm 2mm 2mm 0; border-top: 0; border-bottom: 1px solid #999; font-size: 9pt; }
+.full-informe table.fi-taula td { padding: 1.6mm 2mm 1.6mm 0; border-top: 0; border-bottom: 1px solid #ddd; vertical-align: middle; }
+.full-informe td.fi-firma img { height: 12mm; width: auto; }
+.full-informe .fi-legal { font-size: 8.5pt; color: #555; margin-top: 6mm; }
+.full-acta h1 { font-size: 20pt; }
+.full-acta h2 { font-size: 12pt; margin: 5mm 0 1mm; color: #000; }
+.full-acta table.fi-acta td { height: 6mm; }
+.full-acta .fi-num { text-align: center; width: 12mm; }
+.fi-marcador { display: flex; align-items: center; justify-content: center; gap: 4mm; font: 600 14pt system-ui, sans-serif; margin: 2mm 0 3mm; clear: both; }
+.fi-marcador b { display: inline-block; min-width: 14mm; height: 12mm; line-height: 12mm; text-align: center; border: 1.5px solid #000; border-radius: 2mm; font-size: 18pt; }
+.fi-marcador span { flex: 1; text-align: center; }
+.fi-tecnics { font-size: 9.5pt; margin: 1mm 0 0; }
+.fi-obs { margin-top: 5mm; font-size: 10pt; }
+.fi-caixa { height: 22mm; border: 1px solid #999; border-radius: 2mm; margin-top: 1mm; }
+.fi-signes { display: flex; gap: 8mm; margin-top: 8mm; font-size: 9.5pt; text-align: center; }
+.fi-signes > div { flex: 1; }
+.fi-ratlla { height: 14mm; border-bottom: 1px solid #000; margin-bottom: 1mm; }
+
+/* 2.6: què cal fer, calendaris de tot el club, enllaços amb WhatsApp */
+.per-fer { border-left: 3px solid #FFA82E; }
+.per-fer .item.clic { cursor: pointer; }
+.per-fer .item.clic:hover { background: #31405A; }
+.ics-equips .item, .enllacos-wa .item { gap: 8px; flex-wrap: wrap; }
+.ics-equips select { max-width: 55%; }
+.enllacos-wa { max-height: 50vh; overflow: auto; }
+
+/* ================================================================== 2.7: estil nou (més clar i més viu) i menú a l'esquerra
+   Només Futbol: app.css és comú amb Pàdel. Pissarra més clara (mai negre), crema i taronja de sempre. */
+:root {
+  --fons: #2B3B53; --fons2: #34475F; --fons3: #405670; --vora: #52698A; --camp: #2E4058; --linia: rgba(214, 206, 190, .14);
+  --gris: #C7C0B3; --gris2: #9EAABB; --r: 14px;
+  --ombra: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 18px -8px rgba(12, 20, 34, .45);
+}
+body { background: radial-gradient(1200px 600px at 85% -10%, rgba(255, 168, 46, .08), transparent 60%), linear-gradient(180deg, #354A68, #27374F) fixed var(--fons); }
+h2 { font-size: 1.06rem; letter-spacing: .01em; }
+.targeta, .llista { border: 1px solid rgba(255, 255, 255, .04); }
+.targeta { background: linear-gradient(180deg, #384C66, var(--fons2)); }
+.item { transition: background .15s; }
+.item.clic:hover { background: rgba(255, 255, 255, .05); }
+.b { border-radius: 12px; transition: transform .12s, filter .15s, box-shadow .15s; box-shadow: 0 4px 14px -6px rgba(242, 101, 15, .55); }
+.b:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.b:active { transform: translateY(0) scale(.98); }
+.b.sec { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 8px -4px rgba(12, 20, 34, .5); }
+.b.sec:hover { background: #4A6180; }
+.segments { border-radius: 12px; }
+.segments button { border-radius: 9px; transition: background .15s, color .15s; }
+.segments button:hover:not(.on) { color: var(--crema); }
+.segments button.on { background: linear-gradient(180deg, #4E6585, var(--fons3)); }
+input, select, textarea { border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
+input:focus, select:focus, textarea:focus { border-color: color-mix(in srgb, var(--taronja) 60%, transparent); box-shadow: 0 0 0 3px rgba(255, 168, 46, .15); outline: none; }
+.vista.entra { animation: vista-entra .22s ease-out; }
+@keyframes vista-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vista.entra { animation: none; } .b, .b:hover { transition: none; transform: none; } }
+.nav-marca { display: none; }
+.tria-pos { flex-wrap: wrap; }
+.cataleg { max-height: 52vh; overflow: auto; margin: 10px 0 6px; }
+.ex-cat { align-items: flex-start; cursor: pointer; }
+.ex-cat input { width: auto; margin-top: 4px; }
+.ex-cat.ja { opacity: .6; }
+.seg-cat { flex-wrap: wrap; }
+.seg-cat button { flex: none; }
+
+/* ordinador i tauleta: el menú a l'esquerra, de dalt a baix */
+@media (min-width: 721px) {
+  body { padding-left: 228px; }
+  body.mode-sol { padding-left: 0; }
+  .pestanyes { position: fixed; top: 0; left: 0; bottom: 0; width: 228px; max-width: none; margin: 0; z-index: 30; overflow-y: auto;
+    flex-direction: column; align-items: stretch; gap: 4px; padding: calc(18px + var(--sup)) 12px 18px; border-bottom: 0;
+    border-right: 1px solid var(--linia); background: linear-gradient(180deg, #33476280, #25354B80), linear-gradient(180deg, #324560, #25354B); }
+  .pestanyes button { border: 0; border-radius: 12px; padding: 11px 14px; gap: 12px; font-size: .98rem; color: var(--gris); transition: background .15s, color .15s; }
+  .pestanyes button .ic { width: 20px; height: 20px; }
+  .pestanyes button:hover { background: rgba(255, 255, 255, .06); color: var(--crema); }
+  .pestanyes button.on { color: var(--crema); background: linear-gradient(90deg, rgba(255, 168, 46, .24), rgba(255, 168, 46, .05)); box-shadow: inset 3px 0 0 var(--taronja); }
+  .nav-marca { display: flex; align-items: center; gap: 10px; padding: 2px 8px 22px; }
+  .nav-marca img { height: 36px; width: auto; }
+  .nav-marca span { display: flex; flex-direction: column; line-height: 1.05; }
+  .nav-marca b { font-size: 1.02rem; font-style: italic; letter-spacing: .02em; color: var(--crema); }
+  .nav-marca i { font-style: normal; font-size: .66rem; letter-spacing: .38em; color: var(--taronja); font-weight: 700; margin-top: 3px; }
+  .cap .cap-simbol, .cap .cap-rotul { display: none; }
+  .cap { justify-content: flex-end; }
+  .cap-equip { margin-right: auto; }
+}
+@media (min-width: 900px) { .pestanyes { max-width: none; } }
+@media print { body { padding-left: 0 !important; } .pestanyes { display: none !important; } }
+
+/* 2.7: marcador en directe, protecció i loteria */
+.directe-fam { background: color-mix(in srgb, var(--vermell) 20%, transparent); color: #ffb3b5; gap: 6px; }
+.punt-viu { width: 8px; height: 8px; border-radius: 50%; background: #ff5a5f; display: inline-block; animation: punt-viu 1.2s ease-in-out infinite; }
+@keyframes punt-viu { 50% { opacity: .25; } }
+.xips-lop { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 55%; }
+.delegat-fam { box-shadow: var(--ombra), inset 3px 0 0 var(--blau); }
+.delegat-fam a { color: var(--blau); }
+.fi-taula { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 4mm 0; }
+.fi-taula th, .fi-taula td { border: 1px solid #bbb; padding: 1.5mm 2mm; text-align: center; }
+.fi-taula th:first-child, .fi-taula td:first-child { text-align: left; }
+
+/* 2.7.1: gols i targetes a mà */
+.fila-gols { flex-wrap: wrap; row-gap: 6px; }
+.gols-tg { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.compta-gols { display: inline-flex; align-items: center; gap: 6px; }
+.compta-gols .b { min-width: 34px; padding: 4px 0; justify-content: center; }
+.compta-gols .num-gols { min-width: 22px; text-align: center; font-size: 1.05em; }
+.tg-boto { position: relative; background: none; border: 1px solid var(--linia, #41506A); border-radius: 8px; padding: 6px 9px; cursor: pointer; opacity: .45; }
+.tg-boto[data-n="1"], .tg-boto[data-n="2"] { opacity: 1; border-color: currentColor; }
+.tg-boto[data-n="2"]::after { content: "×2"; position: absolute; top: -7px; right: -7px; font-size: 10px; font-weight: 700; background: var(--fons3, #405670); border-radius: 6px; padding: 0 3px; }
+
+/* ================================================================== 2.8: estructura per seccions
+   Menú agrupat (Inici · Equip · Club · Gestió · Ajustos), la mateixa capçalera a totes les pàgines i un sol botó principal. */
+@media (min-width: 900px) { .cap, main { max-width: 1120px; } }
+h2 { font-size: 1.12rem; }
+.xifres { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.xifra small { white-space: normal; overflow: visible; }
+.xifra.clic { cursor: pointer; transition: background .15s; }
+.xifra.clic:hover { background: rgba(255, 255, 255, .05); }
+.xip.groc { background: color-mix(in srgb, #F5C542 18%, transparent); color: #F5C542; }
+
+/* capçalera de pàgina */
+.pag-cap { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin: 10px 0 22px; }
+.pag-tit { min-width: 0; flex: 1 1 320px; }
+.pag-context { margin: 0 0 4px; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--taronja); }
+.pag-cap h1 { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.15; color: var(--crema); letter-spacing: -.01em; }
+.pag-desc { margin: 6px 0 0; color: var(--gris); font-size: .93rem; max-width: 70ch; }
+.pag-accions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pag-cap + h2, .pag-cap + div > h2:first-child, .seg-pag + #club-cos > h2:first-child { margin-top: 4px; }
+.seg-pag { margin: -6px 0 20px; max-width: 560px; }
+.bloc-cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.bloc-cap h2 { margin: 0; }
+.bloc-cap select { width: auto; max-width: 55%; padding: 6px 10px; font-size: .88rem; }
+
+/* menú «Més» */
+.mes-caixa { position: relative; }
+.mes-b .ic { width: 16px; height: 16px; }
+.menu-mes { position: absolute; left: 0; top: calc(100% + 6px); z-index: 40; min-width: 250px; display: flex; flex-direction: column; padding: 6px; border-radius: 12px;
+  background: #3A4F6B; box-shadow: 0 16px 40px -10px rgba(10, 16, 26, .6), inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.menu-mes[hidden] { display: none; }
+.menu-mes > button, .menu-mes > label { display: flex; align-items: center; gap: 10px; background: none; border: 0; color: var(--crema); font: inherit; font-size: .93rem;
+  font-weight: 600; padding: 9px 12px; border-radius: 8px; text-align: left; cursor: pointer; white-space: nowrap; }
+.menu-mes > button:hover, .menu-mes > label:hover { background: rgba(255, 255, 255, .08); }
+.menu-mes .ic { width: 18px; height: 18px; color: var(--gris2); flex: none; }
+
+/* inici */
+.inici-cap { align-items: center; flex-wrap: nowrap; }
+.escut-mig { width: 64px; height: 64px; border-radius: 16px; background: var(--fons3); display: grid; place-items: center; flex: none; overflow: hidden; box-shadow: var(--ombra); }
+.escut-mig.clic { cursor: pointer; }
+.escut-mig img { width: 100%; height: 100%; object-fit: contain; }
+.escut-mig .ic { width: 30px; height: 30px; color: var(--gris2); }
+.inici-cap .pag-tit { flex: 1 1 auto; }
+.xifres-inici { margin-bottom: 20px; }
+.inici-cols { display: grid; gap: 20px; }
+.inici-cols .targeta { margin: 0; }
+@media (min-width: 1100px) { .inici-cols { grid-template-columns: 1.15fr 1fr; align-items: start; } }
+.comenca-fcf { display: flex; gap: 14px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px; box-shadow: var(--ombra), inset 3px 0 0 var(--taronja); }
+.comenca-fcf .cos { flex: 1 1 320px; }
+.comenca-fcf h3 { margin: 0 0 4px; }
+.comenca-fcf .ajuda, .comenca-fcf .botons { margin: 0; }
+
+/* equips */
+.equip-fila { gap: 12px; }
+.equip-xips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 50%; }
+
+/* ajustos */
+.com-funciona { margin-top: 12px; }
+.com-funciona summary { cursor: pointer; font-weight: 700; color: var(--crema); }
+.com-funciona[open] summary { margin-bottom: 8px; }
+.perill-titol { color: #ff9a9d; }
+.zona-perill { box-shadow: var(--ombra), inset 0 0 0 1px rgba(229, 72, 77, .3); }
+
+/* menú: grups, equip triat i Ajustos a baix */
+.nav-grup { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gris2); padding: 16px 12px 6px; }
+@media (min-width: 721px) {
+  #equip-actiu { display: none !important; }
+  .pestanyes { gap: 2px; }
+  .pestanyes button { padding: 9px 12px; font-size: .95rem; }
+  .pestanyes .nav-equip { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 9px 10px; background: rgba(255, 255, 255, .05);
+    border-radius: 10px; box-shadow: inset 0 0 0 1px var(--linia); color: var(--crema); font-weight: 700; text-align: left; }
+  .nav-equip img, .nav-equip > .ic:first-child { width: 22px; height: 22px; object-fit: contain; flex: none; }
+  .nav-equip span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-espai { flex: 1; min-height: 14px; }
+  #nav-mes { display: none; }
+}
+/* mòbil: a baix Inici, Partit, Calendari, Plantilla i «Més», que obre tot el menú */
+@media (max-width: 720px) {
+  .pag-cap h1 { font-size: 1.35rem; }
+  .pag-cap { margin-top: 4px; }
+  .pag-accions { width: 100%; }
+  .pag-accions > .b { flex: 1 1 auto; }
+  .seg-pag { max-width: none; }
+  .inici-cap .escut-mig { width: 52px; height: 52px; }
+  #nav > :not(.mob) { display: none; }
+  body.nav-obert::before { content: ''; position: fixed; inset: 0; z-index: 45; background: rgba(15, 22, 34, .55); }
+  body.nav-obert #nav { z-index: 50; top: auto; max-height: 86vh; overflow-y: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    padding: 10px 8px calc(10px + var(--inf)); border-radius: 18px 18px 0 0; background: var(--fons2); box-shadow: 0 -20px 60px rgba(10, 16, 26, .5); }
+  body.nav-obert #nav > button { display: flex; padding: 8px 2px; }
+  body.nav-obert #nav > .nav-grup { display: block; grid-column: 1 / -1; padding: 10px 8px 2px; }
+  body.nav-obert #nav > .nav-equip { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; gap: 8px; font-size: .95rem; color: var(--crema);
+    padding: 10px 12px; background: rgba(255, 255, 255, .05); border-radius: 10px; }
+  .nav-equip img, .nav-equip > .ic:first-child { width: 22px; height: 22px; object-fit: contain; }
+  body.nav-obert #nav > .nav-marca, body.nav-obert #nav > .nav-espai { display: none; }
+}
+@media print { .pag-accions, .seg-pag { display: none !important; } }
+
+/* 2.8.1: seccions del menú ben separades, amb el títol en taronja */
+.nav-grup { font-size: .8rem; font-weight: 800; letter-spacing: .09em; color: var(--taronja); padding: 14px 12px 8px; margin-top: 12px;
+  border-top: 1px solid rgba(214, 206, 190, .16); }
+@media (max-width: 720px) {
+  body.nav-obert #nav > .nav-grup { margin-top: 8px; padding: 12px 8px 6px; }
+  body.nav-obert #nav > .nav-grup:first-of-type { margin-top: 2px; }
+}
+
+/* 2.9: amonestacions */
+.amonestacions { margin-top: 18px; }
+.amonestacions .bloc-cap { margin-bottom: 8px; }
+.amon-xips { display: flex; align-items: center; gap: 8px; flex: none; }
+.amon-n { display: inline-flex; align-items: center; gap: 3px; font-size: .88rem; font-weight: 700; color: var(--crema); font-variant-numeric: tabular-nums; }
+
+/* 2.10: classificació */
+#v-classificacio .bloc { margin-bottom: 22px; }
+#v-classificacio table.classif tr.nostre td { background: rgba(255, 168, 46, .08); }
+.ratxa { display: inline-flex; gap: 5px; }
+.ratxa i { font-style: normal; width: 26px; height: 26px; border-radius: 7px; display: inline-grid; place-items: center; font-size: .8rem; font-weight: 800; }
+.ratxa .r-G { background: color-mix(in srgb, var(--verd) 22%, transparent); color: var(--verd); }
+.ratxa .r-E { background: var(--fons3, #31405A); color: var(--gris); }
+.ratxa .r-P { background: color-mix(in srgb, var(--vermell) 22%, transparent); color: #ff9a9d; }
+.avis-acta { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: var(--r); background: rgba(255, 168, 46, .1); border: 1px solid rgba(255, 168, 46, .35); }
+.avis-acta > span:nth-child(2) { flex: 1; }
+.avis-acta svg { color: var(--taronja); flex: none; }
+
+/* 2.11: estadístiques */
+.est-rang { margin-bottom: 14px; }
+.podis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.podi { padding: 12px 14px; margin: 0; }
+.podi h3 { margin: 0 0 8px; font-size: .9rem; color: var(--taronja); text-transform: uppercase; letter-spacing: .05em; }
+.podi ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.podi li { display: list-item; }
+.podi li span { display: inline-block; max-width: calc(100% - 50px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.podi li b { float: right; font-variant-numeric: tabular-nums; }
+.podi li:first-child { font-weight: 700; }
+.taula-est-caixa { overflow-x: auto; border-radius: var(--r); background: var(--fons2); box-shadow: var(--ombra); margin: 6px 0 8px; }
+table.taula-est { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+table.taula-est th { color: var(--gris2); font-weight: 600; font-size: 12px; padding: 10px 8px; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--linia); user-select: none; }
+table.taula-est th.on, table.taula-est td.on { color: var(--taronja); }
+table.taula-est td.on { font-weight: 700; }
+table.taula-est td { text-align: center; padding: 9px 8px; border-bottom: 1px solid var(--linia); }
+table.taula-est tbody tr:hover { background: rgba(255, 255, 255, .04); }
+table.taula-est .nom { text-align: left; white-space: nowrap; position: sticky; left: 0; background: var(--fons2); }
+table.taula-est .dors { display: inline-block; min-width: 22px; color: var(--gris2); font-size: 12px; }
+@media (max-width: 600px) {
+  .est-rang { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .est-rang button { white-space: normal; line-height: 1.2; padding: 8px 4px; font-size: .82rem; }
+  .podis { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .podi { padding: 10px 10px; }
+  .podi h3 { font-size: .74rem; }
+  .podi li { font-size: .86rem; }
+}
+
+/* 2.13: app Entrenador */
+html[data-mode="entrenador"] .nomes-club { display: none !important; }
+.vincula { max-width: 460px; margin: 6vh auto 40px; padding: 0 18px; text-align: center; }
+.vincula-logo { width: 96px; height: auto; margin-bottom: 6px; }
+.vincula h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 2rem; margin: 0 0 8px; color: var(--crema); letter-spacing: .02em; }
+.vincula-botons { display: flex; flex-direction: column; gap: 10px; margin: 22px 0; }
+.vincula-botons .b { justify-content: center; }
+.vincula-passos { text-align: left; margin: 0 0 18px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.qr-video { width: 100%; max-height: 60vh; border-radius: var(--r); background: #27354A; object-fit: cover; }
+.qr-caixa { background: #F6EFE2; border-radius: var(--r); padding: 10px; width: min(260px, 70vw); margin: 10px auto; }
+.qr-caixa svg { display: block; width: 100%; height: auto; }
+.pin-capa { position: fixed; inset: 0; z-index: 200; background: linear-gradient(#24344A, #1A2533); display: grid; place-items: center; }
+.pin-caixa { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px; }
+.pin-caixa img { width: 72px; }
+.pin-camp { font-size: 1.6rem; text-align: center; letter-spacing: .4em; width: 200px; }
+.aliena-marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 14px 0; font-weight: 700; }
+.aliena-marcador span:first-child { text-align: right; }
+.aliena-marcador b { font-size: 2rem; color: var(--taronja); font-variant-numeric: tabular-nums; }
+.jornada { margin-bottom: 14px; }
+.jornada-fila .xip { flex: none; }
+.xip.viu { animation: batec 1.6s ease-in-out infinite; }
+@keyframes batec { 50% { opacity: .55; } }
+.vincula a { color: var(--taronja); }
+/* 2.14: què veuen els entrenadors */
+.bloc-privats .check-fila { align-items: flex-start; gap: 12px; margin-top: 6px; }
+.bloc-privats .check-fila .cos b, .bloc-privats .check-fila .cos small { display: block; }
+.bloc-privats .check-fila .cos small { margin-top: 2px; line-height: 1.4; }
+.bloc-privats .ajuda svg { width: 16px; height: 16px; vertical-align: -2px; margin-right: 6px; }
+/* 2.14.1: guies en PDF */
+.guies { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linia, #41506A); }
+.guies > b { display: block; margin-bottom: 8px; }
+.vincula .botons.centrat { justify-content: center; margin-top: 10px; }
+.bloc-privats .botons { margin: 4px 0 12px; }
+
+/* 2.15: enllaç «Com arribar-hi» (partits fora de casa) */
+.mapa-fam { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; color: var(--taronja, #FFA82E); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.mapa-fam .ic { width: 16px; height: 16px; }
+/* 2.15: espai al servidor del club */
+.espai-servidor { margin: 10px 0 12px; }
+.barra-espai { height: 8px; border-radius: 4px; background: #31405A; overflow: hidden; margin: 6px 0 5px; }
+.barra-espai i { display: block; height: 100%; background: #6FBF73; border-radius: 4px; }
+.barra-espai.mig i { background: #FFA82E; }
+.barra-espai.ple i { background: #E5533D; }
+
+/* 2.15.1: el text de «Comparteix» a l'ordinador */
+.text-comparteix { font-size: 14px; line-height: 1.45; max-height: 50vh; }
+
+/* 2.16.0: avisos de privacitat */
+.privacitat h4 { margin: 14px 0 4px; font-size: 15px; color: var(--crema, #F6EFE2); }
+.privacitat p, .privacitat li { margin: 0 0 8px; line-height: 1.5; font-size: 14px; }
+.privacitat ul { margin: 0 0 8px; padding-left: 20px; }
+.privat .enllac { display: inline; padding: 0; }

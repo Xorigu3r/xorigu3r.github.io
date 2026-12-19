@@ -1,0 +1,9 @@
+.claude/
+proves/malmesos/
+proves/formats/
+__pycache__/
+dist/
+empaquetar/escriptori/www/
+empaquetar/escriptori/node_modules/
+empaquetar/escriptori/icona.*
+empaquetar/android/

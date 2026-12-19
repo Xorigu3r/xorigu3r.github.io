@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-buida-temporal"
+description = "Enables the buida_temporal command without any pre-configured scope."
+commands.allow = ["buida_temporal"]
+
+[[permission]]
+identifier = "deny-buida-temporal"
+description = "Denies the buida_temporal command without any pre-configured scope."
+commands.deny = ["buida_temporal"]

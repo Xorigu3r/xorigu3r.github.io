@@ -1,0 +1,15 @@
+{
+  "name": "Xoriguer Gimnàs",
+  "short_name": "Gimnàs",
+  "description": "Entrenador a casa: escalfament, força amb cinta elàstica i recuperació, amb una figura en 3D que fa cada exercici.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1E2A3B",
+  "theme_color": "#1E2A3B",
+  "lang": "ca",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "app": "padel",
+  "nom": "Xoriguer Pàdel",
+  "titol": "Xoriguer Pàdel",
+  "exe": "XoriguerPadel",
+  "identificador": "cat.xoriguer.padel",
+  "versio": "1.5.0",
+  "electron": "xoriguer-padel",
+  "electron_pkg": "../escriptori/package.json",
+  "origen_electron": "app://padel",
+  "www": "../escriptori/www",
+  "icona": "../escriptori/icona.ico",
+  "icona_png": "../escriptori/icona.png",
+  "mida": [
+    1280,
+    860,
+    380,
+    560
+  ],
+  "f11": true,
+  "sortida": "../../dist/XoriguerPadel-Instalador.exe"
+}

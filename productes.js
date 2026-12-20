@@ -566,6 +566,17 @@ window.PRODUCTES = [
     },
   },
   {
+    id: "textos", cat: "utils", nom: "Xoriguer Textos", icona: "img/textos.png",
+    versio: "textos/versio.json",   // instal·lador de Windows (Tauri) + APK d'Android + web (20/12/2026)
+    web: "https://xoriguer.dev/xoriguer-textos/",
+    desc: {
+      ca: "Processador de textos gratis i sense anuncis. Obre i desa documents de Word (.docx, .dotx, .docm), LibreOffice (.odt), RTF, Markdown i text, i conserva títols, llistes, taules, imatges, capçaleres i notes. Negreta, colors, lletres, alineació, enllaços, símbols i salts de pàgina; cerca i substitueix, recompte de paraules, zoom i mode fosc. Si l'app es tanca de cop, recupera el document. Imprimeix o desa en PDF. Sense comptes: els documents es queden al teu aparell.",
+      es: "Procesador de textos gratis y sin anuncios. Abre y guarda documentos de Word (.docx, .dotx, .docm), LibreOffice (.odt), RTF, Markdown y texto, y conserva títulos, listas, tablas, imágenes, encabezados y notas. Negrita, colores, fuentes, alineación, enlaces, símbolos y saltos de página; buscar y reemplazar, recuento de palabras, zoom y modo oscuro. Si la app se cierra de golpe, recupera el documento. Imprime o guarda en PDF. Sin cuentas: los documentos se quedan en tu aparato.",
+      fr: "Traitement de texte gratuit et sans publicité. Il ouvre et enregistre les documents Word (.docx, .dotx, .docm), LibreOffice (.odt), RTF, Markdown et texte, en gardant titres, listes, tableaux, images, en-têtes et notes. Gras, couleurs, polices, alignement, liens, symboles et sauts de page ; rechercher et remplacer, nombre de mots, zoom et mode sombre. Si l'appli se ferme brusquement, il récupère le document. Impression ou enregistrement en PDF. Sans compte : vos documents restent sur votre appareil.",
+      en: "A free, ad-free word processor. It opens and saves Word (.docx, .dotx, .docm), LibreOffice (.odt), RTF, Markdown and text documents, keeping headings, lists, tables, images, headers and notes. Bold, colours, fonts, alignment, links, symbols and page breaks; find and replace, word count, zoom and dark mode. If the app closes suddenly, it recovers your document. Print or save to PDF. No accounts: your documents stay on your device.",
+    },
+  },
+  {
     id: "cercador", cat: "utils", nom: "Xoriguer Cercador", icona: "img/cercador.png",
     versio: "cercador/versio.json",   // .exe portable (xoriguer.dev); codi: https://github.com/Xorigu3r/xoriguer-cercador
     desc: {

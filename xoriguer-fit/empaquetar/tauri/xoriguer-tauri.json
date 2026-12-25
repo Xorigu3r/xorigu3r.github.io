@@ -1,0 +1,42 @@
+{
+  "app": "fit",
+  "nom": "Xoriguer FIT",
+  "titol": "Xoriguer FIT",
+  "exe": "XoriguerFIT",
+  "identificador": "cat.xoriguer.fit",
+  "versio": "1.3.1",
+  "electron": "xoriguer-fit",
+  "electron_pkg": "../escriptori/package.json",
+  "origen_electron": "app://fit",
+  "www": "../escriptori/www",
+  "icona": "../escriptori/icona.ico",
+  "icona_png": "../escriptori/icona.png",
+  "mida": [
+    1280,
+    900,
+    380,
+    560
+  ],
+  "fitxers": [
+    "fit",
+    "gpx",
+    "tcx",
+    "pwx",
+    "kml",
+    "kmz",
+    "csv",
+    "txt",
+    "hrm",
+    "gz",
+    "zip"
+  ],
+  "obre_fitxer": "XFIT_obre",
+  "associacions": [
+    {
+      "ext": "fit",
+      "nom": "Fitxer FIT",
+      "descripcio": "Activitat FIT (Garmin, Wahoo, Karoo...)"
+    }
+  ],
+  "sortida": "../../dist/XoriguerFIT-Instalador.exe"
+}

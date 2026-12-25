@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desa-temporal"
+description = "Enables the desa_temporal command without any pre-configured scope."
+commands.allow = ["desa_temporal"]
+
+[[permission]]
+identifier = "deny-desa-temporal"
+description = "Denies the desa_temporal command without any pre-configured scope."
+commands.deny = ["desa_temporal"]

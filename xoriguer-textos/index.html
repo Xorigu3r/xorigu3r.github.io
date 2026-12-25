@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://xoriguer.dev https://xorigu3r.github.io ipc: http://ipc.localhost; font-src 'self' data:">
+<script src="/xoriguer-marc.js"></script>
+<meta name="theme-color" content="#1E2A3B">
+<title>Xoriguer Textos</title>
+<link rel="icon" href="icons/favicon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="barra">
+  <button class="b-fitxer" id="bFitxer" data-t="Fitxer">Fitxer</button>
+  <nav class="pestanyes" role="tablist">
+    <button role="tab" data-pest="inici" class="actiu" data-t="Inici">Inici</button>
+    <button role="tab" data-pest="insereix" data-t="Insereix">Insereix</button>
+    <button role="tab" data-pest="disposicio" data-t="Disposició">Disposició</button>
+    <button role="tab" data-pest="referencies" data-t="Referències">Referències</button>
+    <button role="tab" data-pest="revisa" data-t="Revisa">Revisa</button>
+    <button role="tab" data-pest="taula" id="pestTaula" hidden data-t="Taula">Taula</button>
+    <button role="tab" data-pest="visualitza" data-t="Visualitza">Visualitza</button>
+    <button role="tab" data-pest="quanta" data-t="Quant a">Quant a</button>
+  </nav>
+  <div class="titol-doc"><span id="nomDoc">Document</span><span id="estatDesat" class="estat-desat"></span></div>
+  <button class="ic" id="bDesaRapid" data-t-title="Desa (Ctrl+S)"></button>
+  <button class="ic" id="bCercaBarra" data-t-title="Cerca i substitueix (Ctrl+F)"></button>
+</header>
+
+<div class="cinta" id="cinta">
+  <section data-cinta="inici">
+    <div class="grup">
+      <button class="ic" data-ord="desfes" data-t-title="Desfés (Ctrl+Z)"></button>
+      <button class="ic" data-ord="refes" data-t-title="Refés (Ctrl+Y)"></button>
+      <button class="ic" data-ord="pinzell" data-t-title="Copia el format (doble clic: fix)"></button>
+    </div>
+    <div class="grup">
+      <select id="selEstil" data-t-title="Estil">
+        <option value="p" data-t="Normal">Normal</option>
+        <option value="1" data-t="Títol 1">Títol 1</option>
+        <option value="2" data-t="Títol 2">Títol 2</option>
+        <option value="3" data-t="Títol 3">Títol 3</option>
+        <option value="4" data-t="Títol 4">Títol 4</option>
+        <option value="5" data-t="Títol 5">Títol 5</option>
+        <option value="6" data-t="Títol 6">Títol 6</option>
+        <option value="cita" data-t="Cita">Cita</option>
+        <option value="codi" data-t="Codi">Codi</option>
+      </select>
+      <input id="selFont" list="llistaFonts" class="font" data-t-title="Tipus de lletra" autocomplete="off" spellcheck="false">
+      <datalist id="llistaFonts"></datalist>
+      <input id="selMida" list="llistaMides" class="mida" data-t-title="Mida de la lletra" inputmode="decimal" autocomplete="off">
+      <datalist id="llistaMides"></datalist>
+    </div>
+    <div class="grup">
+      <button class="ic tx" data-ord="negreta" data-t-title="Negreta (Ctrl+B)"><b>N</b></button>
+      <button class="ic tx" data-ord="cursiva" data-t-title="Cursiva (Ctrl+I)"><i>C</i></button>
+      <button class="ic tx" data-ord="subratllat" data-t-title="Subratllat (Ctrl+U)"><u>S</u></button>
+      <button class="ic tx" data-ord="ratllat" data-t-title="Ratllat"><s>abc</s></button>
+      <button class="ic tx" data-ord="superindex" data-t-title="Superíndex">x²</button>
+      <button class="ic tx" data-ord="subindex" data-t-title="Subíndex">x₂</button>
+      <label class="ic color" data-t-title="Color del text"><span class="tx-a">A</span><i id="mostraColor"></i><input type="color" id="colText" value="#C00000"></label>
+      <label class="ic color" data-t-title="Color de ressaltat"><span class="tx-a ress">ab</span><i id="mostraRess"></i><input type="color" id="colRess" value="#FFFF00"></label>
+      <button class="ic tx" data-ord="majuscules" data-t-title="Canvia majúscules i minúscules (Maj+F3)">Aa</button>
+      <button class="ic" data-ord="netejaFormat" data-t-title="Esborra el format"></button>
+    </div>
+    <div class="grup">
+      <button class="ic" data-ord="pics" data-t-title="Llista amb pics"></button>
+      <button class="ic" data-ord="numeros" data-t-title="Llista numerada"></button>
+      <button class="ic" data-ord="redueix" data-t-title="Redueix el sagnat"></button>
+      <button class="ic" data-ord="augmenta" data-t-title="Augmenta el sagnat"></button>
+    </div>
+    <div class="grup">
+      <button class="ic" data-ord="esquerra" data-t-title="Alinea a l'esquerra (Ctrl+L)"></button>
+      <button class="ic" data-ord="centre" data-t-title="Centra (Ctrl+E)"></button>
+      <button class="ic" data-ord="dreta" data-t-title="Alinea a la dreta (Ctrl+R)"></button>
+      <button class="ic" data-ord="justifica" data-t-title="Justifica (Ctrl+J)"></button>
+      <select id="selInterlineat" class="petit" data-t-title="Interlineat"></select>
+      <button class="ic" data-ord="paragraf" data-t-title="Paràgraf: sagnat i espaiat"></button>
+    </div>
+  </section>
+  <section data-cinta="insereix" hidden>
+    <div class="grup">
+      <button class="ic gran" data-ord="taula" data-t-title="Taula"><span data-t="Taula">Taula</span></button>
+      <button class="ic gran" data-ord="imatge" data-t-title="Imatge"><span data-t="Imatge">Imatge</span></button>
+      <button class="ic gran" data-ord="enllac" data-t-title="Enllaç (Ctrl+K)"><span data-t="Enllaç">Enllaç</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="salt" data-t-title="Salt de pàgina (Ctrl+Retorn)"><span data-t="Salt de pàgina">Salt de pàgina</span></button>
+      <button class="ic gran" data-ord="linia" data-t-title="Línia horitzontal"><span data-t="Línia">Línia</span></button>
+      <button class="ic gran" data-ord="caracters" data-t-title="Caràcters especials"><span data-t="Símbols">Símbols</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="capPeu" data-t-title="Capçalera i peu de pàgina"><span data-t="Capçalera i peu">Capçalera i peu</span></button>
+      <button class="ic gran" data-ord="numPagina" data-t-title="Número de pàgina"><span data-t="Número de pàgina">Número de pàgina</span></button>
+      <button class="ic gran" data-ord="data" data-t-title="Data d'avui"><span data-t="Data">Data</span></button>
+    </div>
+  </section>
+  <section data-cinta="disposicio" hidden>
+    <div class="grup">
+      <button class="ic gran" data-ord="marges" data-t-title="Marges"><span data-t="Marges">Marges</span></button>
+      <button class="ic gran" data-ord="orientacio" data-t-title="Orientació vertical o horitzontal"><span data-t="Orientació">Orientació</span></button>
+      <button class="ic gran" data-ord="midaPagina" data-t-title="Configura la pàgina"><span data-t="Mida">Mida</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="capPeu" data-t-title="Capçalera i peu de pàgina"><span data-t="Capçalera i peu">Capçalera i peu</span></button>
+      <button class="ic gran" data-ord="numPagina" data-t-title="Número de pàgina"><span data-t="Número de pàgina">Número de pàgina</span></button>
+      <button class="ic gran" data-ord="salt" data-t-title="Salt de pàgina (Ctrl+Retorn)"><span data-t="Salt de pàgina">Salt de pàgina</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="paragraf" data-t-title="Paràgraf: sagnat i espaiat"><span data-t="Paràgraf">Paràgraf</span></button>
+    </div>
+  </section>
+  <section data-cinta="referencies" hidden>
+    <div class="grup">
+      <button class="ic gran" data-ord="index" data-t-title="Insereix un índex amb els títols"><span data-t="Índex">Índex</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="notaPeu" data-t-title="Nota al peu (Ctrl+Alt+F)"><span data-t="Nota al peu">Nota al peu</span></button>
+      <button class="ic gran" data-ord="notaFinal" data-t-title="Nota al final (Ctrl+Alt+D)"><span data-t="Nota al final">Nota al final</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="navegacio" data-t-title="Panell de navegació"><span data-t="Navegació">Navegació</span></button>
+    </div>
+  </section>
+  <section data-cinta="revisa" hidden>
+    <div class="grup">
+      <button class="ic gran" data-ord="ortografia" data-t-title="Ortografia i gramàtica (F7)"><span data-t="Ortografia i gramàtica">Ortografia i gramàtica</span></button>
+      <label class="idioma-doc"><span data-t="Idioma del text">Idioma del text</span><select id="idiomaDoc"><option value="ca">Català</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select></label>
+      <button class="ic gran" data-ord="autocorreccio" data-t-title="Opcions d'autocorrecció"><span data-t="Autocorrecció">Autocorrecció</span></button>
+      <button class="ic gran" data-ord="versions" data-t-title="Historial de versions"><span data-t="Versions">Versions</span></button>
+      <button class="ic gran" data-ord="recompteDlg" data-t-title="Recompte de paraules"><span data-t="Recompte">Recompte</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="comentari" data-t-title="Comentari nou (Ctrl+Alt+M)"><span data-t="Comentari nou">Comentari nou</span></button>
+      <button class="ic gran" data-ord="comentaris" data-t-title="Mostra els comentaris"><span data-t="Comentaris">Comentaris</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="controlCanvis" data-t-title="Control de canvis (Ctrl+Maj+E)"><span data-t="Control de canvis">Control de canvis</span></button>
+      <button class="ic gran" data-ord="accepta" data-t-title="Accepta el canvi"><span data-t="Accepta">Accepta</span></button>
+      <button class="ic gran" data-ord="rebutja" data-t-title="Rebutja el canvi"><span data-t="Rebutja">Rebutja</span></button>
+      <button class="ic gran" data-ord="acceptaTot" data-t-title="Accepta tots els canvis"><span data-t="Accepta-ho tot">Accepta-ho tot</span></button>
+      <button class="ic gran" data-ord="rebutjaTot" data-t-title="Rebutja tots els canvis"><span data-t="Rebutja-ho tot">Rebutja-ho tot</span></button>
+      <button class="ic gran" data-ord="canviAnt" data-t-title="Canvi anterior"><span data-t="Anterior">Anterior</span></button>
+      <button class="ic gran" data-ord="canviSeg" data-t-title="Canvi següent"><span data-t="Següent">Següent</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="veuAlta" data-t-title="Llegeix en veu alta"><span data-t="Llegeix">Llegeix</span></button>
+      <button class="ic gran" data-ord="dicta" data-t-title="Dicta: escriu amb la veu"><span data-t="Dicta">Dicta</span></button>
+    </div>
+  </section>
+  <section data-cinta="taula" hidden>
+    <div class="grup">
+      <button class="ic gran" data-ord="filaDalt" data-t-title="Insereix una fila a sobre"><span data-t="Fila a sobre">Fila a sobre</span></button>
+      <button class="ic gran" data-ord="filaBaix" data-t-title="Insereix una fila a sota"><span data-t="Fila a sota">Fila a sota</span></button>
+      <button class="ic gran" data-ord="colEsq" data-t-title="Insereix una columna a l'esquerra"><span data-t="Columna a l'esquerra">Columna a l'esquerra</span></button>
+      <button class="ic gran" data-ord="colDre" data-t-title="Insereix una columna a la dreta"><span data-t="Columna a la dreta">Columna a la dreta</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="combina" data-t-title="Combina o separa cel·les"><span data-t="Combina">Combina</span></button>
+      <button class="ic gran" data-ord="capcalera" data-t-title="Fila de capçalera"><span data-t="Capçalera">Capçalera</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran perill" data-ord="treuFila" data-t-title="Elimina la fila"><span data-t="Elimina la fila">Elimina la fila</span></button>
+      <button class="ic gran perill" data-ord="treuCol" data-t-title="Elimina la columna"><span data-t="Elimina la columna">Elimina la columna</span></button>
+      <button class="ic gran perill" data-ord="treuTaula" data-t-title="Elimina la taula"><span data-t="Elimina la taula">Elimina la taula</span></button>
+    </div>
+  </section>
+  <section data-cinta="visualitza" hidden>
+    <div class="grup">
+      <button class="ic gran" data-ord="vistaPagina" data-t-title="Vista de pàgina"><span data-t="Pàgina">Pàgina</span></button>
+      <button class="ic gran" data-ord="vistaWeb" data-t-title="Vista contínua, sense pàgines"><span data-t="Contínua">Contínua</span></button>
+      <button class="ic gran" data-ord="enfocament" data-t-title="Mode enfocament (F11)"><span data-t="Enfocament">Enfocament</span></button>
+      <button class="ic gran" data-ord="escriptura" data-t-title="Mode escriptura: objectiu de paraules i temporitzador"><span data-t="Escriptura">Escriptura</span></button>
+      <button class="ic gran" data-ord="lectura" data-t-title="Mode lectura"><span data-t="Lectura">Lectura</span></button>
+      <button class="ic gran" data-ord="navegacio" data-t-title="Panell de navegació"><span data-t="Navegació">Navegació</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="paginaFosca" data-t-title="Pàgina fosca"><span data-t="Pàgina fosca">Pàgina fosca</span></button>
+      <button class="ic gran" data-ord="entorn" data-t-title="Entorn clar o fosc"><span data-t="Entorn">Entorn</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="zoomMenys" data-t-title="Allunya"><span>−</span></button>
+      <button class="ic gran" data-ord="zoom100" data-t-title="Mida real"><span>100%</span></button>
+      <button class="ic gran" data-ord="zoomMes" data-t-title="Apropa"><span>+</span></button>
+    </div>
+  </section>
+  <section data-cinta="quanta" hidden>
+    <div class="grup">
+      <button class="ic gran" data-ord="quantA" data-t-title="Quant a Xoriguer Textos"><span data-t="Xoriguer Textos">Xoriguer Textos</span></button>
+      <div class="qa-versio"><small data-t="Versió">Versió</small><b id="versioQuantA"></b></div>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="actualitzacions" data-t-title="Mira si hi ha una versió nova"><span data-t="Cerca actualitzacions">Cerca actualitzacions</span></button>
+      <button class="ic gran" data-ord="novetats" data-t-title="Què hi ha de nou"><span data-t="Novetats">Novetats</span></button>
+    </div>
+    <div class="grup">
+      <button class="ic gran" data-ord="dreceres" data-t-title="Dreceres de teclat"><span data-t="Dreceres">Dreceres</span></button>
+      <button class="ic gran" data-ord="webXoriguer" data-t-title="Obre xoriguer.dev"><span data-t="Web">Web</span></button>
+    </div>
+  </section>
+</div>
+
+<div class="menu-barra" id="menuBarra" hidden></div>
+<div class="cos">
+<aside class="panell panell-nav" id="navegacio" hidden></aside>
+<main id="area" class="area">
+  <div class="pagina" id="pagina"></div>
+  <div class="notes-web" id="notesWeb" hidden></div>
+</main>
+<aside class="panell panell-com" id="panellCom" hidden></aside>
+</div>
+
+<footer class="peu">
+  <span id="recompte"></span>
+  <span id="estatDesat" class="estat-desat"></span>
+  <span class="espai"></span>
+  <span id="formatDoc" class="format-doc"></span>
+  <button class="mini" data-ord="zoomMenys" data-t-title="Allunya">−</button>
+  <button class="mini" id="zoomVal" data-ord="zoom100" data-t-title="Mida real">100%</button>
+  <button class="mini" data-ord="zoomMes" data-t-title="Apropa">+</button>
+</footer>
+
+<!-- cerca i substitució -->
+<div class="cerca" id="cerca" hidden>
+  <div class="fila">
+    <input id="cTxt" data-t-ph="Cerca" spellcheck="false">
+    <span id="cRes" class="res"></span>
+    <button class="ic" id="cAnt" data-t-title="Anterior (Maj+Retorn)"></button>
+    <button class="ic" id="cSeg" data-t-title="Següent (Retorn)"></button>
+    <button class="ic" id="cTanca" data-t-title="Tanca (Esc)"></button>
+  </div>
+  <div class="fila">
+    <input id="cNou" data-t-ph="Substitueix per" spellcheck="false">
+    <button id="cSubs" data-t="Substitueix">Substitueix</button>
+    <button id="cTots" data-t="Tots">Tots</button>
+  </div>
+  <div class="fila opcions">
+    <label><input type="checkbox" id="cMaj"> <span data-t="Majúscules">Majúscules</span></label>
+    <label><input type="checkbox" id="cPar"> <span data-t="Paraula sencera">Paraula sencera</span></label>
+    <label><input type="checkbox" id="cRe"> <span data-t="Expressió regular">Expressió regular</span></label>
+  </div>
+</div>
+
+<!-- menú Fitxer -->
+<div class="fitxer" id="fitxer" hidden>
+  <div class="fitxer-menu">
+    <button data-ord="nou" data-t="Nou">Nou</button>
+    <button data-ord="obre" data-t="Obre…">Obre…</button>
+    <button data-ord="desa" data-t="Desa">Desa</button>
+    <button data-ord="desaCom" data-t="Desa com a…">Desa com a…</button>
+    <button data-ord="imprimeix" data-t="Imprimeix">Imprimeix</button>
+    <button data-ord="pdf" data-t="Exporta a PDF">Exporta a PDF</button>
+    <button data-ord="exportaEpub" data-t="Exporta a llibre electrònic (EPUB)">Exporta a llibre electrònic (EPUB)</button>
+    <button data-ord="exportaWeb" data-t="Exporta a pàgina web">Exporta a pàgina web</button>
+    <button data-ord="versions" data-t="Historial de versions">Historial de versions</button>
+    <hr>
+    <button data-ord="ajustos" data-t="Ajustos">Ajustos</button>
+    <button data-ord="quantA" data-t="Quant a">Quant a</button>
+  </div>
+  <div class="fitxer-cos">
+    <h2 data-t="Nou">Nou</h2>
+    <div id="plantilles"></div>
+    <h2 data-t="Recents">Recents</h2>
+    <div id="recents" class="recents"></div>
+    <p class="nota" data-t="Obre documents de Word (.docx, .docm, .dotx, .dotm), OpenDocument (.odt, .ott, .fodt), RTF, Markdown, HTML i text.">Obre documents de Word (.docx, .docm, .dotx, .dotm), OpenDocument (.odt, .ott, .fodt), RTF, Markdown, HTML i text.</p>
+  </div>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div class="avis" id="avis" role="status"></div>
+<input type="file" id="fitxerInput" hidden>
+<input type="file" id="imatgeInput" accept="image/*" hidden>
+
+<script src="capacitor.js"></script>
+<script src="xoriguer-actualitza.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

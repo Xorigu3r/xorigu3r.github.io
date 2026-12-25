@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><title>Proves de postures</title>
+<style>body{background:#1E2A3B;color:#F6EFE2;font-family:sans-serif;margin:8px}#g{display:flex;flex-wrap:wrap;gap:6px}
+figure{margin:0;background:#27354A;border-radius:8px;padding:4px;font-size:11px;text-align:center}figure img{width:var(--m,200px);height:var(--m,200px);display:block}
+canvas{position:fixed;left:-9999px;width:400px;height:400px}#viu{position:static;width:420px;height:420px;background:#24344A}</style>
+</head><body>
+<div id="g"></div><canvas id="c"></canvas>
+<script src="poses.js"></script><script src="exercicis.js"></script>
+<script type="module">
+import './figura.js';
+const q = new URLSearchParams(location.search); if (q.get("m")) document.body.style.setProperty("--m", q.get("m") + "px");
+const F = new Figura(document.getElementById('c'), { model: q.get('model') || 'home' }); await F.llest;
+const llista = q.get('ex') ? EXERCICIS.filter((e) => q.get('ex').split(',').includes(e.id)) : EXERCICIS;
+const g = document.getElementById('g');
+for (const ex of llista) {
+  let t = 0;
+  for (const [i, it] of ex.seq.entries()) {
+    t += it[1] + (it[2] || 0);
+    if (ex.seq.length > 2 && i % 2 && !q.get('tots')) continue;
+    const f = document.createElement('figure');
+    f.innerHTML = `<img src="${F.foto(ex, t - 0.001 - (it[2] || 0))}"><figcaption>${ex.id} · ${i}</figcaption>`;
+    g.append(f);
+  }
+}
+window.F = F; document.title = "fet";
+</script></body></html>

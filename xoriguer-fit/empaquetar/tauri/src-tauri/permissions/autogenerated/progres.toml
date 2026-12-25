@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-progres"
+description = "Enables the progres command without any pre-configured scope."
+commands.allow = ["progres"]
+
+[[permission]]
+identifier = "deny-progres"
+description = "Denies the progres command without any pre-configured scope."
+commands.deny = ["progres"]

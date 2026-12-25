@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Xoriguer FIT",
+  "mainBinaryName": "XoriguerFIT",
+  "version": "1.3.1",
+  "identifier": "cat.xoriguer.fit",
+  "build": {
+    "frontendDist": "../../escriptori/www"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Xoriguer",
+    "copyright": "Xoriguer",
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Catalan"
+        ],
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "hooks.nsh"
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "fit"
+        ],
+        "name": "Fitxer FIT",
+        "description": "Activitat FIT (Garmin, Wahoo, Karoo...)",
+        "role": "Viewer"
+      }
+    ]
+  }
+}

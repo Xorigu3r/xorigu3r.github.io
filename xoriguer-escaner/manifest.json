@@ -1,0 +1,21 @@
+{
+  "name": "Xoriguer Escàner",
+  "short_name": "Escàner",
+  "description": "Lector i creador de codis de barres i codis QR: tots els formats, sense anuncis i sense enviar res.",
+  "lang": "ca",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1E2A3B",
+  "theme_color": "#1E2A3B",
+  "categories": ["utilities", "productivity", "shopping"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "image/*": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"] } }
+  ]
+}

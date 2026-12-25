@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-inicia-sessio"
+description = "Enables the inicia_sessio command without any pre-configured scope."
+commands.allow = ["inicia_sessio"]
+
+[[permission]]
+identifier = "deny-inicia-sessio"
+description = "Denies the inicia_sessio command without any pre-configured scope."
+commands.deny = ["inicia_sessio"]

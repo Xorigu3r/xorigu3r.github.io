@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: només codi de l'app (sense scripts en línia); connexió només a xoriguer.dev i al mirall (actualitzacions) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: https://xoriguer.dev https://xorigu3r.github.io; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2A3B">
+  <title>Xoriguer Torns</title>
+  <meta name="description" content="Quadrant de torns: 2, 3, 4 i 5 torns, torns especials, absències, recomptes d'hores, PDF i calendari del mòbil.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="inici.js"></script>
+</head>
+<body>
+  <header class="cap">
+    <div class="marca" data-no-t>
+      <div class="marca-mot" aria-label="Xoriguer">
+        <svg class="marca-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="#F6EFE2" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><span class="marca-resta">ORIGUER</span>
+      </div>
+      <div class="marca-sub" id="marca-sub">TORNS</div>
+    </div>
+    <span class="espai"></span>
+    <button class="tria-q" id="tria-q" data-fes="triaQuadrant" title="Canvia de quadrant" hidden><span id="nom-q" data-no-t></span> ▾</button>
+  </header>
+
+  <div class="barra-nav" id="barra-nav" hidden>
+    <button class="icona fletxa" data-fes="anterior" aria-label="Anterior">‹</button>
+    <button class="titol-nav" id="titol-nav" data-fes="avui" title="Torna a avui" data-no-t>—</button>
+    <button class="icona fletxa" data-fes="seguent" aria-label="Següent">›</button>
+  </div>
+
+  <main id="main">
+    <!-- Primer cop: crear o importar un quadrant -->
+    <section id="v-inici" class="vista">
+      <div class="targeta benvinguda">
+        <h2>Benvingut a Xoriguer Torns</h2>
+        <p class="suau">Fes el quadrant de torns del teu equip o mira el teu torn de tot l'any. Les dades es queden en aquest dispositiu.</p>
+      </div>
+      <div class="targeta">
+        <h2>Qui ets?</h2>
+        <div class="opcions" id="i-qui" data-no-t></div>
+      </div>
+      <div class="targeta">
+        <h2>Quin sistema de torns feu?</h2>
+        <div class="opcions" id="i-plantilles" data-no-t></div>
+      </div>
+      <div class="targeta">
+        <label class="fila">Nom del quadrant <input id="i-nom" maxlength="60" placeholder="Per exemple: Fàbrica, Bar, Planta 2"></label>
+        <label class="fila" id="i-inici-f">El cicle comença <input type="date" id="i-inici"></label>
+        <p class="suau petit" id="i-inici-ajuda">El dia que l'equip A fa el primer dia del cicle. Ho pots canviar després.</p>
+        <label class="fila" id="i-equip-f" hidden>El meu equip <select id="i-equip"></select></label>
+        <button class="boto primari ample" data-fes="creaQuadrant">Crea el quadrant</button>
+      </div>
+      <div class="targeta">
+        <h2>T'han passat un quadrant?</h2>
+        <p class="suau petit">Obre el fitxer .json que t'ha enviat l'encarregat i tria qui ets.</p>
+        <button class="boto" data-fes="importa">📂 Obre un fitxer</button>
+      </div>
+    </section>
+
+    <!-- Quadrant del mes -->
+    <section id="v-quadrant" class="vista">
+      <div class="taula-caixa" id="taula-caixa"><table class="quadrant" id="quadrant" data-no-t></table></div>
+      <div id="q-buit" class="buit" hidden>Encara no hi ha ningú al quadrant. Afegeix-hi persones a «Equip».</div>
+      <div class="llegenda" id="q-llegenda" data-no-t></div>
+      <div class="targeta" id="q-mancances" data-no-t hidden></div>
+      <div class="targeta" id="q-avisos" data-no-t hidden></div>
+      <p class="suau petit centre">Toca una casella per canviar el torn, posar una absència o una nota. El punt vol dir que no és el del patró.</p>
+      <div class="centre botons-c">
+        <button class="boto" data-fes="pdfQuadrant">📄 PDF del mes</button>
+        <button class="boto" data-fes="fullDia">📋 Full del dia</button>
+        <button class="boto" data-fes="compartQuadrant">📤 Passa el quadrant</button>
+      </div>
+    </section>
+
+    <!-- El meu torn -->
+    <section id="v-meu" class="vista">
+      <div class="targeta">
+        <label class="fila">Qui ets? <select id="m-pers"></select></label>
+      </div>
+      <div class="avui-caixa" id="m-avui" data-no-t></div>
+      <div class="propers" id="m-propers" data-no-t></div>
+      <div class="any-nav">
+        <button class="icona fletxa" data-fes="anyAnterior" aria-label="Any anterior">‹</button>
+        <b id="m-any" data-no-t>2027</b>
+        <button class="icona fletxa" data-fes="anySeguent" aria-label="Any següent">›</button>
+      </div>
+      <div class="any-graella" id="m-calendari" data-no-t></div>
+      <div class="llegenda" id="m-llegenda" data-no-t></div>
+      <div class="targeta" id="m-resum" data-no-t></div>
+      <div class="centre botons-c">
+        <button class="boto" data-fes="pdfAny">📄 PDF de l'any</button>
+        <button class="boto" data-fes="icsPersona">📅 Al calendari del mòbil (.ics)</button>
+        <button class="boto" data-vista="coinc">👫 Quan coincidim?</button>
+        <button class="boto" data-fes="diesSobrers">📆 Dies sobrers</button>
+        <button class="boto" data-fes="comparaSistemes">⚖️ Compara sistemes</button>
+      </div>
+    </section>
+
+    <!-- Quan coincidim? -->
+    <section id="v-coinc" class="vista">
+      <div class="targeta">
+        <h2>Quan coincidim?</h2>
+        <p class="suau petit">Els dies que teniu festa alhora i els vespres lliures. Hi pots posar la parella, amics o família, encara que facin un altre sistema de torns o treballin en una altra empresa.</p>
+        <div class="xips" id="c-gent" data-no-t></div>
+        <div class="botons-c"><button class="boto" data-fes="afegeixCoinc">＋ Afegeix algú</button></div>
+      </div>
+      <div class="any-nav">
+        <button class="icona fletxa" data-fes="anyAnterior" aria-label="Any anterior">‹</button>
+        <b id="c-any" data-no-t>2027</b>
+        <button class="icona fletxa" data-fes="anySeguent" aria-label="Any següent">›</button>
+      </div>
+      <div class="targeta" id="c-resum" data-no-t></div>
+      <div class="any-graella" id="c-calendari" data-no-t></div>
+      <div class="llegenda" id="c-llegenda" data-no-t></div>
+      <div class="centre botons-c"><button class="boto" data-vista="meu">‹ El meu torn</button></div>
+    </section>
+
+    <!-- Recomptes -->
+    <section id="v-recomptes" class="vista">
+      <div class="xips centre-x" id="r-periode">
+        <button class="xip" data-periode="mes">Aquest mes</button>
+        <button class="xip" data-periode="any">Tot l'any</button>
+      </div>
+      <div class="taula-caixa"><table class="recompte" id="recompte" data-no-t></table></div>
+      <div class="centre botons-c">
+        <button class="boto" data-fes="diesSobrers">📆 Dies sobrers</button>
+        <button class="boto" data-fes="comparaSistemes">⚖️ Compara sistemes</button>
+      </div>
+      <p class="suau petit centre" id="r-nota">Les hores justificades són les del torn que tocava quan l'absència compta com a feta (vacances, baixa...).</p>
+    </section>
+
+    <!-- Configuració del quadrant -->
+    <section id="v-equip" class="vista">
+      <div class="targeta">
+        <h2>Quadrant</h2>
+        <label class="fila">Nom <input id="q-nom" maxlength="60"></label>
+        <label class="fila">El cicle comença <input type="date" id="q-inici"></label>
+        <label class="fila">Els festius són festa <input type="checkbox" class="interruptor" id="q-festius"></label>
+        <p class="suau petit">Si està activat, qui fa un torn de feina un festiu passa a fer festa (normal en 2 i 3 torns; en 4t i 5è torn es treballa).</p>
+      </div>
+
+      <div class="targeta">
+        <h2>Cicle</h2>
+        <p class="suau petit">El torn de cada dia del cicle, començant pel primer. Toca un dia per canviar-lo.</p>
+        <div class="cicle" id="q-cicle" data-no-t></div>
+        <div class="botons">
+          <button class="boto" data-fes="cicleMes">＋ Dia</button>
+          <button class="boto" data-fes="cicleMenys">－ Dia</button>
+          <button class="boto" data-fes="plantilla">Canvia de plantilla</button>
+        </div>
+      </div>
+
+      <div class="targeta">
+        <h2>Torns</h2>
+        <p class="suau petit">Toca un torn per canviar-ne les hores, el color o el nom. Els torns especials són els que hi afegeixis tu.</p>
+        <div id="q-torns" data-no-t></div>
+        <button class="boto" data-fes="nouTorn">＋ Torn especial</button>
+      </div>
+
+      <div class="targeta">
+        <h2>Equips</h2>
+        <p class="suau petit">Cada equip fa el mateix cicle, desplaçat uns dies.</p>
+        <div id="q-equips" data-no-t></div>
+        <button class="boto" data-fes="nouEquip">＋ Equip</button>
+      </div>
+
+      <div class="targeta">
+        <h2>Funcions</h2>
+        <p class="suau petit">Què sap fer cada persona (carretoner, cap de torn, mosso...). Serveix per demanar un mínim de cada funció a cada torn.</p>
+        <div id="q-funcions" data-no-t></div>
+        <button class="boto" data-fes="novaFuncio">＋ Funció</button>
+      </div>
+
+      <div class="targeta">
+        <h2>Persones</h2>
+        <div id="q-persones" data-no-t></div>
+        <div class="botons">
+          <button class="boto" data-fes="novaPersona">＋ Persona</button>
+          <button class="boto" data-fes="importaPersones">📥 Importa d'un Excel o CSV</button>
+        </div>
+        <p class="suau petit">L'Excel o el CSV ha de tenir una fila de títols. Columnes que s'entenen: Nom, Equip, Funcions, Hores, Alta, Baixa i Telèfon (només cal el nom).</p>
+      </div>
+
+      <div class="targeta">
+        <h2>Mínim de gent per torn</h2>
+        <p class="suau petit">Si un dia n'hi ha menys, el quadrant ho marca en vermell. Amb funcions, també pots demanar un mínim de cadascuna.</p>
+        <div id="q-minims" data-no-t></div>
+      </div>
+
+      <div class="targeta">
+        <h2>Descans i vacances</h2>
+        <label class="fila">Hores mínimes entre dos torns <input type="number" id="q-descansH" min="0" max="24"></label>
+        <label class="fila">Dies de festa mínims <input type="number" id="q-festesN" min="0" max="28"></label>
+        <label class="fila">En cada període de <select id="q-festesEn" data-no-t></select></label>
+        <p class="suau petit">Per defecte, 12 h entre torns i 6 dies de festa cada 28 dies (el descans setmanal d'un dia i mig, que en el treball a torns es pot acumular fins a 4 setmanes). Amb 0, no avisa. Mireu què diu el vostre conveni.</p>
+        <label class="fila">Màxim de gent alhora de <select id="q-limitAbs" data-no-t></select></label>
+        <label class="fila">Per equip <input type="number" id="q-limitN" min="0" max="99"></label>
+        <p class="suau petit">Amb 0, sense límit. Si es passa, el quadrant ho avisa.</p>
+      </div>
+
+      <div class="targeta">
+        <h2>Festes locals</h2>
+        <div id="q-locals" data-no-t></div>
+        <button class="boto" data-fes="nouLocal">＋ Festa local</button>
+      </div>
+
+      <div class="targeta">
+        <button class="boto" data-fes="nouQuadrant">＋ Un altre quadrant</button>
+        <button class="boto perill" data-fes="esborraQuadrant">Esborra aquest quadrant</button>
+      </div>
+    </section>
+
+    <!-- Ajustos -->
+    <section id="v-ajustos" class="vista">
+      <div class="targeta">
+        <h2>General</h2>
+        <label class="fila">Idioma
+          <select id="aj-idioma">
+            <option value="">Automàtic (el del sistema)</option>
+            <option value="ca" data-no-t>Català</option>
+            <option value="es" data-no-t>Español</option>
+            <option value="fr" data-no-t>Français</option>
+            <option value="en" data-no-t>English</option>
+          </select>
+        </label>
+        <label class="fila">Festius
+          <select id="aj-festius">
+            <option value="cat">Catalunya</option>
+            <option value="esp">Espanya (nacionals)</option>
+            <option value="">Cap</option>
+          </select>
+        </label>
+        <label class="fila">La setmana comença
+          <select id="aj-primer"><option value="1">Dilluns</option><option value="0">Diumenge</option></select>
+        </label>
+      </div>
+
+      <div class="targeta">
+        <h2>Tipus d'absència</h2>
+        <p class="suau petit">«Compta com a feta»: les hores del torn que tocava compten al recompte (vacances, baixa, permís retribuït).</p>
+        <div id="aj-abs" data-no-t></div>
+        <button class="boto" data-fes="novaAbs">＋ Tipus d'absència</button>
+      </div>
+
+      <div class="targeta">
+        <h2>Còpia de seguretat</h2>
+        <p class="suau petit">Tots els quadrants en un fitxer, per guardar-lo o passar-lo a un altre dispositiu.</p>
+        <button class="boto" data-fes="exportaCopia">💾 Desa una còpia</button>
+        <button class="boto" data-fes="importa">📂 Obre un fitxer</button>
+      </div>
+
+      <div class="targeta" id="t-actualitza">
+        <h2>Actualitzacions</h2>
+        <button class="boto" data-fes="buscaActualitzacio">Busca actualitzacions</button>
+        <p class="suau petit" id="act-res"></p>
+      </div>
+
+      <div class="targeta">
+        <h2>Quant a</h2>
+        <p class="suau petit">Sense comptes ni servidors: tot es queda en aquest dispositiu.</p>
+        <p class="suau petit" data-no-t>Xoriguer Torns <span id="versio"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="peu" id="peu" hidden>
+    <button data-vista="quadrant"><span class="ic">▦</span><span>Quadrant</span></button>
+    <button data-vista="meu"><span class="ic">👤</span><span>El meu torn</span></button>
+    <button data-vista="recomptes"><span class="ic">∑</span><span>Recomptes</span></button>
+    <button data-vista="equip"><span class="ic">👥</span><span>Equip</span></button>
+    <button data-vista="ajustos"><span class="ic">⚙</span><span>Ajustos</span></button>
+  </nav>
+
+  <input type="file" id="fitxer-taula" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="amagat" tabindex="-1">
+  <input type="file" id="fitxer" accept=".json,application/json" class="amagat" tabindex="-1">
+
+  <!-- Diàleg genèric -->
+  <div class="capa centrada" id="dialeg" hidden>
+    <div class="caixa">
+      <div id="dialeg-cos"></div>
+      <div class="botons" id="dialeg-botons"></div>
+    </div>
+  </div>
+
+  <div class="avis-flotant" id="toast" hidden><span id="toast-text"></span><button id="toast-b" hidden></button></div>
+
+  <script src="capacitor.js"></script>
+  <script src="i18n.js"></script>
+  <script src="traduccions.js"></script>
+  <script src="xoriguer-actualitza.js"></script>
+  <script src="torns.js"></script>
+  <script src="taula.js"></script>
+  <script src="pdf.js"></script>
+  <script src="informes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

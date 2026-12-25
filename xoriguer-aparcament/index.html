@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <!-- CSP: només codi propi (Leaflet copiat a vendor/); imatges data:/blob: (foto) i rajoles d'OpenStreetMap -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' blob: data:; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="/xoriguer-marc.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Xoriguer Aparcament</title>
+  <meta name="description" content="On he aparcat el cotxe? Guarda la posició, troba el cotxe i controla el parquímetre.">
+  <meta name="theme-color" content="#1E2A3B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aparcament">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="marca/marca.css">
+</head>
+<body>
+  <header class="capcalera">
+    <img src="icons/falco.png" alt="" class="capcalera-simbol">
+    <div class="capcalera-text">
+      <span class="marca"><span class="xm-mot" aria-label="Xoriguer"><svg class="xm-x" viewBox="0 0 242 153" aria-hidden="true"><path fill="currentColor" d="M96.3,19.0 L94.7,18.0 L46.7,18.3 L50.7,25.0 L73.0,53.3 L91.3,78.7 L15.3,140.0 L0.3,151.0 L0.0,152.7 L48.3,152.7 L139.7,79.3 L136.7,73.3Z M146.3,87.0 L146.7,88.7 L130.0,109.3 L129.0,112.3 L122.7,118.7 L147.0,152.3 L195.7,152.7 L195.7,151.3 L173.7,123.3 L147.7,87.7Z"/><path fill="#FF8A00" d="M241.7,0.0 L199.3,0.0 L137.3,51.0 L137.0,52.7 L152.3,74.0Z"/><path fill="#F2650F" d="M146.7,88.3 L144.7,88.7 L109.3,118.0 L103.3,122.0 L85.7,136.7 L72.0,149.7 L76.0,148.7 L91.0,139.7 L123.0,118.0 L128.7,112.3 L129.7,109.3Z"/></svg><i class="xm-resta">ORIGUER</i></span></span>
+      <span class="submarca xm-sub">APARCAMENT</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ESTAT 1: sense cotxe guardat -->
+    <section id="vista-buida" class="vista">
+      <img src="icons/simbol.png" alt="Falcó, cotxe i parquímetre" class="heroi">
+      <button id="btn-aparcar" class="boto-gran">
+        <span class="boto-gran-icona">P</span>
+        <span>He aparcat aquí</span>
+      </button>
+      <p id="estat-gps" class="petit"></p>
+    </section>
+
+    <!-- ESTAT 2: cotxe guardat -->
+    <section id="vista-cotxe" class="vista" hidden>
+      <div id="mapa"></div>
+      <div class="dades">
+        <div class="dada"><span class="etiqueta">Distància</span><span id="distancia" class="valor">—</span></div>
+        <div class="dada"><span class="etiqueta">Direcció</span><span class="valor"><span id="fletxa" class="fletxa">↑</span> <span id="rumb">—</span></span></div>
+        <div class="dada"><span class="etiqueta">Aparcat</span><span id="hora-aparcat" class="valor">—</span></div>
+      </div>
+      <p id="precisio" class="petit"></p>
+
+      <div class="fila-botons">
+        <a id="btn-navegar" class="boto" target="_blank" rel="noopener">🧭 Com hi arribo</a>
+        <button id="btn-compartir" class="boto boto-sec">Compartir</button>
+      </div>
+
+      <details class="targeta" id="targeta-nota">
+        <summary>📝 Nota i foto <span id="resum-nota" class="petit"></span></summary>
+        <textarea id="nota" rows="2" placeholder="Planta -2, plaça 47, columna blava…"></textarea>
+        <div class="fila-botons">
+          <label class="boto boto-sec">📷 Foto
+            <input type="file" id="foto-input" accept="image/*" capture="environment" hidden>
+          </label>
+          <button id="btn-treure-foto" class="boto boto-sec" hidden>Treure foto</button>
+        </div>
+        <img id="foto" alt="Foto del lloc d'aparcament" hidden>
+      </details>
+
+      <!-- Parquímetre -->
+      <div class="targeta parquimetre">
+        <div class="pq-cap">
+          <svg viewBox="0 0 100 100" class="pq-esfera" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#F6EFE2"/>
+            <path id="pq-arc" d="" fill="#F2650F"/>
+            <circle cx="50" cy="50" r="22" fill="#F6EFE2"/>
+            <line id="pq-agulla" x1="50" y1="50" x2="50" y2="10" stroke="#0A0B0E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="5" fill="#0A0B0E"/>
+          </svg>
+          <div class="pq-info">
+            <span class="etiqueta">Parquímetre</span>
+            <span id="pq-temps" class="pq-temps">Sense tiquet</span>
+            <span id="pq-fins" class="petit"></span>
+          </div>
+        </div>
+        <div id="pq-opcions" class="pq-opcions">
+          <button class="xip" data-min="30">30 min</button>
+          <button class="xip" data-min="60">1 h</button>
+          <button class="xip" data-min="90">1 h 30</button>
+          <button class="xip" data-min="120">2 h</button>
+          <input id="pq-hora" type="time" aria-label="Hora de fi del tiquet" title="Hora de fi">
+        </div>
+        <div id="pq-accions" class="fila-botons" hidden>
+          <button id="pq-calendari" class="boto boto-sec">📅 Alarma al calendari</button>
+          <button id="pq-cancel" class="boto boto-sec">Treure tiquet</button>
+        </div>
+      </div>
+
+      <button id="btn-recollit" class="boto boto-perill">✔ Ja tinc el cotxe</button>
+    </section>
+
+    <details class="targeta" id="historial-caixa">
+      <summary>🕓 Historial</summary>
+      <ol id="historial"></ol>
+    </details>
+  </main>
+
+  <footer class="peu">Xoriguer Aparcament · v1.0.1
+    <label class="peu-idioma">Idioma <select id="idioma" data-no-t>
+      <option value="">Automàtic · Auto</option><option value="ca">Català</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option>
+    </select></label>
+    <!-- l'app d'Android hi posa «Busca actualitzacions» (XoriguerAPKs/plantilla/xoriguer-pont.js) -->
+    <div id="xoriguer-actualitza" style="margin-top:10px"></div></footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="i18n.js"></script>
+  <script src="traduccions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

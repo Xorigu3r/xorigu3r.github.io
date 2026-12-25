@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-post-form"
+description = "Enables the post_form command without any pre-configured scope."
+commands.allow = ["post_form"]
+
+[[permission]]
+identifier = "deny-post-form"
+description = "Denies the post_form command without any pre-configured scope."
+commands.deny = ["post_form"]

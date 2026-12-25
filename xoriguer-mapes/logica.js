@@ -156,6 +156,39 @@
     }
     return out;
   }
+  /** Quadrícula (0,01°) dels semàfors de www/semafors.json, per trobar de seguida els de la ruta. */
+  function indexSemafors(d) {
+    const g = new Map(); let la = 0, lo = 0;
+    for (let i = 0; i + 1 < d.length; i += 2) {
+      la += d[i]; lo += d[i + 1];
+      const k = Math.floor(la / 1000) + ':' + Math.floor(lo / 1000);
+      if (!g.has(k)) g.set(k, []);
+      g.get(k).push([lo / 1e5, la / 1e5]);
+    }
+    return g;
+  }
+  /** Semàfors de la ruta: els d'OpenStreetMap que hi són just a sobre (a menys de 4 m: el semàfor és un punt del mateix carrer;
+   *  els dels carrers del costat queden més lluny) i els que ha donat Valhalla (`mes`) on no n'hi ha cap. Valhalla es deixa els
+   *  de mig carrer. Els que són a menys de 25 m compten com un de sol. */
+  function semaforsRuta(rt, g, mes) {
+    const tots = [];
+    if (g) for (let i = 0; i + 1 < rt.pts.length; i++) {
+      const A = rt.pts[i], B = rt.pts[i + 1], e = 0.00005;
+      for (let y = Math.floor((Math.min(A[1], B[1]) - e) * 100); y <= Math.floor((Math.max(A[1], B[1]) + e) * 100); y++) {
+        for (let x = Math.floor((Math.min(A[0], B[0]) - e) * 100); x <= Math.floor((Math.max(A[0], B[0]) + e) * 100); x++) {
+          for (const p of g.get(y + ':' + x) || []) {
+            const q = projecta(p, A, B);
+            if (q.d < 4) tots.push(rt.acum[i] + q.t * (rt.acum[i + 1] - rt.acum[i]));
+          }
+        }
+      }
+    }
+    for (const a of mes || []) if (!tots.some((b) => Math.abs(a - b) < 40)) tots.push(a);
+    tots.sort((a, b) => a - b);
+    const out = [];
+    for (const a of tots) if (!out.length || a - out[out.length - 1] > 25) out.push(a);
+    return out;
+  }
   /** Un gir «té semàfor» si n'hi ha un entre 45 m abans i 10 m després del punt del gir (a OSM sovint es marca a la línia d'aturada). */
   const SEM_ABANS = 45, SEM_DESPRES = 10;
   function marcaSemafors(rt) {
@@ -205,6 +238,19 @@
     let i = 0;
     while (i + 1 < rt.passos.length && rt.passos[i + 1].ini <= al + 0.5) i++;
     return i;
+  }
+  /** Índex del proper pas que compta des del pas i: se salta els que no es diuen (la carretera canvia de nom, seguir recte), que
+   *  si no tapen el gir de després i l'avís no arriba (25/12/2026: una rotonda 60 m després d'un canvi de nom). «Surt de la
+   *  rotonda» no se salta: mentre hi ets a dins, encara no s'ha de dir res del gir següent. A la pantalla (veu = false) tampoc
+   *  els que tenen carrils que no serveixen: es veuen els carrils bons. */
+  function seguent(rt, i, veu) {
+    let j = i + 1;
+    while (j + 1 < rt.passos.length) {
+      const p = rt.passos[j];
+      if (!p.mut || /^exit/.test(p.tipus) || (!veu && p.carrils && p.carrils.some((c) => !c.bo))) break;
+      j++;
+    }
+    return j;
   }
   function limitA(rt, al) {
     for (const l of rt.limits) if (al >= l[0] - 1 && al <= l[1] + 1) return l[2];
@@ -326,6 +372,7 @@
     }
     // A la mateixa rotonda, només la sortida («Agafa la segona sortida»): la frase llarga ja s'ha dit abans i aquí no hi ha temps
     if (on === 'ara' && (p.tipus === 'roundabout' || p.tipus === 'rotary') && p.sortida >= 1) {
+      if (p.avisat === false) return accio(p, t) + '.';   // no s'ha pogut avisar abans: cal dir que és a la rotonda
       return (p.sortida <= 6 ? T(t, ROT_CURT[p.sortida - 1]) : T(t, 'A la rotonda, agafa la sortida {n}', { n: p.sortida })) + '.';
     }
     if (p.tipus === 'arrive') {
@@ -357,7 +404,7 @@
   }
   /** Primera frase en sortir, com Apple Maps: «Ves cap al nord per la Plaça Major, i després gira a l'esquerra.» */
   function inici(rt, t) {
-    const p0 = rt.passos[0], p1 = rt.passos[1];
+    const p0 = rt.passos[0], p1 = rt.passos[seguent(rt, 0, true)];
     const DIRS = ['cap al nord', 'cap al nord-est', "cap a l'est", 'cap al sud-est', 'cap al sud', 'cap al sud-oest', "cap a l'oest", 'cap al nord-oest'];
     const dir = T(t, DIRS[Math.round(rumb(rt.pts[0], rt.pts[Math.min(1, rt.pts.length - 1)]) / 45) % 8]);
     const via = p0 && (p0.nom || (p0.ref || '').split(';')[0]);
@@ -842,6 +889,6 @@
     return n ? { accio: 'desti', q: n, verb } : { accio: 'res' };
   }
 
-  g.NAV = { interpretaOrdre, horaDita, transitRuta, retardDes, llegeixUbicacio, horaSortida, dinsZona, zonesRuta, avisosRuta, trosDavant, sortides, marcaSortides, sortidesPerPassar, sortidaFalsa, esSortida, descodifica, dist, rumb, difAngle, projecta, destins, model, semafors, marcaSemafors, ordreSemafor, progres, puntA, pasActual, limitA, velPas,
+  g.NAV = { interpretaOrdre, horaDita, transitRuta, retardDes, llegeixUbicacio, horaSortida, dinsZona, zonesRuta, avisosRuta, trosDavant, sortides, marcaSortides, sortidesPerPassar, sortidaFalsa, esSortida, descodifica, dist, rumb, difAngle, projecta, destins, model, semafors, indexSemafors, semaforsRuta, seguent, marcaSemafors, ordreSemafor, progres, puntA, pasActual, limitA, velPas,
     accio, accioInf, carrilsPer, capA, quinsCarrils, fraseCarrils, distVeu, distText, frase, inici, puntsAvis, avisToca, radarsRuta, arribada };
 })(typeof window !== 'undefined' ? window : globalThis);

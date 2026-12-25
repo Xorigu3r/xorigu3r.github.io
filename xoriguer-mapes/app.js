@@ -2,7 +2,7 @@
 import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { estil, posaEscuts, RUTA } from './estil.js';
 
-export const VERSIO = '0.8.35';
+export const VERSIO = '0.8.39';
 const NAV = window.NAV, I18N = window.I18N;
 const T_ = (s, v) => I18N.t(s, v);
 const $ = (s) => document.querySelector(s);
@@ -610,6 +610,13 @@ function microGran(on) {
 /* Fins quan dura (més o menys) la frase que es diu ara. Els avisos «info» (el temps) esperen que acabi: a la prova del 17/12/2026
    «Compte: pluja» va tallar «Ves cap al nord per…» just en sortir. Els girs, en canvi, parlen de seguida. */
 let parlaFins = 0;
+const veuNat = () => NATIU && AJ.neural !== false && !!neuralEstat[idVeu()]?.instalada;
+/** Deixa fetes les frases que es diran (per ordre), exactament amb el text que dirà diu(). */
+function preparaFrases(textos) {
+  if (!veuNat()) return;
+  textos = [...new Set(textos.filter(Boolean).map(perDir))];
+  if (textos.length) NP.neural.precarrega({ idioma: idVeu(), textos, ritme: +AJ.ritme || 1 }).catch(() => {});
+}
 const perDir = (t) => String(t).replace(/\b([A-Z]{1,3})-(\d+[A-Za-z]?)\b/g, '$1 $2');
 function diu(text, tipus = 'gir') {
   if (silenci || !text) return;
@@ -1056,8 +1063,18 @@ async function calcula(origen, desti, o, rumbIni, alternatives = 0, ex = {}) {
   }).sort((a, b) => a.s - b.s);
   return alternatives ? rts : rts[0];
 }
+/** Semàfors d'Espanya i Andorra (www/semafors.json, eines/semafors.py): es carreguen amb la primera ruta. */
+let semOSM = null;
+const semaforsOSM = () => (semOSM ||= fetch('semafors.json').then((r) => r.json()).then((j) => NAV.indexSemafors(j.d)).catch(() => { semOSM = null; return null; }));
 /** Límits de velocitat i peatges de la ruta (segona petició; la navegació no l'espera). */
 async function limits(rt) {
+  const posaSemafors = async (mes) => {
+    rt.semafors = NAV.semaforsRuta(rt, await semaforsOSM(), mes);
+    NAV.marcaSemafors(rt);
+    if (rutaPintada === rt) pintaSemafors(rt);
+    if (nav && nav.rt === rt) nav.idx = -1;   // torna a pintar la maniobra (pot tenir semàfor)
+  };
+  await posaSemafors(rt.semafors);   // els de l'app, de seguida (i encara que el servidor no respongui)
   try {
     const j = await valhalla('trace_attributes', ({
       encoded_polyline: rt.geometria, shape_match: 'edge_walk', costing: 'auto',
@@ -1066,11 +1083,10 @@ async function limits(rt) {
         'edge.road_class', 'edge.use', 'edge.end_heading', 'node.intersecting_edge.use', 'node.intersecting_edge.driveability',
         'node.intersecting_edge.begin_heading'], action: 'include' } }), [rt.pts[0], rt.pts[rt.pts.length - 1]]);
     const m = NAV.model({ routes: [{ geometry: rt.geometria, legs: [], duration: rt.s }] }, j.edges || []);
-    rt.limits = m.limits; rt.peatge = m.peatge; rt.semafors = m.semafors; rt.sortides = m.sortides;
+    rt.limits = m.limits; rt.peatge = m.peatge; rt.sortides = m.sortides;
     rt.tunels = tunelsRuta(j.edges || [], m.acum);
-    NAV.marcaSemafors(rt); NAV.marcaSortides(rt);
-    if (rutaPintada === rt) pintaSemafors(rt);
-    if (nav && nav.rt === rt) nav.idx = -1;   // torna a pintar la maniobra (pot tenir semàfor)
+    NAV.marcaSortides(rt);
+    await posaSemafors(m.semafors);
   } catch {}
   return rt;
 }
@@ -1165,7 +1181,10 @@ async function previsio(lloc) {
   desti.setLngLat([lloc.lon, lloc.lat]).addTo(map);
   pintaFitxa(lloc);
   treuLlocs(); document.querySelectorAll('.pestanya').forEach((b) => b.setAttribute('aria-selected', 'false'));
+  if (veuNat()) NP.neural.prepara({ idioma: idVeu() }).catch(() => {});   // el model triga 2 s a carregar-se: que ja hi sigui
   await recalculaPrev();
+  const rt = prev?.lloc === lloc && prev.rts[prev.sel];
+  if (rt && !nav) preparaFrases([enVeu(() => NAV.inici(rt, T_))]);
 }
 /* -------------------- Fitxa del lloc (com la de Google Maps, amb dades obertes) --------------------
    D'OpenStreetMap, per Nominatim (el seu cercador oficial, amb les dades extra): horari, telèfon, web, estrelles dels hotels
@@ -2114,9 +2133,9 @@ async function comenca(simula) {
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
   if (NATIU) { NP.awake.keepAwake().catch(() => {}); NP.nav.pip({ actiu: true }).catch(() => {}); if (AJ.neural !== false) NP.neural.prepara({ idioma: idVeu() }).catch(() => {}); if (!simula) { gpsNatiu(true); configAparcat(true); } }
   // Com Apple Maps: en començar sempre diu cap on anar i, si el primer gir és a prop, «i després…» (també aturat)
-  const p1 = rt.passos[1];
-  if (p1 && p1.ini < 400) nav.dits.add('1:aprop'), nav.dits.add('1:lluny');   // ja es diu amb «i després...»
-  if (p1 && p1.ini < 80) nav.dits.add('1:ara');
+  const i1 = NAV.seguent(rt, 0, true), p1 = rt.passos[i1];
+  if (p1 && p1.ini < 400) for (const q of ['aprop', 'lluny', 'avisat']) nav.dits.add(i1 + ':' + q);   // ja es diu amb «i després...»
+  if (p1 && p1.ini < 80) nav.dits.add(i1 + ':ara');
   diu(() => NAV.inici(rt, T_));
   if (simula) { sim = { al: 0, mult: 1, timer: setInterval(pasSim, 200) }; $('#b-sim-vel').textContent = '×1'; }
   else if (jo) posicio(jo);
@@ -2686,7 +2705,7 @@ function zoomVel(kmh) {
 function zoomNav(vel, rt, al) {
   let z = zoomVel(vel * 3.6);
   if (rt && al != null) {
-    const idx = NAV.pasActual(rt, al), seg = rt.passos[idx + 1];
+    const idx = NAV.seguent(rt, NAV.pasActual(rt, al)) - 1, seg = rt.passos[idx + 1];
     const m = seg ? seg.ini - al : Infinity;
     // A prop del gir (uns 12 s abans i, com a mínim, 250 m): s'acosta; a l'autovia, menys (a 120 km/h es veu poc tros)
     if (seg && seg.tipus !== 'continue' && !seg.mut && m < Math.max(250, vel * 12)) z = Math.max(z, vel > 22 ? 16 : 16.8);
@@ -2829,47 +2848,50 @@ function posicio(p, durada = 1000) {
     return;
   }
   // Maniobra següent
-  const idx = NAV.pasActual(rt, al), seg = rt.passos[idx + 1];
+  // ic: el pas on som; idx + 1: el proper gir de debò (els canvis de nom de la carretera no compten)
+  const ic = NAV.pasActual(rt, al), idx = NAV.seguent(rt, ic) - 1, seg = rt.passos[idx + 1];
   // Parada feta: ja no es torna a passar per allà si cal recalcular
-  if (nav.parada) { const ip = rt.passos.findIndex((x) => x.parada); if (ip >= 0 && idx >= ip) { nav.t0 = Date.now(); nav.condZero = NAV.arribada(rt, 0).s - a.s; nav.descansDit = false; nav.parada = (nav.mes || []).shift() || null; pintaParades(); desaEnCurs(); if (nav.parada) recalcula(posActual(), true, ''); } }
+  if (nav.parada) { const ip = rt.passos.findIndex((x) => x.parada); if (ip >= 0 && ic >= ip) { nav.t0 = Date.now(); nav.condZero = NAV.arribada(rt, 0).s - a.s; nav.descansDit = false; nav.parada = (nav.mes || []).shift() || null; pintaParades(); desaEnCurs(); if (nav.parada) recalcula(posActual(), true, ''); } }
   zbeNav(al); avisosNav(al, vel); propostes(al, a, vel, p); if (AJ.meteo) meteoNav(al, a); else senyalMeteo('');
   if (!seg) return;
   const m = seg.ini - al;
-  if (idx !== nav.idx) {
-    const cur = rt.passos[idx], via = (cur.nom || '').split(';')[0].trim() || (cur.ref || '').split(';')[0];
+  if (ic !== nav.ic || idx !== nav.idx) {
+    nav.ic = ic;
+    const cur = rt.passos[ic], via = (cur.nom || '').split(';')[0].trim() || (cur.ref || '').split(';')[0];
     $('#via-actual').hidden = !via; $('#via-actual').textContent = via;
   }
-  if (idx !== nav.idx) { nav.idx = idx; pintaManiobra(rt, idx); if (m > 4000 && rt.passos[idx].tipus !== 'depart') segueix(rt.passos[idx], m); }
+  if (idx !== nav.idx) { nav.idx = idx; pintaManiobra(rt, idx); if (m > 4000 && rt.passos[ic].tipus !== 'depart') segueix(rt.passos[ic], m); }
   $('#man-dist').textContent = NAV.distText(m, LOC());
   if (COTXE) estatCotxe(rt, idx, seg, m, a, lim);
   if (NATIU) notificaGir(idx, seg, m, a);
   // Veu
   // La veu natural tarda 1-2 s a començar: s'avisa una mica abans perquè la frase arribi a temps
   // (i la posició del GPS arriba ~1 s tard: a la prova del 18/12/2026 els girs arribaven tard)
-  const retard = (NATIU && AJ.neural !== false && neuralEstat[idVeu()]?.instalada ? vel * 2.5 : vel * 1);
-  let quan = NAV.avisToca(seg, idx + 1, Math.max(0, m - retard), Math.max(vel, NAV.velPas(rt.passos[idx]) * 0.9), nav.dits);
+  const retard = veuNat() ? vel * 1.5 : vel * 1;   // les frases ja solen estar fetes (0.8.37); abans, 2,5 s
+  // La veu mira el proper gir que es diu
+  const iv = NAV.seguent(rt, ic, true) - 1, segV = rt.passos[iv + 1], mV = segV.ini - al;
+  let quan = NAV.avisToca(segV, iv + 1, Math.max(0, mV - retard), Math.max(vel, NAV.velPas(rt.passos[iv]) * 0.9), nav.dits);
   // Mode tranquil: el primer avís de lluny només a les sortides d'autovia; a la resta, només «a prop» i «ara»
-  if (quan === 'lluny' && (AJ.parla === 'tranquil' || AJ.parla === 'girs') && !NAV.esSortida(seg)) { nav.dits.add(idx + 1 + ':lluny'); quan = null; }
+  if (quan === 'lluny' && (AJ.parla === 'tranquil' || AJ.parla === 'girs') && !NAV.esSortida(segV)) { nav.dits.add(iv + 1 + ':lluny'); quan = null; }
   if (quan) {
-    nav.dits.add(idx + 1 + ':' + quan);
-    if (quan === 'ara') nav.dits.add(idx + 1 + ':aprop'), nav.dits.add(idx + 1 + ':mig'), nav.dits.add(idx + 1 + ':lluny');
-    if (quan === 'aprop') nav.dits.add(idx + 1 + ':lluny'), nav.dits.add(idx + 1 + ':mig');
-    if (quan === 'mig') nav.dits.add(idx + 1 + ':lluny');
-    diu(() => fraseGir(rt, idx, quan, m, vel, al));
+    nav.dits.add(iv + 1 + ':' + quan);
+    // «avisat»: la frase curta de la rotonda («Agafa la segona sortida») només val si ja s'ha dit que ve una rotonda
+    if (quan !== 'ara') nav.dits.add(iv + 1 + ':avisat');
+    else { const k = rt.passos.findIndex((x, n) => n > iv + 1 && !x.mut); if (k > 0 && rt.passos[k].ini - segV.ini < 150) nav.dits.add(k + ':avisat'); }
+    if (quan === 'ara') nav.dits.add(iv + 1 + ':aprop'), nav.dits.add(iv + 1 + ':mig'), nav.dits.add(iv + 1 + ':lluny');
+    if (quan === 'aprop') nav.dits.add(iv + 1 + ':lluny'), nav.dits.add(iv + 1 + ':mig');
+    if (quan === 'mig') nav.dits.add(iv + 1 + ':lluny');
+    diu(() => fraseGir(rt, iv, quan, mV, vel, al));
   }
-  // La veu natural: deixa preparades les frases del gir que ve (així sonen a l'instant, sense esperar)
-  // Es tornen a preparar cada 40 m si han canviat: la frase depèn d'on ets («al segon semàfor» passa a ser «al proper
-  // semàfor», i els semàfors i les sortides arriben uns segons després de començar). Si la que es diu no és la preparada,
-  // s'ha de fer a l'últim moment i arriba tard.
-  if (NATIU && AJ.neural !== false && neuralEstat[idVeu()]?.instalada && (nav.prepGir !== idx || Math.abs(al - (nav.prepAl ?? -1e9)) >= 40)) {
-    nav.prepGir = idx; nav.prepAl = al;
-    const vv = Math.max(vel, NAV.velPas(rt.passos[idx]) * 0.9), pa = NAV.puntsAvis(vv);
-    const textos = ['ara', 'aprop', 'mig', 'lluny'].filter((q) => pa[q] && !nav.dits.has(idx + 1 + ':' + q) && (q === 'ara' || m > pa[q])).map((q) => enVeu(() => fraseGir(rt, idx, q, pa[q], vv, al)));
-    const clau = textos.join('|');
-    if (clau && clau !== nav.prepTxt) { nav.prepTxt = clau; NP.neural.precarrega({ idioma: idVeu(), textos, ritme: +AJ.ritme || 1 }).catch(() => {}); }
+  // La veu natural: deixa preparades les frases que vindran (així sonen a l'instant, sense esperar). Es miren cada 40 m: poden
+  // canviar (la velocitat, i els semàfors i les sortides, que arriben uns segons després de començar).
+  if (veuNat() && (nav.prepGir !== iv || Math.abs(al - (nav.prepAl ?? -1e9)) >= 40)) {
+    nav.prepGir = iv; nav.prepAl = al;
+    const textos = enVeu(() => frasesQueVenen(rt, iv, al, vel, retard)), clau = textos.join('|');
+    if (clau && clau !== nav.prepTxt) { nav.prepTxt = clau; preparaFrases(textos); }
   }
   // A punt de passar una sortida que no és la bona: «Aquesta no, és la següent» (uns 6 s abans, com a mínim 120 m)
-  const falsa = NAV.esSortida(seg) ? NAV.sortidaFalsa(seg, al, Math.max(120, vel * 6)) : null;
+  const falsa = NAV.esSortida(segV) ? NAV.sortidaFalsa(segV, al, Math.max(120, vel * 6)) : null;
   if (falsa && !nav.dits.has('falsa:' + Math.round(falsa.al))) {
     nav.dits.add('falsa:' + Math.round(falsa.al));
     const t = () => (falsa.queden ? T_('Aquesta sortida no: continua.') : T_('Aquesta sortida no: és la següent.'));
@@ -2879,15 +2901,39 @@ function posicio(p, durada = 1000) {
   radars(al, vel);
   avisLimit(rt, al, vel, lim);
 }
+/** Les frases que es diran aviat, per ordre: les del gir que ve, les dels dos següents (en girs seguits no hi ha temps de fer-les
+ *  entre l'un i l'altre) i la del proper radar. Cada una, tal com sonarà al punt on s'ha de dir. */
+function frasesQueVenen(rt, iv, al, vel, retard) {
+  const out = [];
+  let j = iv + 1, des = al, abans = null;
+  while (rt.passos[j]?.mut) j++;   // «surt de la rotonda» no es diu
+  for (let n = 0; n < 3 && j < rt.passos.length; n++) {
+    const p = rt.passos[j], v = Math.max(n ? 0 : vel, NAV.velPas(rt.passos[j - 1]) * 0.9), pa = NAV.puntsAvis(v), lloc = p.ini - des;
+    const dit = (q) => nav.dits.has(j + ':' + q);
+    const lluny = (AJ.parla === 'tranquil' || AJ.parla === 'girs') && !NAV.esSortida(p) ? [] : ['lluny'];
+    for (const q of n ? ['aprop', 'ara'] : [...lluny, 'mig', 'aprop', 'ara']) {
+      if (!pa[q] || dit(q) || (q !== 'ara' && lloc < Math.max(pa.ara * 1.5, n ? 0 : pa[q]))) continue;
+      if (q === 'mig' && !NAV.esSortida(p) && !p.carrils) continue;
+      const m = Math.min(pa[q], lloc), avisat = dit('avisat') || lloc > pa.ara * 1.5 || (abans != null && p.ini - abans < 150);
+      out.push(fraseGir(rt, j - 1, q, m, v, Math.max(des, p.ini - pa[q] - (n ? v * 1.5 : retard)), avisat));
+    }
+    abans = p.ini; des = p.ini;
+    do j++; while (rt.passos[j]?.mut);
+  }
+  const r = AJ.radars && nav.radars.find((x) => x.al > al && x.al - al < 5000 && !(x.t === 'tram' && x.fiTram) && !nav.radarsDits.has(x.id));
+  if (r) out.splice(2, 0, fraseRadar(r));
+  return out;
+}
 /** Frase d'un gir. Com Apple, diu la distància rodona de l'avís («D'aquí a 600 metres»), no la que hi ha just en aquell moment. */
-function fraseGir(rt, idx, quan, m, vel, al) {
+function fraseGir(rt, idx, quan, m, vel, al, avisat = nav.dits.has(idx + 1 + ':avisat')) {
   const seg = rt.passos[idx + 1];
   const p2 = AJ.parla === 'tot' || ((AJ.parla === 'tranquil' || AJ.parla === 'girs') && NAV.esSortida(seg)) ? seg : { ...seg, carrils: null };
-  const lim = quan === 'ara' ? 0 : NAV.puntsAvis(Math.max(vel, NAV.velPas(rt.passos[idx]) * 0.9))[quan];
+  const pa = NAV.puntsAvis(Math.max(vel, NAV.velPas(rt.passos[idx]) * 0.9));
+  const lim = quan === 'ara' ? 0 : pa[quan];
   // sempre la distància rodona de l'avís: així la frase és la mateixa que s'ha deixat preparada i sona a l'instant
   const d = lim && m > lim * 0.6 ? lim : m;
   // «i després...»: el pas següent que es diu (no el «surt de la rotonda» ni els canvis de nom, que no es diuen)
-  return NAV.frase(p2, d, quan, T_, LOC(), rt.passos.slice(idx + 2).find((x) => !x.mut), NAV.ordreSemafor(rt, al, seg), NAV.sortidesPerPassar(seg, al));
+  return NAV.frase({ ...p2, avisat }, d, quan, T_, LOC(), rt.passos.slice(idx + 2).find((x) => !x.mut), NAV.ordreSemafor(rt, al, seg), NAV.sortidesPerPassar(seg, al));
 }
 /* -------------------- Avís de velocitat: xiulet (o veu) si es passa el límit més del marge durant 3 s; cada 30 s com a molt -------------------- */
 let excesDes = 0, excesDit = 0;
@@ -3192,6 +3238,13 @@ function avisLimit(rt, al, vel, lim) {
     return;
   }
 }
+/** Curt, com va demanar l'usuari: «Radar 80.» (la distància ja surt a la pantalla). */
+function fraseRadar(r) {
+  const v = r.v;
+  if (r.c === 'FR') return v ? T_('Zona de control {v}.', { v }) : T_('Zona de control.');
+  if (r.t === 'tram') return v ? T_('Tram de control {v}.', { v }) : T_('Tram de control.');
+  return v ? T_('Radar {v}.', { v }) : T_('Radar.');
+}
 function radars(al, vel) {
   if (!AJ.radars || !nav.radars.length) { $('#radar-avis').hidden = true; return; }
   const avis = vel >= 22 ? 1000 : 500;
@@ -3242,12 +3295,7 @@ function radars(al, vel) {
   $('#radar-avis').innerHTML = `<span class="r-icona">${RADAR_SVG}</span><div><b>${esc(nom)} · ${esc(NAV.distText(Math.max(0, m), LOC()))}</b>${r.v ? `<small>${esc(T_('Límit {v}', { v: r.v }))}</small>` : ''}</div>`;
   if (!nav.radarsDits.has(r.id)) {
     nav.radarsDits.add(r.id);
-    diu(() => {
-      const d = NAV.distVeu(m, T_, LOC());
-      let t = fr ? T_('Zona de control de velocitat.') : r.t === 'tram' ? T_('Tram de control de velocitat a {d}.', { d }) : T_('Radar a {d}.', { d });
-      if (r.v) t += ' ' + T_('Límit {v}.', { v: r.v });
-      return t;
-    }, 'radar');
+    diu(() => fraseRadar(r), 'radar');
   }
 }
 

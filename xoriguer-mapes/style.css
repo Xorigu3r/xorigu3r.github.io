@@ -333,7 +333,7 @@ body:not(.explora) .cerca-caixa, body.previsio-on .cerca-caixa { display: none; 
 .xip-mapa { flex: none; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 18px; padding: 5px 13px 5px 5px; background: #FFFFFF; color: #1C1C1E;
   font: 600 .92rem system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.18); white-space: nowrap; }
 .xip-mapa .poi-ic { width: 24px; height: 24px; background-size: 15px 15px; }
-.xip-mapa[aria-pressed="true"] { background: #1C1C1E; color: #FFFFFF; }
+.xip-mapa[aria-pressed="true"] { background: #1E2A3B; color: #FFFFFF; }
 .cerca-caixa:has(#desats:not([hidden])) .xips-mapa, .cerca-caixa:has(#cerca-res:not([hidden])) .xips-mapa { display: none; }
 .marca-xip { display: flex; align-items: center; gap: 3px; cursor: pointer; }
 .marca-xip .poi-ic { width: 28px; height: 28px; background-size: 17px 17px; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.35); }

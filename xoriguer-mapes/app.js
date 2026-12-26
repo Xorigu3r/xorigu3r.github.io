@@ -2,7 +2,7 @@
 import * as maplibregl from './vendor/maplibre-gl.mjs';
 import { estil, posaEscuts, RUTA } from './estil.js';
 
-export const VERSIO = '0.8.39';
+export const VERSIO = '0.8.40';
 const NAV = window.NAV, I18N = window.I18N;
 const T_ = (s, v) => I18N.t(s, v);
 const $ = (s) => document.querySelector(s);
@@ -398,23 +398,23 @@ function capes() {
   const abans = map.getLayer('nom-aigua') ? 'nom-aigua' : undefined;
   // Rutes alternatives (com Apple Maps: blau clar, i es poden tocar per triar-les)
   if (!map.getLayer('alt-vora')) map.addLayer({ id: 'alt-vora', type: 'line', source: 'rutes-alt', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': RUTA.altVora, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5, 12, 9, 18, 22] } }, abans);
+    paint: { 'line-color': RUTA.altVora, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5, 12, 9, 18, 22, 20, 42, 22, 66] } }, abans);
   if (!map.getLayer('alt')) map.addLayer({ id: 'alt', type: 'line', source: 'rutes-alt', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': RUTA.alternativa, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17] } }, abans);
+    paint: { 'line-color': RUTA.alternativa, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17, 20, 34, 22, 54] } }, abans);
   if (!map.getLayer('ruta-vora')) map.addLayer({ id: 'ruta-vora', type: 'line', source: 'ruta', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': RUTA.vora, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5, 12, 9, 18, 22] } }, abans);
+    paint: { 'line-color': RUTA.vora, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5, 12, 9, 18, 22, 20, 42, 22, 66] } }, abans);
   if (!map.getLayer('ruta')) map.addLayer({ id: 'ruta', type: 'line', source: 'ruta', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': RUTA.color, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17] } }, abans);
+    paint: { 'line-color': RUTA.color, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17, 20, 34, 22, 54] } }, abans);
   // Els 2 km de davant del cotxe van en una font a part i petita: es retallen a cada moment sense tornar a enviar tota la ruta
   if (!map.getSource('ruta-cap')) map.addSource('ruta-cap', { type: 'geojson', data: geoCap });
   if (!map.getLayer('ruta-cap-vora')) map.addLayer({ id: 'ruta-cap-vora', type: 'line', source: 'ruta-cap', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': RUTA.vora, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5, 12, 9, 18, 22] } }, 'ruta');
+    paint: { 'line-color': RUTA.vora, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5, 12, 9, 18, 22, 20, 42, 22, 66] } }, 'ruta');
   if (!map.getLayer('ruta-cap')) map.addLayer({ id: 'ruta-cap', type: 'line', source: 'ruta-cap', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': RUTA.color, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17] } }, abans);
+    paint: { 'line-color': RUTA.color, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17, 20, 34, 22, 54] } }, abans);
   // Retencions sobre la ruta (com Apple Maps: taronja = lent, vermell = retencions, granat = aturat)
   if (!map.getSource('transit')) map.addSource('transit', { type: 'geojson', data: geoTransit });
   if (!map.getLayer('transit')) map.addLayer({ id: 'transit', type: 'line', source: 'transit', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['match', ['get', 'nivell'], 4, '#B3001B', 3, '#FF3B30', '#FF9F0A'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17] } }, abans);
+    paint: { 'line-color': ['match', ['get', 'nivell'], 4, '#B3001B', 3, '#FF3B30', '#FF9F0A'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 12, 6.5, 18, 17, 20, 34, 22, 54] } }, abans);
   if (!map.hasImage('radar-ic')) map.addImage('radar-ic', iconaRadarMapa(), { pixelRatio: 2 });
   if (!map.getLayer('radars')) map.addLayer({ id: 'radars', type: 'symbol', source: 'radars', minzoom: 11,
     layout: { 'icon-image': 'radar-ic', 'icon-size': ['interpolate', ['linear'], ['zoom'], 11, 0.8, 15, 1.3], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });

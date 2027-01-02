@@ -1,0 +1,140 @@
+/* Xoriguer Galeria — estil «Mat»: gris fosc mat, pla i sobri, com el «Mat» del launcher Full (../Full-Launcher/ESTIL-MAT.md).
+ * Va a sobre de «Full» (data-full + data-mat): la mateixa disposició (pantalla partida), sense metall, reflexos, ombres ni resplendors. Un sol accent: --accent.
+ * S'ha de carregar l'últim. Al final, «Com el launcher Full» en metall: l'estil «Full» amb el color triat al launcher (data-accent sense data-mat). */
+html[data-mat][data-tema] {
+  --fons: #1F2225; --fons-a: #25282C; --fons-b: #1B1D20; --fons2: #2A2D31; --fons3: #363A40; --linia: rgba(255,255,255,.14);
+  --crema: #F1F2F3; --suau: #B4B8BE; --taronja: var(--accent); --taronja-fosc: var(--accent); --turq: var(--accent); --turq-clar: var(--accent); --rosa: var(--accent);
+  --fosc: #1C1E21; --pla: linear-gradient(180deg, #25282C 0%, #1B1D20 55%, #202327 100%); --carta: linear-gradient(135deg, #2F3237, #25282C); --fil: rgba(255,255,255,.094);
+  --disc: var(--carta); --anell: inset 0 0 0 .8px rgba(255,255,255,.14); --anell-ambre: none; --vel: none; --metall: none; --ratlla: linear-gradient(var(--fil), var(--fil));
+  background: #1F2225;
+}
+html[data-mat][data-tema] body { background: var(--pla) fixed; }
+html[data-mat][data-tema] .ic { stroke-width: 1.5; }
+html[data-mat][data-tema] :is(h1, h2, h3, b, .cap, .cap-grup) { text-shadow: none; }
+html[data-mat][data-tema] h3, html[data-mat][data-tema] .suau { color: var(--suau); text-shadow: none; }
+
+/* ---------- capçalera i barra de pestanyes ---------- */
+html[data-mat][data-tema] .plec svg { display: none; }
+html[data-mat][data-tema] .marca-x path { fill: var(--crema); }
+html[data-mat][data-tema] .marca-x path:not(:first-child) { fill: var(--accent); }
+html[data-mat][data-tema] .vista-cap h1 { font-size: 1.3rem; text-transform: uppercase; letter-spacing: .01em; text-shadow: none; padding-left: 11px; background: linear-gradient(var(--accent), var(--accent)) 0 50% / 2.5px 82% no-repeat; }
+@media (max-width: 899px) {
+  html[data-mat][data-tema] .cap:not(.partida) { padding-bottom: 6px; border-bottom: 1px solid var(--fil); }
+  html[data-mat][data-tema] .cap:not(.partida) .plec { display: none; }
+  html[data-mat][data-tema] .cap::before { background: #25282C; -webkit-mask: none; mask: none; }
+  html[data-mat][data-tema] .cap .ic-boto { background: none; }
+  html[data-mat][data-tema] .nav { margin: 4px 12px calc(10px + env(safe-area-inset-bottom)); padding: 4px 6px; border-radius: 26px; background: var(--carta); box-shadow: inset 0 0 0 .8px var(--fil); }
+  html[data-mat][data-tema] .nav button { color: var(--crema); }
+  html[data-mat][data-tema] .nav button.actiu { color: var(--accent); background: none; }
+  html[data-mat][data-tema] .nav button.actiu .ic { color: var(--accent); filter: none; }
+  html[data-mat][data-tema] .nav button::after { display: none; }
+}
+@media (min-width: 900px) {
+  html[data-mat][data-tema] .lateral { background: none; border-right: 1px solid var(--fil); }
+  html[data-mat][data-tema] .nav button.actiu { background: var(--carta); color: var(--crema); box-shadow: inset 0 0 0 1.2px var(--accent); }
+  html[data-mat][data-tema] .nav button.actiu .ic { background: none; color: var(--accent); }
+}
+
+/* ---------- botons i camps ---------- */
+html[data-mat][data-tema] button:where(:not(.ic-boto, .discret, .nav button, .menu button, .cel, .album, .record, .colleccions button, .tria-grup, .rapid-maneta, .boto-play,
+    .ed-pestanyes button, .ed-filtres button, .ed-xips button, .botons-num button, .suggeriments button, .tria-llista button, .avis button, .visor-fletxa, .xtema button)) { background: var(--carta); color: var(--crema); border: 1px solid rgba(255,255,255,.14); box-shadow: none; }
+html[data-mat][data-tema] button:where(:not(.ic-boto, .discret, .nav button, .menu button, .cel, .album, .record, .colleccions button, .tria-grup, .rapid-maneta, .boto-play,
+    .ed-pestanyes button, .ed-filtres button, .ed-xips button, .botons-num button, .suggeriments button, .tria-llista button, .avis button, .visor-fletxa, .xtema button)):active:not(:disabled) { box-shadow: none; }
+html[data-mat][data-tema] button.primari, html[data-mat][data-tema] button.primari:active:not(:disabled) { background: var(--accent); color: var(--fosc); border: 1px solid transparent; box-shadow: none; }
+html[data-mat][data-tema] button.perill { background: var(--carta); color: #FFA29E; border-color: rgba(240,129,126,.5); box-shadow: none; }
+html[data-mat][data-tema] :is(.colleccions button, .suggeriments button, .botons-num button, .ed-xips button) { background: var(--carta); border: 1px solid var(--fil); color: var(--crema); }
+html[data-mat][data-tema] .colleccions button .ic { color: var(--crema); }
+html[data-mat][data-tema] :is(.botons-num button.on, .ed-xips button.on) { background: var(--carta); border-color: var(--accent); color: var(--accent); box-shadow: none; }
+html[data-mat][data-tema] :is(input[type=text], input[type=search], input[type=number], select, textarea) { background: #1F2225; border: 1px solid var(--linia); border-radius: 14px; color: var(--crema); }
+html[data-mat][data-tema] :is(input, select, textarea):focus { border-color: var(--accent); }
+html[data-mat][data-tema] :is(input, textarea)::placeholder { color: var(--suau); opacity: 1; }
+html[data-mat][data-tema] .cerca { background: var(--carta); border: 1px solid var(--fil); border-radius: 24px; }
+html[data-mat][data-tema] .cerca input { background: transparent; border: 0; }
+html[data-mat][data-tema] option { background: #2A2D31; color: #F1F2F3; }
+html[data-mat][data-tema] .interruptor input:checked + i { background: var(--accent); }
+html[data-mat][data-tema] .interruptor input:checked + i::after { background: var(--fosc); }
+html[data-mat][data-tema] :focus-visible { outline-color: var(--accent); }
+
+/* ---------- fotos, àlbums, records ---------- */
+html[data-mat][data-tema] .cap-grup { text-shadow: none; }
+html[data-mat][data-tema] .cap-grup.mes .t { color: var(--crema); }
+html[data-mat][data-tema] .cel { background: #2A2D31; }
+html[data-mat][data-tema] .cel.sel { background: rgba(var(--accent-rgb), .28); }
+html[data-mat][data-tema] body.seleccionant .cel.sel .marca-sel::after { border-color: var(--fosc); }
+html[data-mat][data-tema] .album .portada { background: #2A2D31; box-shadow: inset 0 0 0 .8px var(--fil); }
+html[data-mat][data-tema] .album b { color: var(--crema); text-shadow: none; }
+html[data-mat][data-tema] .record { border: 1px solid var(--fil); box-shadow: none; }
+html[data-mat][data-tema] .titol-seccio { color: var(--suau); }
+html[data-mat][data-tema] .rapid-maneta { background: #2F3237; border-color: var(--accent); box-shadow: none; }
+html[data-mat][data-tema] .rapid-bombolla { background: #2F3237; color: var(--crema); border: 1px solid var(--accent); box-shadow: none; }
+html[data-mat][data-tema] .avis-parcial { background: var(--carta); border-color: var(--fil); }
+html[data-mat][data-tema] .barra-sel { background: #25282C; border-bottom: 1px solid var(--fil); }
+html[data-mat][data-tema] .barra-sel b { color: var(--accent); }
+html[data-mat][data-tema] .roda { border-color: rgba(255,255,255,.2); border-top-color: var(--accent); }
+
+/* ---------- visor i editor ---------- */
+html[data-mat][data-tema] .visor-fons { background: #1F2225; }
+html[data-mat][data-tema] .visor-dalt { background: linear-gradient(rgba(31,34,37,.9), rgba(31,34,37,0)); }
+html[data-mat][data-tema] .visor-baix { background: linear-gradient(rgba(31,34,37,0), rgba(31,34,37,.9)); }
+html[data-mat][data-tema] :is(.visor-pos, .visor-fletxa, .boto-play) { background: rgba(42,45,49,.82); }
+html[data-mat][data-tema] .visor-gir { background: #2F3237; border-color: var(--linia); box-shadow: none; }
+html[data-mat][data-tema] .editor { background: var(--pla); }
+html[data-mat][data-tema] .ed-carrega { background: rgba(31,34,37,.7); }
+html[data-mat][data-tema] .ed-pestanyes { border-top-color: var(--fil); }
+html[data-mat][data-tema] .ed-retall { box-shadow: 0 0 0 9999px rgba(31,34,37,.66); }
+
+/* ---------- diàlegs, menús, avisos, opcions ---------- */
+html[data-mat][data-tema] :is(.fons-dialeg, .fons-menu.full) { background: rgba(27,29,32,.72); }
+html[data-mat][data-tema] .dialeg { background: linear-gradient(135deg, #33373C, #282B2F); border: 1px solid rgba(255,255,255,.12); box-shadow: none; }
+html[data-mat][data-tema] .menu { background: #2F3237; border: 1px solid rgba(255,255,255,.12); box-shadow: none; }
+html[data-mat][data-tema] .menu button:hover, html[data-mat][data-tema] .menu button:active { background: #3A3E44; }
+html[data-mat][data-tema] .menu button .ic { color: var(--crema); }
+html[data-mat][data-tema] .menu button.perill, html[data-mat][data-tema] .menu button.perill .ic { color: #FFA29E; }
+html[data-mat][data-tema] .menu button.perill { background: none; border-color: transparent; }
+html[data-mat][data-tema] :is(.menu-cap, .menu hr) { border-color: var(--fil); }
+html[data-mat][data-tema] .dialeg-cos h3 { color: var(--accent); }
+html[data-mat][data-tema] .avis { background: #3A3E44; color: var(--crema); border: 1px solid rgba(255,255,255,.16); box-shadow: none; }
+html[data-mat][data-tema] .avis button { color: var(--accent); }
+html[data-mat][data-tema] .xtema button { background: var(--carta); border: 1.5px solid rgba(255,255,255,.14); color: var(--crema); }
+html[data-mat][data-tema] .xtema button[aria-pressed="true"] { background: var(--carta); border-color: var(--accent); box-shadow: none; }
+
+/* ---------- passar full: el dors llis, sense la brillantor del metall ---------- */
+html[data-mat][data-tema] .gir-fons { background: var(--pla); }
+html[data-mat][data-tema] .gir-dors { background: #3A3E44; }
+html[data-mat][data-tema] .gir-brill { opacity: .22; }
+html[data-mat][data-tema] .gir-ombra { opacity: .6; }
+
+/* ---------- pantalla partida: una planxa llisa amb una ratlla fina en lloc del plec de metall ---------- */
+html[data-mat][data-tema] .cap.partida { border: 0; }
+html[data-mat][data-tema] .cap.partida .dalt-fons { background: linear-gradient(180deg, #25282C, #202327) top / 100% var(--cap-h) no-repeat, #202327; }
+html[data-mat][data-tema] .cap.partida .plec { top: 0; bottom: auto; left: -2px; right: 0; height: 40px; border: 1px solid rgba(255,255,255,.14); border-width: 1px 1px 0 0; border-radius: 0 28px 0 0;
+  -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent); }
+html[data-mat][data-tema] .cap.partida .tira { right: 45vw; padding-right: 10px; clip-path: none; }
+html[data-mat][data-tema] .cap.partida .tira > button { background: #2A2D31; box-shadow: none; }
+html[data-mat][data-tema] .cap.partida .carta b { background: linear-gradient(transparent, rgba(31,34,37,.9)); }
+html[data-mat][data-tema] .cap.partida .carta.triat::after { border: 2.5px solid var(--accent); box-shadow: none; }
+html[data-mat][data-tema] .cap.partida .dalt-data b:first-child { color: var(--accent); font-weight: 400; letter-spacing: .12em; }
+html[data-mat][data-tema] .cap.partida .dalt-data strong { color: var(--crema); font-weight: 500; }
+html[data-mat][data-tema] .cap.partida .dalt-data b.mes { color: var(--suau); font-weight: 400; text-transform: none; letter-spacing: .02em; }
+html[data-mat][data-tema] .cap.partida .dalt-data b.nom { font-weight: 400; }
+html[data-mat][data-tema] .cap.partida .dalt-compte { color: var(--suau); border-top: 1px solid var(--linia); padding-top: 10px; min-width: 32vw; }
+html[data-mat][data-tema] .cap.partida .dalt-compte em { color: var(--crema); }
+html[data-mat][data-tema] .cap.partida .dalt-record { border: 1px solid var(--linia); box-shadow: none; }
+html[data-mat][data-tema] .cap.partida .dalt-dreta .ic-boto { background: none; }
+html[data-mat][data-tema] .cap.partida .dalt-boto { background: #2B2E32; border: 1.5px solid var(--accent); box-shadow: none; color: var(--crema); font-weight: 400; }
+html[data-mat][data-tema] .dalt-boto i { background: linear-gradient(90deg, var(--accent) 0 13px, transparent 13px 17px, #6B7077 17px); }
+
+/* ---------- tria de l'estil (es veu en tots els estils) ---------- */
+.xtema .xtema-m-mat { background: linear-gradient(135deg, #2F3237 0 62%, #E0B04A 62%); }
+.xtema .xtema-m-com { background: conic-gradient(#E0B04A 0 33%, #F5CF2A 33% 66%, #4FC9E8 66%); border-radius: 50%; }
+.xtema .xtema-a { flex: 1 0 100%; display: flex; align-items: center; gap: 12px; padding: 2px 4px; }
+.xtema .xtema-a span { font-size: .92em; }
+html .xtema .xtema-a button { flex: none; width: 48px; height: 48px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; justify-content: center; }
+.xtema .xtema-a i { display: block; width: 26px; height: 26px; border-radius: 50%; }
+
+/* ---------- «Com el launcher Full» en metall: el color que hi té triat, en lloc del turquesa i l'ambre ---------- */
+html[data-accent][data-tema]:not([data-mat]) { --taronja: var(--accent); --turq: var(--accent); --turq-clar: var(--accent); --rosa: var(--accent);
+  --anell: 0 0 9px rgba(var(--accent-rgb), .4), inset 0 0 5px rgba(var(--accent-rgb), .2); --anell-ambre: 0 0 12px rgba(var(--accent-rgb), .5), inset 0 0 6px rgba(var(--accent-rgb), .22); }
+html[data-accent][data-tema]:not([data-mat]) :is(button.primari, .cap.partida .dalt-record) { border-color: var(--accent); }
+html[data-accent][data-tema]:not([data-mat]) .cap.partida .dalt-boto { box-shadow: 0 0 14px rgba(var(--accent-rgb), .5), 0 3px 9px rgba(8,9,11,.5); }
+html[data-accent][data-tema]:not([data-mat]) .cel.sel { background: rgba(var(--accent-rgb), .3); }

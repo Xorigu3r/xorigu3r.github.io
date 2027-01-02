@@ -1,0 +1,27 @@
+{
+  "name": "Xoriguer Excel",
+  "short_name": "Excel",
+  "description": "Crea, obre i edita fulls de càlcul Excel, ODS i CSV. Gratuït, sense anuncis i sense pujar res a Internet.",
+  "lang": "ca",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1E2A3B",
+  "theme_color": "#1E2A3B",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": {
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+      "application/vnd.ms-excel": [".xls", ".xlsm", ".xlsb"],
+      "application/vnd.oasis.opendocument.spreadsheet": [".ods"],
+      "text/csv": [".csv"]
+    } }
+  ],
+  "launch_handler": { "client_mode": "focus-existing" }
+}

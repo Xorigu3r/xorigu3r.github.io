@@ -1,0 +1,9 @@
+{
+ "versio": "1.3.0",
+ "millores": {
+  "ca": "Ara l'app t'avisa quan hi ha una versió nova i la pots actualitzar des d'Opcions. També pots triar l'estil: el «Blau pissarra» o el nou «Grafit», un gris fosc i elegant.",
+  "es": "Ahora la app te avisa cuando hay una versión nueva y puedes actualizarla desde Opciones. También puedes elegir el estilo: el «Azul pizarra» o el nuevo «Grafito», un gris oscuro y elegante.",
+  "fr": "L'app vous prévient désormais quand une nouvelle version est disponible, à installer depuis Options. Vous pouvez aussi choisir le style : « Bleu ardoise » ou le nouveau « Graphite », un gris foncé et élégant.",
+  "en": "The app now tells you when there is a new version, and you can update it from Options. You can also choose the look: “Slate blue” or the new “Graphite”, an elegant dark grey."
+ }
+}

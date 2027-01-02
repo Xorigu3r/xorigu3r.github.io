@@ -1,0 +1,153 @@
+/* Estil «Grafit» — GENERAT per Xoriguer-Eines/comu/tema-grafit/genera.py. No l'editis: torna'l a generar. */
+:where(html[data-tema="grafit"]):root { --fons: #2B3036; --fons-a: #363C44; --fons-b: #22262B; --fons2: #31373E; --fons3: #3E454D; --linia: #535B64; --crema: #F5F6F7; --suau: #C3C9CF; --taronja: #F5B26B; --taronja-fosc: #D98540; }
+:where(html[data-tema="grafit"]) { background: var(--fons); }
+:where(html[data-tema="grafit"]) body { color: var(--crema); background: linear-gradient(180deg, var(--fons-a), var(--fons-b)) fixed; }
+:where(html[data-tema="grafit"]) a { color: var(--taronja); }
+:where(html[data-tema="grafit"]) .suau { color: var(--suau); }
+:where(html[data-tema="grafit"]) button, :where(html[data-tema="grafit"]) input, :where(html[data-tema="grafit"]) select, :where(html[data-tema="grafit"]) textarea { color: inherit; }
+:where(html[data-tema="grafit"]) .cap { background: linear-gradient(180deg, #363C44, var(--fons)); }
+:where(html[data-tema="grafit"]) .marca-mot { color: var(--crema); }
+:where(html[data-tema="grafit"]) .marca-sub { color: var(--taronja); }
+:where(html[data-tema="grafit"]) .tria-q { background: var(--fons2); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .icona { background: var(--fons2); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .barra-nav { background: var(--fons); border-bottom: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .titol-nav { background: none; border: 0; }
+:where(html[data-tema="grafit"]) .targeta { background: var(--fons2); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .buit { color: var(--suau); }
+:where(html[data-tema="grafit"]) .opcio { background: var(--fons3); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .opcio small { color: var(--suau); }
+:where(html[data-tema="grafit"]) .opcio.on { border-color: var(--taronja); box-shadow: 0 0 0 2px var(--taronja) inset; }
+:where(html[data-tema="grafit"]) .quadrant thead th { color: var(--suau); }
+:where(html[data-tema="grafit"]) .quadrant thead th b { color: var(--crema); }
+:where(html[data-tema="grafit"]) .quadrant thead th.cs b { color: #E99B4E; }
+:where(html[data-tema="grafit"]) .quadrant thead th.festiu { background: linear-gradient(160deg, #D94A35, #8E2E27); color: #FFE3D8; }
+:where(html[data-tema="grafit"]) .quadrant thead th.festiu b { color: #FFF4EC; }
+:where(html[data-tema="grafit"]) .quadrant thead th.avui b { background: linear-gradient(135deg, var(--taronja), var(--taronja-fosc)); color: #2a1400; }
+:where(html[data-tema="grafit"]) .quadrant thead th.falta { box-shadow: 0 0 0 transparent; }
+:where(html[data-tema="grafit"]) .quadrant .nom { background: var(--fons); }
+:where(html[data-tema="grafit"]) .quadrant .nom small { color: var(--suau); }
+:where(html[data-tema="grafit"]) .quadrant td.c { background: var(--fons2); }
+:where(html[data-tema="grafit"]) .quadrant td.c.canvi::after { background: #2B3036; box-shadow: 0 0 0 1px #F5F6F7; }
+:where(html[data-tema="grafit"]) .quadrant td.c.nota::before { border: 5px solid transparent; border-bottom-color: #F5F6F7; border-left-color: #F5F6F7; }
+:where(html[data-tema="grafit"]) .quadrant td.c.fora { background: repeating-linear-gradient(135deg, #353B41 0 4px, rgba(46, 51, 57, 0.6) 4px 8px); }
+:where(html[data-tema="grafit"]) .quadrant td.c.avis { box-shadow: inset 0 0 0 3px #FF5A45; }
+:where(html[data-tema="grafit"]) .quadrant tr.eq-cap td { color: var(--taronja); }
+:where(html[data-tema="grafit"]) .quadrant tr.cob td { color: var(--suau); }
+:where(html[data-tema="grafit"]) .quadrant tr.cob td.falta { background: rgba(229, 83, 61, .35); color: #FFE3D8; }
+:where(html[data-tema="grafit"]) .quadrant tr.cob td.nom { color: var(--suau); }
+:where(html[data-tema="grafit"]) .llegenda { color: var(--suau); }
+:where(html[data-tema="grafit"]) .mancanca { border-bottom: 1px solid #434A53; }
+:where(html[data-tema="grafit"]) .avui-caixa { border: 1px solid var(--linia); background: var(--fons2); }
+:where(html[data-tema="grafit"]) .avui-caixa .s { color: var(--suau); }
+:where(html[data-tema="grafit"]) .propers div { background: var(--fons2); color: var(--suau); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .mes-mini .g span { background: var(--fons2); }
+:where(html[data-tema="grafit"]) .mes-mini .g span.ds { background: none; color: var(--suau); }
+:where(html[data-tema="grafit"]) .mes-mini .g span.buida { background: none; }
+:where(html[data-tema="grafit"]) .mes-mini .g span.festiu { box-shadow: inset 0 0 0 2px #E5533D; }
+:where(html[data-tema="grafit"]) .mes-mini .g span.cf { background: #4CC38A; color: #10281C; }
+:where(html[data-tema="grafit"]) .mes-mini .g span.cv { background: #2F6B52; color: #DDF5E8; }
+:where(html[data-tema="grafit"]) .coinc-dia .resum-fila small { color: var(--suau); }
+:where(html[data-tema="grafit"]) table.compara th:first-child, :where(html[data-tema="grafit"]) table.compara td:first-child { background: var(--fons2); }
+:where(html[data-tema="grafit"]) table.compara td small { color: var(--suau); }
+:where(html[data-tema="grafit"]) table.compara .millor { color: #4CC38A; }
+:where(html[data-tema="grafit"]) .resum-fila { border-bottom: 1px solid #434A53; }
+:where(html[data-tema="grafit"]) .resum-fila:last-child { border: 0; }
+:where(html[data-tema="grafit"]) .recompte th, :where(html[data-tema="grafit"]) .recompte td { border-bottom: 1px solid #434A53; }
+:where(html[data-tema="grafit"]) .recompte th { color: var(--suau); }
+:where(html[data-tema="grafit"]) .recompte th:first-child, :where(html[data-tema="grafit"]) .recompte td:first-child { background: var(--fons); }
+:where(html[data-tema="grafit"]) .recompte .mes { color: #4CC38A; }
+:where(html[data-tema="grafit"]) .recompte .menys { color: #FF9A8A; }
+:where(html[data-tema="grafit"]) .bossa td:first-child { background: transparent; }
+:where(html[data-tema="grafit"]) .minim + .minim { border-top: 1px solid #434A53; }
+:where(html[data-tema="grafit"]) .minim .mf { color: var(--suau); }
+:where(html[data-tema="grafit"]) .cicle button { border: 0; }
+:where(html[data-tema="grafit"]) .llista-fila { border-bottom: 1px solid #434A53; }
+:where(html[data-tema="grafit"]) .llista-fila .t small { color: var(--suau); }
+:where(html[data-tema="grafit"]) .llista-fila .acc { color: var(--suau); }
+:where(html[data-tema="grafit"]) .fila + .fila { border-top: 1px solid #434A53; }
+:where(html[data-tema="grafit"]) input, :where(html[data-tema="grafit"]) select, :where(html[data-tema="grafit"]) textarea { background: var(--fons3); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .interruptor { background: var(--linia); border: 0; }
+:where(html[data-tema="grafit"]) .interruptor::after { background: var(--crema); }
+:where(html[data-tema="grafit"]) .interruptor:checked { background: linear-gradient(135deg, var(--taronja), var(--taronja-fosc)); }
+:where(html[data-tema="grafit"]) .xip { background: var(--fons3); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .xip.on { background: var(--taronja); color: #2a1400; border-color: var(--taronja); }
+:where(html[data-tema="grafit"]) .color { border: 2px solid transparent; }
+:where(html[data-tema="grafit"]) .color.on { border-color: var(--crema); box-shadow: 0 0 0 2px var(--fons2) inset; }
+:where(html[data-tema="grafit"]) .boto { background: var(--fons3); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .boto.perill { color: #FFB4A6; border-color: #7a3a32; }
+:where(html[data-tema="grafit"]) .tria button { border: 2px solid transparent; }
+:where(html[data-tema="grafit"]) .tria button.on { border-color: var(--crema); box-shadow: 0 0 0 2px var(--fons2) inset; }
+:where(html[data-tema="grafit"]) .camp { color: var(--suau); }
+:where(html[data-tema="grafit"]) .camp input, :where(html[data-tema="grafit"]) .camp select { color: var(--crema); }
+:where(html[data-tema="grafit"]) .peu { background: #30353A; border-top: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .peu button { background: none; border: 0; color: var(--suau); }
+:where(html[data-tema="grafit"]) .peu button.activa { color: var(--taronja); }
+:where(html[data-tema="grafit"]) .capa { background: rgba(34, 38, 42, 0.6); }
+:where(html[data-tema="grafit"]) .caixa { background: var(--fons2); border: 1px solid var(--linia); }
+:where(html[data-tema="grafit"]) .avis-flotant { background: var(--crema); color: #2B3036; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+:where(html[data-tema="grafit"]) .avis-flotant button { background: none; border: 0; color: var(--taronja-fosc); }
+:where(html[data-tema="grafit"]):root { --vora3d: #22262A; --llum3d: inset 0 1px 0 rgba(255, 255, 255, .08); --ombra3d: 0 9px 15px rgba(34, 38, 42, 0.45); --ombra3d-premut: 0 1px 0 var(--vora3d), 0 2px 5px rgba(34, 38, 42, 0.4); }
+:where(html[data-tema="grafit"]) .boto, :where(html[data-tema="grafit"]) .icona, :where(html[data-tema="grafit"]) .xip, :where(html[data-tema="grafit"]) .tria-q { background: linear-gradient(180deg, #484F56, #3B4249); border: 1px solid #67707A; border-bottom-color: #272B30; box-shadow: var(--llum3d), var(--ombra3d); }
+:where(html[data-tema="grafit"]) .boto.primari { background: linear-gradient(180deg, #EFB97F 0%, #F5B26B 45%, #D98540 100%); border: 1px solid #F3C99B; border-bottom-color: #BB6321; color: #2a1400; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 9px 18px rgba(217, 133, 64, 0.35); }
+:where(html[data-tema="grafit"]) .boto.perill { background: linear-gradient(180deg, #5E4058 0%, #47303F 55%, #3A2633 100%); border: 1px solid rgba(240,100,100,.75); border-bottom-color: #2A1820; }
+:where(html[data-tema="grafit"]) .boto:active, :where(html[data-tema="grafit"]) .icona:active, :where(html[data-tema="grafit"]) .xip:active, :where(html[data-tema="grafit"]) .tria-q:active { box-shadow: inset 0 2px 4px rgba(0,0,0,.25), var(--ombra3d-premut); }
+:where(html[data-tema="grafit"]) .xip.on { background: linear-gradient(180deg, #EFB97F 0%, #F5B26B 45%, #D98540 100%); color: #2a1400; box-shadow: inset 0 3px 6px rgba(120,40,0,.35), 0 1px 0 var(--vora3d); }
+:where(html[data-tema="grafit"]) .targeta { background: linear-gradient(180deg, #393F45 0%, #32383D 100%); border-color: #575E67; border-bottom-color: #272B30; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 10px 18px rgba(34, 38, 42, 0.35); }
+:where(html[data-tema="grafit"]) .colors-pdf .color { border: 2px solid var(--linia); }
+:where(html[data-tema="grafit"]) .colors-pdf .color.on { border-color: var(--crema); box-shadow: 0 0 0 3px var(--taronja); }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#F6EFE2" i] { fill: #F5F6F7; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#FF8A00" i] { fill: #E68B33; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#F2650F" i] { fill: #D98540; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#B9B2A5" i] { fill: #C3C9CF; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#41506A" i] { fill: #535B64; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#31405A" i] { fill: #3E454D; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#27354A" i] { fill: #31373E; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#1E2A3B" i] { fill: #2B3036; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#FFA82E" i] { fill: #F5B26B; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#F6EFE2" i] { stroke: #F5F6F7; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#B9B2A5" i] { stroke: #C3C9CF; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#41506A" i] { stroke: #535B64; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#31405A" i] { stroke: #3E454D; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#27354A" i] { stroke: #31373E; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#1E2A3B" i] { stroke: #2B3036; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#FFA82E" i] { stroke: #F5B26B; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#F2650F" i] { stroke: #D98540; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#F6EFE2" i] { stop-color: #F5F6F7; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#B9B2A5" i] { stop-color: #C3C9CF; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#41506A" i] { stop-color: #535B64; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#31405A" i] { stop-color: #3E454D; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#27354A" i] { stop-color: #31373E; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#1E2A3B" i] { stop-color: #2B3036; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#FFA82E" i] { stop-color: #F5B26B; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#F2650F" i] { stop-color: #D98540; }
+html[data-tema="grafit"] [style*="color:#F6EFE2" i] { color: #F5F6F7 !important; }
+html[data-tema="grafit"] [style*="color: #F6EFE2" i] { color: #F5F6F7 !important; }
+html[data-tema="grafit"] [style*="background:#31405A" i] { background: #3E454D !important; }
+html[data-tema="grafit"] [style*="background: #31405A" i] { background: #3E454D !important; }
+html[data-tema="grafit"] [style*="color:#1E2A3B" i] { color: #2B3036 !important; }
+html[data-tema="grafit"] [style*="color: #1E2A3B" i] { color: #2B3036 !important; }
+html[data-tema="grafit"] [style*="background:#27354A" i] { background: #31373E !important; }
+html[data-tema="grafit"] [style*="background: #27354A" i] { background: #31373E !important; }
+/* comú a totes les apps: fons de seda grafit, tria de l'estil, rètol i avís d'actualització */
+html[data-tema="grafit"] { color-scheme: dark; background: linear-gradient(118deg, transparent 0 14%, rgba(255,255,255,.075) 24%, transparent 36%, transparent 54%, rgba(255,255,255,.05) 64%, transparent 76%) fixed, linear-gradient(180deg, #363C44, #22262B) fixed #2B3036; }
+html[data-tema="grafit"] body { background: transparent; }
+html[data-tema="grafit"] .xact-fons { background: rgba(24, 27, 31, .72); }
+html[data-tema="grafit"] .xact-c { background: #333940; color: #F5F6F7; border-color: rgba(255,255,255,.16); }
+html[data-tema="grafit"] .xact-c p { color: #C3C9CF; }
+html[data-tema="grafit"] .xact-nou { background: #2B3036; }
+html[data-tema="grafit"] .xact-nou h3 { color: #F5B26B; }
+html[data-tema="grafit"] .xact-nou div { color: #F5F6F7; }
+html[data-tema="grafit"] .xact-b button { background: #434A53; color: #F5F6F7; }
+html[data-tema="grafit"] .xact-b button.p { background: linear-gradient(180deg, #F5B26B, #D98540); color: #2A1400; }
+html[data-tema="grafit"] .xact-barra { background: #434A53; }
+html[data-tema="grafit"] .xact-barra i { background: #F5B26B; }
+/* selector (als dos estils) */
+.xtema { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; width: 100%; flex: 1 0 100%; grid-column: 1 / -1; box-sizing: border-box; }
+.xtema .xtema-t { flex: 1 0 100%; font-size: .92em; font-weight: 600; opacity: .85; text-align: left; }
+.xtema button { flex: 1 1 120px; display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0; padding: 7px 10px; border-radius: 12px; border: 2px solid #41506A; background: #27354A; color: #F6EFE2; font: inherit; font-size: 15px; font-weight: 600; text-align: left; box-shadow: none; cursor: pointer; }
+.xtema button[aria-pressed="true"] { border-color: #FFA82E; }
+.xtema .xtema-m { flex: none; display: block; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(160, 170, 180, .5); }
+.xtema .xtema-m-blau { background: linear-gradient(135deg, #1E2A3B 60%, #FFA82E 60%); }
+.xtema .xtema-m-grafit { background: linear-gradient(135deg, #3E454D, #2B3036 60%, #F5B26B 60%); }
+html[data-tema="grafit"] .xtema button { background: #31373E; color: #F5F6F7; border-color: #535B64; box-shadow: none; }
+html[data-tema="grafit"] .xtema button[aria-pressed="true"] { border-color: #F5B26B; background: #3E454D; }

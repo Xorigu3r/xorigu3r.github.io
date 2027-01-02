@@ -1,0 +1,124 @@
+/* Estil «Grafit» — GENERAT per Xoriguer-Eines/comu/tema-grafit/genera.py. No l'editis: torna'l a generar. */
+:where(html[data-tema="grafit"]):root { --bg: #2B3036; --card: #31373E; --txt: #F5F6F7; --muted: #C3C9CF; --line: #535B64; --soft: #3E454D; --bo: #DA842A; --nd: #6A737E; }
+:where(html[data-tema="grafit"]), :where(html[data-tema="grafit"]) body { background: var(--bg); }
+:where(html[data-tema="grafit"]) button { background: none; }
+:where(html[data-tema="grafit"]) .logo { background: var(--brand); }
+:where(html[data-tema="grafit"]) .logo.img { background: #22262A; }
+:where(html[data-tema="grafit"]) .backup button, :where(html[data-tema="grafit"]) .backup label { background: var(--card); }
+:where(html[data-tema="grafit"]) .profBar { background: var(--card); }
+:where(html[data-tema="grafit"]) .pref .pi { background: var(--soft); }
+:where(html[data-tema="grafit"]) .sw { background: var(--line); }
+:where(html[data-tema="grafit"]) .sw::after { background: #fff; box-shadow: 0 1px 3px #0003; }
+:where(html[data-tema="grafit"]) .pref.on .sw { background: var(--brand); }
+:where(html[data-tema="grafit"]) .pref.on .pi { background: color-mix(in srgb,var(--brand) 15%,transparent); }
+:where(html[data-tema="grafit"]) .alertBox.red { background: color-mix(in srgb,var(--ultra) 13%,transparent); }
+:where(html[data-tema="grafit"]) .alertBox.amber { background: color-mix(in srgb,var(--bo) 15%,transparent); }
+:where(html[data-tema="grafit"]) .altBtn { background: color-mix(in srgb,var(--real) 7%,transparent); }
+:where(html[data-tema="grafit"]) .alt img, :where(html[data-tema="grafit"]) .alt .ph { background: #fff; }
+:where(html[data-tema="grafit"]) .alt .ph { background: var(--soft); }
+:where(html[data-tema="grafit"]) .cmpToggle { background: var(--card); }
+:where(html[data-tema="grafit"]) .cmpToggle.on { background: var(--brand); }
+:where(html[data-tema="grafit"]) .item.sel { background: color-mix(in srgb,var(--brand) 12%,transparent); }
+:where(html[data-tema="grafit"]) .item.sel .chk { background: var(--brand); }
+:where(html[data-tema="grafit"]) .scanCmp { background: #16a34aee; }
+:where(html[data-tema="grafit"]) #compare { background: var(--bg); }
+:where(html[data-tema="grafit"]) .cmpCard { background: var(--card); }
+:where(html[data-tema="grafit"]) .cmpCard img, :where(html[data-tema="grafit"]) .cmpCard .ph { background: #fff; }
+:where(html[data-tema="grafit"]) .cmpCard .ph { background: var(--soft); }
+:where(html[data-tema="grafit"]) .crown { background: var(--real); }
+:where(html[data-tema="grafit"]) .cmpTable { background: var(--card); }
+:where(html[data-tema="grafit"]) .offline { background: #fff2; }
+:where(html[data-tema="grafit"]) .hero { background: var(--card); }
+:where(html[data-tema="grafit"]) .scanBtn { background: var(--brand); box-shadow: 0 0 0 12px color-mix(in srgb,var(--brand) 14%,transparent); }
+:where(html[data-tema="grafit"]) .manual input { background: var(--soft); }
+:where(html[data-tema="grafit"]) .manual button { background: var(--txt); }
+:where(html[data-tema="grafit"]) .legend div { background: var(--card); }
+:where(html[data-tema="grafit"]) .list { background: var(--card); }
+:where(html[data-tema="grafit"]) .tabbar { background: color-mix(in srgb,var(--card) 88%,transparent); }
+:where(html[data-tema="grafit"]) .tab.on { background: color-mix(in srgb,var(--brand) 12%,transparent); }
+:where(html[data-tema="grafit"]) #scanner { background: #000; }
+:where(html[data-tema="grafit"]) .scanTop { background: linear-gradient(#000a,transparent); }
+:where(html[data-tema="grafit"]) .round { background: #fff2; }
+:where(html[data-tema="grafit"]) .laser { background: #4ade80; box-shadow: 0 0 14px #4ade80; }
+:where(html[data-tema="grafit"]) #result { background: var(--vcol,#16a34a); }
+:where(html[data-tema="grafit"]) .resTop .round { background: #ffffff2e; }
+:where(html[data-tema="grafit"]) .sheet { background: var(--card); }
+:where(html[data-tema="grafit"]) .grab { background: var(--line); }
+:where(html[data-tema="grafit"]) .prod img, :where(html[data-tema="grafit"]) .prod .ph { background: #fff; }
+:where(html[data-tema="grafit"]) .prod .ph { background: var(--soft); }
+:where(html[data-tema="grafit"]) .pill { background: var(--soft); }
+:where(html[data-tema="grafit"]) details { background: var(--soft); }
+:where(html[data-tema="grafit"]) .again { background: var(--txt); }
+:where(html[data-tema="grafit"]) .linkBox { background: var(--soft); }
+:where(html[data-tema="grafit"]) #loading { background: color-mix(in srgb,var(--bg) 92%,transparent); }
+:where(html[data-tema="grafit"]) .again.alt { background: var(--soft); }
+:where(html[data-tema="grafit"]) #editor { background: var(--bg); }
+:where(html[data-tema="grafit"]) .edTop .round { background: var(--card); }
+:where(html[data-tema="grafit"]) .field input, :where(html[data-tema="grafit"]) .field textarea { background: var(--card); }
+:where(html[data-tema="grafit"]) .photoBtn { background: color-mix(in srgb,var(--brand) 8%,transparent); }
+:where(html[data-tema="grafit"]) .preview { background: #000; }
+:where(html[data-tema="grafit"]) .progress { background: var(--line); }
+:where(html[data-tema="grafit"]) .progress div { background: var(--brand); }
+:where(html[data-tema="grafit"]) .tip { background: var(--card); }
+:where(html[data-tema="grafit"]) .primaryBtn { background: var(--brand); }
+:where(html[data-tema="grafit"]) .langSel { background: var(--card); background-image: linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position: calc(100% - 22px) 50%,calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+:where(html[data-tema="grafit"]) .portion { background: var(--soft); }
+:where(html[data-tema="grafit"]) .offBtn { background: var(--card); }
+:where(html[data-tema="grafit"]) .seg { background: var(--card); }
+:where(html[data-tema="grafit"]) .seg button.on { background: var(--brand); }
+:where(html[data-tema="grafit"]) .favBtn { background: var(--card); }
+:where(html[data-tema="grafit"]) .favBtn.on { background: #eab308; }
+:where(html[data-tema="grafit"]) .primaryBtn, :where(html[data-tema="grafit"]) .photoBtn { background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 52%, rgba(0,0,0,.12)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 5px 0 color-mix(in srgb, var(--brand) 62%, #000), 0 9px 16px rgba(34, 38, 42, 0.28); }
+:where(html[data-tema="grafit"]) .primaryBtn:active:not(:disabled), :where(html[data-tema="grafit"]) .photoBtn:active:not(:disabled) { box-shadow: inset 0 2px 4px rgba(0,0,0,.22), 0 1px 0 color-mix(in srgb, var(--brand) 62%, #000), 0 2px 5px rgba(34, 38, 42, 0.25); }
+:where(html[data-tema="grafit"]) .scanBtn { background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 52%, rgba(0,0,0,.12)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 5px 0 color-mix(in srgb, var(--brand) 62%, #000), 0 9px 16px rgba(34, 38, 42, 0.28); }
+:where(html[data-tema="grafit"]) .scanBtn:active:not(:disabled) { box-shadow: inset 0 2px 4px rgba(0,0,0,.22), 0 1px 0 color-mix(in srgb, var(--brand) 62%, #000), 0 2px 5px rgba(34, 38, 42, 0.25); }
+:where(html[data-tema="grafit"]) .seg button.on { box-shadow: inset 0 2px 5px rgba(0,0,0,.22); }
+:where(html[data-tema="grafit"]):root { --xm-crema: #F5F6F7; --xm-taronja: #F5B26B; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#FF8A00" i] { fill: #E68B33; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#F2650F" i] { fill: #D98540; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#F6EFE2" i] { fill: #F5F6F7; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#B9B2A5" i] { fill: #C3C9CF; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#41506A" i] { fill: #535B64; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#31405A" i] { fill: #3E454D; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#27354A" i] { fill: #31373E; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#1E2A3B" i] { fill: #2B3036; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [fill="#FFA82E" i] { fill: #F5B26B; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#F6EFE2" i] { stroke: #F5F6F7; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#B9B2A5" i] { stroke: #C3C9CF; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#41506A" i] { stroke: #535B64; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#31405A" i] { stroke: #3E454D; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#27354A" i] { stroke: #31373E; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#1E2A3B" i] { stroke: #2B3036; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#FFA82E" i] { stroke: #F5B26B; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stroke="#F2650F" i] { stroke: #D98540; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#F6EFE2" i] { stop-color: #F5F6F7; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#B9B2A5" i] { stop-color: #C3C9CF; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#41506A" i] { stop-color: #535B64; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#31405A" i] { stop-color: #3E454D; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#27354A" i] { stop-color: #31373E; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#1E2A3B" i] { stop-color: #2B3036; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#FFA82E" i] { stop-color: #F5B26B; }
+:where(html[data-tema="grafit"]) svg:not([data-color-fix]) [stop-color="#F2650F" i] { stop-color: #D98540; }
+/* comú a totes les apps: fons de seda grafit, tria de l'estil, rètol i avís d'actualització */
+html[data-tema="grafit"] { color-scheme: dark; background: linear-gradient(118deg, transparent 0 14%, rgba(255,255,255,.075) 24%, transparent 36%, transparent 54%, rgba(255,255,255,.05) 64%, transparent 76%) fixed, linear-gradient(180deg, #363C44, #22262B) fixed #2B3036; }
+html[data-tema="grafit"] body { background: transparent; }
+html[data-tema="grafit"] .xact-fons { background: rgba(24, 27, 31, .72); }
+html[data-tema="grafit"] .xact-c { background: #333940; color: #F5F6F7; border-color: rgba(255,255,255,.16); }
+html[data-tema="grafit"] .xact-c p { color: #C3C9CF; }
+html[data-tema="grafit"] .xact-nou { background: #2B3036; }
+html[data-tema="grafit"] .xact-nou h3 { color: #F5B26B; }
+html[data-tema="grafit"] .xact-nou div { color: #F5F6F7; }
+html[data-tema="grafit"] .xact-b button { background: #434A53; color: #F5F6F7; }
+html[data-tema="grafit"] .xact-b button.p { background: linear-gradient(180deg, #F5B26B, #D98540); color: #2A1400; }
+html[data-tema="grafit"] .xact-barra { background: #434A53; }
+html[data-tema="grafit"] .xact-barra i { background: #F5B26B; }
+/* selector (als dos estils) */
+.xtema { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; width: 100%; flex: 1 0 100%; grid-column: 1 / -1; box-sizing: border-box; }
+.xtema .xtema-t { flex: 1 0 100%; font-size: .92em; font-weight: 600; opacity: .85; text-align: left; }
+.xtema button { flex: 1 1 120px; display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0; padding: 7px 10px; border-radius: 12px; border: 2px solid #41506A; background: #27354A; color: #F6EFE2; font: inherit; font-size: 15px; font-weight: 600; text-align: left; box-shadow: none; cursor: pointer; }
+.xtema button[aria-pressed="true"] { border-color: #FFA82E; }
+.xtema .xtema-m { flex: none; display: block; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(160, 170, 180, .5); }
+.xtema .xtema-m-blau { background: linear-gradient(135deg, #1E2A3B 60%, #FFA82E 60%); }
+.xtema .xtema-m-grafit { background: linear-gradient(135deg, #3E454D, #2B3036 60%, #F5B26B 60%); }
+html[data-tema="grafit"] .xtema button { background: #31373E; color: #F5F6F7; border-color: #535B64; box-shadow: none; }
+html[data-tema="grafit"] .xtema button[aria-pressed="true"] { border-color: #F5B26B; background: #3E454D; }

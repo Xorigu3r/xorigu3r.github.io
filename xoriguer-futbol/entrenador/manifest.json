@@ -1,0 +1,33 @@
+{
+  "name": "Xoriguer Entrenador",
+  "short_name": "Entrenador",
+  "description": "L'app dels entrenadors del club: convocatòries, partit en directe, resultats i assistència, sincronitzats amb el club.",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E2A3B",
+  "theme_color": "#1E2A3B",
+  "icons": [
+    {
+      "src": "../icons/entrenador-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/entrenador-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/entrenador-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
+}

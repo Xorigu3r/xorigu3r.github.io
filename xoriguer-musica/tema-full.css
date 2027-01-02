@@ -1,0 +1,116 @@
+/* Xoriguer Música · l'estil «Grafit» fet germà del launcher Full: metall raspallat, punta doblegada, etiqueta de color i cercle de llum.
+   Va després de tema-grafit.css (que és generat i no es toca). Les textures: python -I eines/genera_full.py (la geometria també és a js/gir.js). */
+@font-face { font-family: 'Jost'; font-weight: 400; font-display: swap; src: url('fonts/jost_regular.ttf') format('truetype'); }
+@font-face { font-family: 'Jost'; font-weight: 500 800; font-display: swap; src: url('fonts/jost_medium.ttf') format('truetype'); }
+html[data-tema="grafit"] {
+  /* el color: js/color.js hi posa el que hi ha triat al launcher Full */
+  --viu: #14A89A; --viu-dalt: #2DBBAD; --viu-clar: #3CCFC0; --viu-fil: #5FD6CA; --viu-fosc: #0E8378; --viu-vora: #0A5F57; --viu-text: #fff; --viu-rgb: 20,168,154;
+  --taronja: var(--viu-clar); --taronja-fosc: var(--viu);
+  --fons: #3A3D40; --fons2: #303437; --fons3: #43484C; --linia: #565C61; --crema: #F3F4F5; --suau: #C2C7CA;
+  --titol: 'Jost', 'Segoe UI', sans-serif; --text: 'Jost', 'Segoe UI', Roboto, sans-serif;
+  --carta: linear-gradient(180deg, rgba(54,58,61,.94), rgba(38,41,44,.94));
+  --relleu: inset 0 1px 0 rgba(255,255,255,.13), 0 3px 0 rgba(20,22,24,.75), 0 6px 12px rgba(0,0,0,.28);
+}
+html[data-tema="grafit"] body { background: #3A3D40 url('img/metall.webp') 0 0 / cover no-repeat fixed; font-size: 15.5px; }
+html[data-tema="grafit"] .gir-capa { background: #3A3D40 url('img/metall.webp') 0 0 / cover no-repeat; }
+html[data-tema="grafit"] :is(h1, h2, h3) { font-weight: 500; letter-spacing: .02em; }
+
+/* botons i fitxes: el mateix relleu, amb els grisos i el color del launcher */
+html[data-tema="grafit"] button.primari { background: linear-gradient(180deg, var(--viu-dalt), var(--viu) 45%, var(--viu-fosc)); color: var(--viu-text); border: 1px solid var(--viu-fil); border-bottom-color: var(--viu-vora); font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 0 var(--viu-vora), 0 8px 16px rgba(var(--viu-rgb),.28); }
+html[data-tema="grafit"] .nav button.actiu { background: linear-gradient(180deg, var(--viu-dalt), var(--viu) 45%, var(--viu-fosc)); color: var(--viu-text); border: 1px solid var(--viu-fil); border-bottom-color: var(--viu-vora);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 0 var(--viu-vora), 0 7px 14px rgba(var(--viu-rgb),.3); }
+html[data-tema="grafit"] :is(.fila, .elem) { background: var(--carta); border: 1px solid rgba(255,255,255,.09); border-bottom-color: rgba(0,0,0,.5); border-radius: 9px; box-shadow: var(--relleu); }
+html[data-tema="grafit"] .fila .t b { font-weight: 500; }
+html[data-tema="grafit"] .fila.sona { border-color: rgba(var(--viu-rgb),.75); border-bottom-color: var(--viu-vora); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 3px 0 var(--viu-vora), 0 6px 16px rgba(var(--viu-rgb),.35); }
+html[data-tema="grafit"] .fila.sona .t b { font-weight: 500; }
+html[data-tema="grafit"] .fila.passada { opacity: .6; }
+html[data-tema="grafit"] .elem .ic-gran { background: #2A2D30; box-shadow: inset 0 0 0 2px var(--viu); border-radius: 50%; color: #fff; }
+html[data-tema="grafit"] .elem .ic-gran.cor { background: var(--viu); color: var(--viu-text); }
+html[data-tema="grafit"] .elem .ic-gran.caratula { border-radius: 8px; box-shadow: none; }
+html[data-tema="grafit"] .targeta .play-sobre { background: var(--viu); color: var(--viu-text); }
+html[data-tema="grafit"] .ona i { background: var(--viu-clar); }
+html[data-tema="grafit"] .interruptor input:checked + i { background: var(--viu); }
+html[data-tema="grafit"] .lliscador { --taronja: var(--viu-clar); }
+html[data-tema="grafit"] .dialeg { background: #34383B; }
+html[data-tema="grafit"] .menu { background: #34383B; }
+html[data-tema="grafit"] .pestanyes button.actiu { background: rgba(var(--viu-rgb),.24); color: #fff; }
+
+/* barra de baix: una corba de llum i el metall que s'enfosqueix, com el prestatge de les apps del launcher */
+html[data-tema="grafit"] .repro { position: relative; background: linear-gradient(180deg, rgba(36,39,42,.80), rgba(40,44,47,.98)); border-top: 0; }
+html[data-tema="grafit"] .repro::before { content: ''; position: absolute; left: 0; right: 0; top: -11px; height: 24px; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse 62% 100% at 50% 100%, rgba(36,39,42,.80) 97%, transparent 100%); }
+html[data-tema="grafit"] .repro::after { content: ''; position: absolute; left: -4%; right: -4%; top: -12px; height: 48px; pointer-events: none; border-radius: 50%; border-top: 2.5px solid var(--viu-clar);
+  -webkit-mask: linear-gradient(90deg, transparent 12%, rgba(0,0,0,.35) 30%, #000 50%, rgba(0,0,0,.35) 70%, transparent 88%); mask: linear-gradient(90deg, transparent 12%, rgba(0,0,0,.35) 30%, #000 50%, rgba(0,0,0,.35) 70%, transparent 88%); }
+html[data-tema="grafit"] .repro-prog { display: none; }
+html[data-tema="grafit"] .repro .ic-boto.play { position: relative; width: 50px; height: 50px; background: radial-gradient(circle at 50% 30%, #4A4F53, #26292C 75%); color: #fff; border: 0;
+  box-shadow: 0 0 14px rgba(var(--viu-rgb),.35), 0 3px 8px rgba(0,0,0,.4); }
+html[data-tema="grafit"] .repro .ic-boto.play::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--viu-clar) var(--p, 0deg), rgba(255,255,255,.20) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); }
+
+/* Ara sona: a dalt la caràtula, a baix el full de metall amb els botons de línia */
+html[data-tema="grafit"] .ara { background: #424A55; }
+html[data-tema="grafit"] .ara-fons { opacity: .16; }
+html[data-tema="grafit"] .ara::before { background: linear-gradient(180deg, transparent 30%, rgba(45,48,51,.35)), url('img/metall.webp') 0 0 / cover; opacity: .9; }
+html[data-tema="grafit"] .ara-botons .ic-boto { color: #fff; }
+html[data-tema="grafit"] .ara-botons .ic-boto.on { color: var(--viu-clar); }
+html[data-tema="grafit"] .ic-boto.play.gran { background: radial-gradient(circle at 50% 28%, #50565A, #262A2D 72%); color: #fff; box-shadow: 0 0 0 3px var(--viu), 0 0 24px rgba(var(--viu-rgb),.55), 0 10px 22px rgba(0,0,0,.35); border: 0; }
+html[data-tema="grafit"] .ara-text h2 { font-size: clamp(1.25rem, 6vw, 1.6rem); }
+
+/* ---------------- mòbil: la pantalla del launcher ---------------- */
+@media (max-width: 599px) {
+  html[data-tema="grafit"] body { background: #3A3D40; }
+  html[data-tema="grafit"] :is(.app, .gir-capa) { background: #3A3D40 url('img/full.webp') 0 0 / 100vw auto no-repeat; }
+  html[data-tema="grafit"] .lateral { height: calc(40vw + env(safe-area-inset-top)); }
+  html[data-tema="grafit"] :is(.cap-falco, .marca) { display: none; }
+  html[data-tema="grafit"] .cap { padding: calc(10px + env(safe-area-inset-top)) 10px 0 14px; align-items: flex-start; gap: 4px; }
+
+  /* etiqueta: paper blanc al darrere i el color al davant */
+  html[data-tema="grafit"] .etq { display: block; position: relative; flex: 0 1 auto; min-width: 176px; max-width: 64vw; margin: 7px auto 0 9px; padding: 5px 16px 6px 12px; color: var(--viu-text); line-height: 1.15; isolation: isolate; }
+  html[data-tema="grafit"] .etq::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--viu); }
+  html[data-tema="grafit"] .etq::before { content: ''; position: absolute; z-index: -2; left: -9px; top: -7px; right: 9px; bottom: 7px; background: #ECEDEE; }
+  html[data-tema="grafit"] .etq b { display: block; font-size: 1.28rem; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+  html[data-tema="grafit"] .etq small { color: inherit; font-size: .76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-tema="grafit"] .lateral { isolation: isolate; }
+
+  /* les cinc pàgines damunt del doblec: la d'ara al mig, grossa i amb el cercle de llum */
+  html[data-tema="grafit"] .nav { position: absolute; left: 0; right: 0; top: calc(29.5vw + env(safe-area-inset-top)); height: 0; padding: 0; border: 0; overflow: visible; display: block; }
+  html[data-tema="grafit"] .nav button { position: absolute; left: 0; top: 0; transform: translate(var(--nx), var(--ny)); width: 42px; height: 42px; margin: -21px 0 0 -21px; padding: 0; border-radius: 50%; z-index: 1; flex-direction: column; gap: 1px;
+    background: radial-gradient(circle at 50% 28%, #565B5F, #2B2E31 74%); border: 0; color: #fff; box-shadow: 0 0 0 1.5px rgba(255,255,255,.34), 0 3px 8px rgba(0,0,0,.45);
+    transition: transform .42s cubic-bezier(.3,0,.2,1); }      /* només transform: no fa recalcular la pàgina mentre el full gira */
+  html[data-tema="grafit"] .nav button[data-lloc="0"] { --nx: 11vw; --ny: -2.4vw; }
+  html[data-tema="grafit"] .nav button[data-lloc="1"] { --nx: 29vw; --ny: -1.2vw; }
+  html[data-tema="grafit"] .nav button[data-lloc="2"] { --nx: 50vw; --ny: 0vw; }
+  html[data-tema="grafit"] .nav button[data-lloc="3"] { --nx: 71vw; --ny: 2.6vw; }
+  html[data-tema="grafit"] .nav button[data-lloc="4"] { --nx: 89vw; --ny: 6.2vw; }
+  html[data-tema="grafit"] .nav button span { display: none; }
+  html[data-tema="grafit"] .nav button:active { transform: translate(var(--nx), var(--ny)); filter: brightness(1.25); }
+  html[data-tema="grafit"] .nav button.actiu { width: 74px; height: 74px; margin: -37px 0 0 -37px; z-index: 3; background: #24282B; color: #fff;
+    box-shadow: 0 0 0 2.5px var(--viu-clar), 0 0 20px 3px rgba(var(--viu-rgb),.65), inset 0 0 10px rgba(0,0,0,.4); }
+  html[data-tema="grafit"] .nav button.actiu span { display: block; font-size: 10px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+  html[data-tema="grafit"] .nav button.actiu .ic { width: 23px; height: 23px; }
+  /* la guspira que fa la volta al cercle en passar de pàgina (Anell.gira) */
+  html[data-tema="grafit"] .nav:is(.passa, .passa-enrere) button.actiu::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(transparent 62%, rgba(255,255,255,.25) 82%, #fff 99%, transparent 100%);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); animation: guspira 1.15s cubic-bezier(.35,.1,.25,1) both; }
+  html[data-tema="grafit"] .nav.passa-enrere button.actiu::after { animation-name: guspira-enrere; }
+  /* l'etiqueta entra: primer el paper, després el color (Etiqueta.passa) */
+  html[data-tema="grafit"] .etq:is(.passa, .passa-enrere) { animation: etq .55s cubic-bezier(.2,.7,.3,1) both; }
+
+  /* Ara sona: el doblec passa per darrere de la caràtula */
+  html[data-tema="grafit"] .ara::before { background: url('img/full.webp') 0 calc(50dvh - 24vw) / 100vw auto no-repeat; opacity: 1;
+    -webkit-mask: linear-gradient(180deg, transparent calc(50dvh - 24vw), #000 calc(50dvh - 4vw)); mask: linear-gradient(180deg, transparent calc(50dvh - 24vw), #000 calc(50dvh - 4vw)); }
+  html[data-tema="grafit"] .ara-fons { opacity: .22; z-index: 0; }
+
+  /* el títol ja és a l'etiqueta: la pàgina comença amb els botons */
+  html[data-tema="grafit"] .contingut { padding-top: 10px; -webkit-mask: linear-gradient(180deg, transparent 0, #000 12px); mask: linear-gradient(180deg, transparent 0, #000 12px); }
+  html[data-tema="grafit"] .vista-cap :is(h1, .compte) { display: none; }
+  html[data-tema="grafit"] .vista-cap { padding: 0 14px 0; min-height: 0; }
+  html[data-tema="grafit"] .vista-cap .accions { margin-left: auto; }
+  html[data-tema="grafit"] .botons-play { padding: 0 14px 10px; }
+  html[data-tema="grafit"] .vista-cap:has(.accions > *) + .botons-play { margin-top: -43px; padding-right: 120px; flex-wrap: nowrap; }
+  html[data-tema="grafit"] .vista-cap:has(.accions > *) + .graella { padding-top: 12px; }
+}
+@keyframes guspira { from { transform: rotate(0); opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } to { transform: rotate(360deg); opacity: 0; } }
+@keyframes guspira-enrere { from { transform: scaleX(-1) rotate(0); opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } to { transform: scaleX(-1) rotate(360deg); opacity: 0; } }
+@keyframes etq { from { clip-path: inset(-10px 100% -2px -12px); } to { clip-path: inset(-10px -2px -2px -12px); } }
+@media (prefers-reduced-motion: reduce) { html[data-tema="grafit"] .nav button { transition: none; } .nav button::after, .etq { animation: none !important; } }

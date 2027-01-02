@@ -1,0 +1,32 @@
+{
+  "name": "Xoriguer Futbol",
+  "short_name": "Futbol",
+  "description": "Per a entrenadors de futbol base: convocatòries, partit en directe amb els minuts de cada jugador perquè tothom jugui, estadístiques i quotes.",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E2A3B",
+  "theme_color": "#1E2A3B",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

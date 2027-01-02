@@ -1,0 +1,28 @@
+{
+  "name": "Xoriguer PDF",
+  "short_name": "Xoriguer PDF",
+  "description": "Lector i editor de PDF complet: anota, signa, omple formularis, organitza pàgines, combina i protegeix. Gratuït, sense anuncis i sense pujar res a Internet.",
+  "lang": "ca",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1E2A3B",
+  "theme_color": "#1E2A3B",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/pdf": [".pdf"] } }
+  ],
+  "share_target": {
+    "action": "./compartit",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": { "files": [{ "name": "fitxers", "accept": ["application/pdf", ".pdf"] }] }
+  },
+  "launch_handler": { "client_mode": "focus-existing" }
+}

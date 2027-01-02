@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Plantilla de la guia (eines/guies). Les captures surten de captures.mjs; el PDF, de fes.mjs. -->
+<head>
+<meta charset="utf-8">
+<title>Xoriguer Entrenador · Guide pour les entraîneurs</title>
+<script src="../../vendor/qrcode.js"></script>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1E2A3B; font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pag { width: 210mm; height: 297mm; padding: 16mm 16mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF8F2; }
+  .pag:last-child { page-break-after: auto; }
+  .peu { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7A8494; border-top: 1px solid #E3DCCD; padding-top: 2.5mm; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 18pt; margin: 0 0 1mm; font-weight: 800; }
+  h2 small { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2650F; margin-bottom: 1mm; }
+  h3 { font-size: 12pt; margin: 0 0 1.5mm; font-weight: 700; }
+  p { margin: 0 0 2.5mm; }
+  .intro { font-size: 11.5pt; color: #41506A; margin-bottom: 6mm; }
+  .taronja { color: #F2650F; }
+
+  /* portada */
+  .portada { background: linear-gradient(160deg, #24344A 0%, #1E2A3B 55%, #1A2533 100%); color: #F6EFE2; padding: 0; }
+  .portada .dalt { padding: 20mm 18mm 0; display: flex; gap: 8mm; align-items: center; }
+  .portada .dalt img { width: 34mm; height: 34mm; border-radius: 8mm; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .portada .marca { font-size: 11pt; letter-spacing: 4px; color: #FFA82E; font-weight: 700; }
+  .portada h1 { color: #F6EFE2; font-size: 36pt; margin-top: 2mm; }
+  .portada .sub { font-size: 14pt; color: #B9B2A5; margin: 0; }
+  .portada .lema { margin: 22mm 18mm 0; font-size: 15pt; line-height: 1.4; color: #F6EFE2; max-width: 150mm; }
+  .portada .lema b { color: #FFA82E; }
+  .avantatges { margin: 14mm 18mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .avantatges div { background: #27354A; border: 1px solid #41506A; border-radius: 4mm; padding: 6mm 6mm; font-size: 10pt; color: #B9B2A5; }
+  .avantatges b { display: block; color: #F6EFE2; font-size: 11pt; margin-bottom: 1mm; }
+  .baixa { margin: 16mm 18mm 0; background: #F6EFE2; color: #1E2A3B; border-radius: 5mm; padding: 6mm; display: flex; gap: 6mm; align-items: center; }
+  .baixa .qr { width: 34mm; height: 34mm; flex: none; }
+  .baixa .qr svg { width: 100%; height: 100%; }
+  .baixa h3 { font-size: 13pt; }
+  .baixa p { font-size: 9.5pt; margin: 0 0 1.5mm; color: #41506A; }
+  .baixa code { font-family: Consolas, monospace; font-size: 9pt; color: #1E2A3B; background: #EDE5D5; padding: .3mm 1.5mm; border-radius: 1mm; }
+
+  /* passos */
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 4mm; }
+  .pas { display: flex; flex-direction: column; }
+  .pas .num { width: 8mm; height: 8mm; border-radius: 50%; background: linear-gradient(#FFA82E, #F2650F); color: #1E2A3B; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 2mm; }
+  .pas p { font-size: 9.5pt; color: #41506A; min-height: 18mm; }
+  .mobil { border-radius: 4.5mm; border: 1.2mm solid #1E2A3B; overflow: hidden; background: #1E2A3B; box-shadow: 0 2mm 5mm rgba(30,42,59,.18); position: relative; }
+  .mobil img { display: block; width: 100%; }
+  .mobil.retall img { height: 100%; object-fit: cover; object-position: top; }
+  .mobil .exemple { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%) rotate(-14deg); background: #F2650F; color: #fff; font-weight: 800; font-size: 9pt; letter-spacing: 2px; padding: 1mm 4mm; border-radius: 1mm; }
+  .peu-img { font-size: 8.5pt; color: #7A8494; margin-top: 1.5mm; text-align: center; }
+
+  .fila { display: grid; grid-template-columns: 52mm 1fr; gap: 8mm; align-items: start; margin-bottom: 7mm; }
+  .fila.inv { grid-template-columns: 1fr 52mm; }
+  ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  .caixa { background: #fff; border: 1px solid #E3DCCD; border-left: 1.5mm solid #FFA82E; border-radius: 2.5mm; padding: 3.5mm 4.5mm; margin-bottom: 4mm; }
+  .caixa.blau { border-left-color: #1E2A3B; }
+  .caixa h3 { font-size: 11pt; }
+  .caixa p:last-child, .caixa ul:last-child { margin-bottom: 0; }
+  .dues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .tecla { display: inline-block; background: #1E2A3B; color: #F6EFE2; border-radius: 1.2mm; padding: 0 1.8mm; font-size: 9pt; font-weight: 600; white-space: nowrap; }
+  .preg h3 { font-size: 10.5pt; margin-bottom: .8mm; }
+  .preg p { font-size: 9.5pt; color: #41506A; margin-bottom: 3.5mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pag portada">
+  <div class="dalt">
+    <img src="../../icons/entrenador-512.png" alt="">
+    <div>
+      <div class="marca">XORIGUER</div>
+      <h1>Entrenador</h1>
+      <p class="sub">Guide pour les entraîneurs du club</p>
+    </div>
+  </div>
+  <p class="lema">L'app pour gérer <b>ton équipe</b> depuis ton téléphone : convocations, match en direct, résultats et entraînements. Tout ce que tu fais <b>arrive tout seul au club</b>.</p>
+  <div class="avantatges">
+    <div><b>Seulement ton équipe</b>Tu vois tes joueurs, ton calendrier et tes statistiques. Rien d'autre.</div>
+    <div><b>Match en direct</b>Minutes de chaque joueur, changements, buts et cartons. Le club voit le score en temps réel.</div>
+    <div><b>Fonctionne sans réseau</b>Au terrain sans signal, tout est gardé sur le téléphone et envoyé au retour du réseau.</div>
+    <div><b>Données protégées</b>Tout est chiffré. Les données privées des familles, seul le bureau les a.</div>
+  </div>
+  <div class="baixa">
+    <div class="qr" id="qr-apk"></div>
+    <div>
+      <h3>Installe-la</h3>
+      <p><b>Android :</b> scanne ce code avec l'appareil photo, ou télécharge-la sur <code>xoriguer.dev</code> (fiche «&nbsp;Xoriguer Entrenador&nbsp;»). Sur le téléphone, elle s'appelle <b>Entrenador</b>.</p>
+      <p><b>iPhone ou ordinateur :</b> ouvre <code>xoriguer.dev/xoriguer-futbol/entrenador</code> dans le navigateur et ajoute-la à l'écran d'accueil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · POSAR-LA EN MARXA -->
+<section class="pag">
+  <h2><small>Première étape</small>Associe ton téléphone au club</h2>
+  <p class="intro">Tu le fais une seule fois. Il te faut le <b>code QR</b> et le <b>mot de passe</b> que te donnera le bureau du club.</p>
+  <div class="passos">
+    <div class="pas">
+      <div class="num">1</div>
+      <h3>Ouvre l'app</h3>
+      <p>L'écran d'association s'affiche. Appuie sur <span class="tecla">Scanner le QR</span>.</p>
+      <div class="mobil"><img src="captures/@L@/e-vincula.png" alt=""></div>
+    </div>
+    <div class="pas">
+      <div class="num">2</div>
+      <h3>Scanne le QR du bureau</h3>
+      <p>Le bureau te le montre depuis son app. Si vous n'êtes pas ensemble, il t'envoie un lien : appuie sur <span class="tecla">Coller le lien</span>.</p>
+      <div class="mobil"><img src="captures/@L@/j-qr.png" alt=""><span class="exemple">EXEMPLE</span></div>
+    </div>
+    <div class="pas">
+      <div class="num">3</div>
+      <h3>Tape le mot de passe</h3>
+      <p>Et voilà : tu vois le calendrier de ton équipe. Si tu as plusieurs équipes, choisis-la en haut.</p>
+      <div class="mobil"><img src="captures/@L@/e-calendari.png" alt=""></div>
+    </div>
+  </div>
+  <div class="caixa" style="margin-top:7mm">
+    <h3>Le mot de passe est personnel</h3>
+    <p>Ne le partage pas. Si tu l'oublies, demande au bureau de t'en donner un nouveau. Ensuite, tu peux le changer dans <span class="tecla">Plus → Réglages → Changer le mot de passe</span>.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · Guide pour les entraîneurs</span><span>2</span></div>
+</section>
+
+<!-- 3 · DIA DE PARTIT -->
+<section class="pag">
+  <h2><small>Chaque semaine</small>Convocation et match</h2>
+  <p class="intro">Le menu du bas contient l'essentiel : <b>Match</b>, <b>Calendrier</b>, <b>Effectif</b> et <b>Statistiques</b>. Dans <b>Plus</b>, il y a le classement, les entraînements et les réglages.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/e-partit-nou.png" alt=""></div></div>
+    <div>
+      <h3>1. Crée le match et convoque</h3>
+      <ul>
+        <li>Dans <span class="tecla">Calendrier</span>, appuie sur <span class="tecla">+ Match</span> : adversaire, jour, heure et lieu. Si le club a le calendrier de la Fédération catalane de football (FCF), les matchs y sont déjà.</li>
+        <li>Ouvre le match et coche les <b>convoqués</b>. Les blessés et suspendus apparaissent à part.</li>
+        <li>Partage la convocation avec les familles (WhatsApp). Si le club a activé l'accès des familles, elles répondent si elles viennent et tu le vois tout de suite. À l'extérieur, la convocation contient le lien Google Maps du terrain.</li>
+      </ul>
+      <h3>2. Avant de commencer</h3>
+      <ul>
+        <li>Dans <span class="tecla">Match</span>, appuie sur <span class="tecla">Commencer le match</span> et choisis le onze de départ.</li>
+        <li>Si tu veux, fais le <b>plan de rotation</b> : l'app répartit les minutes et te prévient à chaque changement.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fila inv">
+    <div>
+      <h3>3. Pendant le match</h3>
+      <ul>
+        <li><span class="tecla">Coup d'envoi</span> lance le chrono. Chaque joueur cumule ses minutes.</li>
+        <li><b>Changements :</b> touche un joueur sur le terrain, puis un sur le banc.</li>
+        <li><span class="tecla">But pour nous</span>, <span class="tecla">But adverse</span> et <span class="tecla">Carton</span> : choisis le joueur.</li>
+        <li><span class="tecla">Fin de la période</span> et, à la fin, <span class="tecla">Fin du match</span>. Le résultat et les statistiques s'enregistrent tout seuls.</li>
+      </ul>
+      <div class="caixa blau">
+        <h3>Le club le voit en direct</h3>
+        <p>Sur l'écran d'accueil du club, le score de ton match s'affiche «&nbsp;En direct&nbsp;». Inutile d'appeler pour donner le résultat.</p>
+      </div>
+      <div class="caixa">
+        <h3>Si ta batterie lâche</h3>
+        <p>Un autre téléphone avec l'app Entrenador et un utilisateur de cette équipe (un deuxième entraîneur, par exemple) peut reprendre le match là où tu l'as laissé, avec le bouton «&nbsp;Le gérer d'ici&nbsp;». Le bureau du club ne fait que le suivre.</p>
+      </div>
+    </div>
+    <div><div class="mobil"><img src="captures/@L@/e-partit.png" alt=""></div></div>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · Guide pour les entraîneurs</span><span>3</span></div>
+</section>
+
+<!-- 4 · L'EQUIP -->
+<section class="pag">
+  <h2><small>Ton équipe</small>Effectif, entraînements et chiffres</h2>
+  <p class="intro">Tout ce que tu notes va dans l'historique du joueur et apparaît dans les statistiques et les bilans de fin de saison.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/e-fitxa.png" alt=""></div></div>
+    <div>
+      <h3>Effectif et fiche du joueur</h3>
+      <ul>
+        <li>Touche un joueur pour voir ses matchs, ses minutes, ses buts et ses passes décisives.</li>
+        <li>Tu peux changer son <b>numéro</b>, son <b>poste</b>, sa <b>photo</b> et indiquer s'il est <b>blessé ou suspendu</b> (et jusqu'à quand). S'il est indisponible, il sort tout seul des convocations.</li>
+        <li><b>Arrivées, départs et données de la famille :</b> c'est le club qui s'en occupe. S'il manque quelqu'un ou qu'une donnée est fausse, dis-le au bureau.</li>
+        <li><span class="tecla">Évaluation</span> et <span class="tecla">Bilan</span> : évaluation du joueur et bilan pour la famille.</li>
+      </ul>
+      <div class="caixa">
+        <h3>Téléphone et santé</h3>
+        <p>Si le club l'autorise, la fiche montre le contact de la famille et les allergies ou les médicaments, en cas d'urgence au terrain. En lecture seule.</p>
+      </div>
+    </div>
+  </div>
+  <div class="tres">
+    <div class="caixa blau">
+      <h3>Entraînements</h3>
+      <p>Dans <span class="tecla">Plus → Entraînements</span>, coche les présents et prépare la séance avec les exercices du club.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Statistiques</h3>
+      <p>Buteurs, passes décisives, minutes et présence aux entraînements. Trie le tableau en touchant chaque colonne. Toute la saison ou les derniers matchs.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Classement</h3>
+      <p>Dans <span class="tecla">Plus → Classement</span> : le classement du groupe, les buteurs et le bilan de ton équipe.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · Guide pour les entraîneurs</span><span>4</span></div>
+</section>
+
+<!-- 5 · SEGURETAT I PREGUNTES -->
+<section class="pag">
+  <h2><small>Tranquillité</small>Sécurité et questions</h2>
+  <p class="intro">Ton téléphone contient des données d'enfants. L'app les protège, mais ça dépend aussi de toi.</p>
+  <div class="fila">
+    <div><div class="mobil"><img src="captures/@L@/e-pin.png" alt=""></div><div class="peu-img">Le code, à l'ouverture de l'app</div></div>
+    <div>
+      <div class="caixa">
+        <h3>Mets un code</h3>
+        <p>Dans <span class="tecla">Plus → Réglages → Mettre un code</span> (4 à 8 chiffres). L'app le demande à l'ouverture et quand tu y reviens après 5 minutes. Si tu l'oublies, appuie sur «&nbsp;J'ai oublié le code&nbsp;» : le téléphone est dissocié et tu l'associes à nouveau avec le QR.</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Ce qu'il y a (ou pas) sur ton téléphone</h3>
+        <ul>
+          <li><b>Il y a :</b> tes équipes, les matchs, les entraînements et les données sportives des joueurs.</li>
+          <li><b>Il n'y a pas :</b> les autres équipes, les cotisations, la comptabilité du club, les IBAN ni l'e-mail, l'adresse ou les tailles des familles. Ils sont chiffrés avec une clé que seul le bureau possède.</li>
+        </ul>
+      </div>
+      <div class="caixa">
+        <h3>Si tu perds ton téléphone ou quittes l'équipe</h3>
+        <p>Préviens le bureau : il désactivera ton utilisateur et les données du club s'effaceront toutes seules du téléphone à sa prochaine connexion. Ce que tu as fait reste au club.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dues preg">
+    <div>
+      <h3>Dois-je synchroniser ?</h3>
+      <p>Non. Ça se fait tout seul toutes les 30 secondes, à chaque enregistrement et quand tu reviens dans l'app. Sinon : <span class="tecla">Plus → Réglages → Synchroniser</span>.</p>
+      <h3>Pas de réseau au terrain.</h3>
+      <p>Aucun problème : gère le match quand même. Tout part dès que le téléphone retrouve le signal.</p>
+      <h3>Je change de téléphone.</h3>
+      <p>Sur l'ancien, <span class="tecla">Réglages → Dissocier ce téléphone</span>. Sur le nouveau, installe l'app et demande le QR au bureau.</p>
+    </div>
+    <div>
+      <h3>Deux entraîneurs pour la même équipe ?</h3>
+      <p>Chacun avec son utilisateur. Les deux voient tout, mais le match en direct se gère sur un seul téléphone.</p>
+      <h3>Il manque un joueur ou une donnée est fausse.</h3>
+      <p>Les arrivées, les départs et les données des familles, c'est le club : dis-le au bureau.</p>
+      <h3>Je suis au bureau.</h3>
+      <p>Cette app est réservée aux entraîneurs. Le bureau utilise <b>Xoriguer Futbol</b>, qui a tout.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Entrenador · xoriguer.dev</span><span>5</span></div>
+</section>
+
+<script>
+  const q = qrcode(0, 'M'); q.addData('https://xoriguer.dev/baixades/XoriguerEntrenador.apk'); q.make();
+  document.getElementById('qr-apk').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+</script>
+</body>
+</html>

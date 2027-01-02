@@ -1,0 +1,9 @@
+# Només per a proves en local (node proves/club.mjs). Als clubs, l'app crea el Worker i la base de dades sola.
+name = "xoriguer-futbol-club"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "xoriguer-futbol-club"
+database_id = "00000000-0000-0000-0000-000000000000"

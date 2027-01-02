@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-existeix"
+description = "Enables the existeix command without any pre-configured scope."
+commands.allow = ["existeix"]
+
+[[permission]]
+identifier = "deny-existeix"
+description = "Denies the existeix command without any pre-configured scope."
+commands.deny = ["existeix"]

@@ -1,0 +1,272 @@
+/* Xoriguer Gimnàs — rutines preparades. items: [id de l'exercici, repeticions o segons]. foto: l'exercici que surt a la targeta. voltes: quantes vegades es repeteix
+ * la llista. descans: segons entre exercicis. Textos [ca, es, fr, en]. */
+'use strict';
+(function (g) {
+  const R = [
+    {
+      id: 'escalfament', cat: 'escalfament', voltes: 1, descans: 8, foto: 'salts-estrella',
+      nom: ['Escalfament ràpid', 'Calentamiento rápido', 'Échauffement rapide', 'Quick warm-up'],
+      desc: ['Abans d\'entrenar o per activar-te al matí.', 'Antes de entrenar o para activarte por la mañana.', 'Avant l\'entraînement ou pour te réveiller le matin.', 'Before a workout or to wake up in the morning.'],
+      items: [['cercles-bracos', 30], ['rotacio-tronc', 10], ['marxa', 40], ['cercles-cintura', 8], ['balanceig-cames', 10], ['esquat-lent', 10], ['salts-estrella', 30]],
+    },
+    {
+      id: 'articular', cat: 'escalfament', voltes: 1, descans: 5, foto: 'colzes-cercles-endavant',
+      nom: ['Escalfament de cap a peus', 'Calentamiento de la cabeza a los pies', 'Échauffement de la tête aux pieds', 'Head-to-toe warm-up'],
+      desc: ['Mou totes les articulacions, dels canells als turmells. Suau, per començar el dia o abans d\'entrenar.',
+        'Mueve todas las articulaciones, de las muñecas a los tobillos. Suave, para empezar el día o antes de entrenar.',
+        'Mobilise toutes les articulations, des poignets aux chevilles. Tout en douceur, pour bien commencer la journée ou avant l\'entraînement.',
+        'Moves every joint, from wrists to ankles. Gentle, to start the day or before a workout.'],
+      items: [['cercles-canells', 20], ['colzes', 12], ['cap-si', 8], ['cap-no', 8], ['espatlles-enrere', 10], ['espatlles-endavant', 10],
+        ['colzes-cercles-endavant', 10], ['colzes-cercles-enrere', 10], ['genoll-ma', 12], ['rotacio-tronc', 10], ['cintura-cercles', 8], ['genolls-cercles', 8], ['cercles-turmell', 20]],
+    },
+    {
+      id: 'forca-cinta', cat: 'forca', voltes: 2, descans: 30, foto: 'rem-cinta',
+      nom: ['Tot el cos amb cinta', 'Todo el cuerpo con banda', 'Tout le corps avec élastique', 'Full body with a band'],
+      desc: ['Cames, esquena, pit, espatlles i braços. Només cal una cinta i una porta.', 'Piernas, espalda, pecho, hombros y brazos. Solo hace falta una banda y una puerta.', 'Jambes, dos, poitrine, épaules et bras. Il suffit d\'un élastique et d\'une porte.', 'Legs, back, chest, shoulders and arms. All you need is a band and a door.'],
+      items: [['esquat-cinta', 12], ['rem-cinta', 12], ['press-pit-cinta', 12], ['pes-mort-cinta', 12], ['press-espatlles-cinta', 10], ['curl-cinta', 12], ['triceps-cinta', 12]],
+    },
+    {
+      id: 'forca-sense', cat: 'forca', voltes: 2, descans: 30, foto: 'flexions',
+      nom: ['Força sense material', 'Fuerza sin material', 'Renforcement sans matériel', 'No-equipment strength'],
+      desc: ['Amb el pes del cos, a qualsevol lloc.', 'Con el peso del cuerpo, en cualquier sitio.', 'Au poids du corps, n\'importe où.', 'Bodyweight only, anywhere.'],
+      items: [['esquat-lent', 15], ['flexions', 10], ['zancada', 10], ['pont-glutis', 15], ['gos-aus', 8], ['planxa', 30]],
+    },
+    {
+      id: 'cames', cat: 'forca', voltes: 2, descans: 30, foto: 'zancada',
+      nom: ['Cames i glutis', 'Piernas y glúteos', 'Jambes et fessiers', 'Legs and glutes'],
+      desc: ['Esquats, zancades, pont i passes amb cinta.', 'Sentadillas, zancadas, puente y pasos con banda.', 'Squats, fentes, pont et pas chassés avec élastique.', 'Squats, split squats, bridges and band side steps.'],
+      items: [['esquat-cinta', 12], ['zancada', 10], ['pont-glutis', 15], ['passes-laterals', 12], ['pes-mort-cinta', 12]],
+    },
+    {
+      id: 'superior', cat: 'forca', voltes: 2, descans: 30, foto: 'press-espatlles-cinta',
+      nom: ['Tren superior amb cinta', 'Tren superior con banda', 'Haut du corps avec élastique', 'Upper body with a band'],
+      desc: ['Esquena, pit, espatlles i braços.', 'Espalda, pecho, hombros y brazos.', 'Dos, poitrine, épaules et bras.', 'Back, chest, shoulders and arms.'],
+      items: [['rem-cinta', 12], ['press-pit-cinta', 12], ['press-espatlles-cinta', 10], ['elevacions-laterals', 12], ['obertures-cinta', 15], ['curl-cinta', 12], ['triceps-cinta', 12]],
+    },
+    {
+      id: 'cinta-total', cat: 'forca', voltes: 1, descans: 20, foto: 'llenyataire',
+      nom: ['Cinta: tot el cos (2)', 'Banda: todo el cuerpo (2)', 'Élastique : tout le corps (2)', 'Band: full body (2)'],
+      desc: ['Exercicis nous amb cinta: esquena, espatlles, braços, panxa i glutis.', 'Ejercicios nuevos con banda: espalda, hombros, brazos, abdomen y glúteos.',
+        'Nouveaux exercices avec élastique : dos, épaules, bras, abdos et fessiers.', 'New band exercises: back, shoulders, arms, core and glutes.'],
+      items: [['rem-inclinat', 12], ['face-pull', 12], ['rem-vertical', 12], ['triceps-enrere', 12], ['pallof', 10], ['llenyataire', 10],
+        ['zancada-cinta', 10], ['pont-cinta', 15], ['patada-glutis', 12], ['abduccio-cinta', 12]],
+    },
+    {
+      id: 'glutis-cinta', cat: 'forca', voltes: 2, descans: 15, foto: 'pont-cinta',
+      nom: ['Glutis amb cinta', 'Glúteos con banda', 'Fessiers avec élastique', 'Glutes with a band'],
+      desc: ['Cinta en rodó per a glutis i malucs: pont, almeja, patades i passes.', 'Banda en círculo para glúteos y caderas: puente, almeja, patadas y pasos.',
+        'Élastique en boucle pour fessiers et hanches : pont, clamshell, kicks et pas chassés.', 'Loop band for glutes and hips: bridge, clamshell, kickbacks and side steps.'],
+      items: [['pont-cinta', 15], ['almeja-cinta', 12], ['patada-glutis', 12], ['abduccio-cinta', 12], ['passes-laterals', 12]],
+    },
+    {
+      id: 'estoreta', cat: 'forca', voltes: 1, descans: 20, foto: 'planxa',
+      nom: ['Estoreta: panxa i core', 'Esterilla: abdomen y core', 'Tapis : abdos et gainage', 'Mat: abs and core'],
+      desc: ['Abdominals, planxes i glutis a terra. Només cal una estoreta.', 'Abdominales, planchas y glúteos en el suelo. Solo hace falta una esterilla.',
+        'Abdos, gainage et fessiers au sol. Il suffit d\'un tapis.', 'Abs, planks and glutes on the floor. All you need is a mat.'],
+      items: [['abdominals', 12], ['bicicleta', 16], ['elevacio-cames', 10], ['escarabat', 10], ['planxa', 30], ['planxa-lateral', 20],
+        ['superman', 10], ['pont-glutis', 15], ['almeja', 12], ['cama-lateral', 12], ['muntanyenc', 30]],
+    },
+    {
+      id: 'esquena', cat: 'recuperacio', voltes: 1, descans: 15, foto: 'gat-vaca',
+      nom: ['Esquena sana', 'Espalda sana', 'Dos en forme', 'Healthy back'],
+      desc: ['Mobilitat i força suau per a qui passa moltes hores assegut.', 'Movilidad y fuerza suave para quien pasa muchas horas sentado.', 'Mobilité et renforcement doux pour qui reste longtemps assis.', 'Mobility and gentle strength for people who sit a lot.'],
+      items: [['gat-vaca', 8], ['gos-aus', 8], ['obertures-cinta', 15], ['rem-cinta', 12], ['postura-nen', 40], ['torsio-estirat', 30]],
+    },
+    {
+      id: 'espatlles', cat: 'recuperacio', voltes: 2, descans: 15, foto: 'rotacio-externa',
+      nom: ['Espatlles fortes', 'Hombros fuertes', 'Épaules solides', 'Strong shoulders'],
+      desc: ['Exercicis suaus per cuidar les espatlles.', 'Ejercicios suaves para cuidar los hombros.', 'Exercices doux pour prendre soin des épaules.', 'Gentle exercises to look after your shoulders.'],
+      items: [['cercles-bracos', 30], ['rotacio-externa', 12], ['obertures-cinta', 15], ['estirament-pit', 30], ['estirament-coll', 25]],
+    },
+    {
+      id: 'recuperacio', cat: 'recuperacio', voltes: 1, descans: 5, foto: 'postura-nen',
+      nom: ['Estiraments i recuperació', 'Estiramientos y recuperación', 'Étirements et récupération', 'Stretching and recovery'],
+      desc: ['Per després d\'entrenar o per relaxar-te al vespre.', 'Para después de entrenar o para relajarte por la noche.', 'Après l\'entraînement ou pour te détendre le soir.', 'After a workout or to unwind in the evening.'],
+      items: [['gat-vaca', 8], ['postura-nen', 40], ['torsio-estirat', 30], ['estirament-quadriceps', 30], ['estirament-isquios', 30], ['estirament-bessons', 30], ['estirament-pit', 30], ['estirament-coll', 25]],
+    },
+    {
+      id: 'estira', cat: 'recuperacio', voltes: 1, descans: 5, foto: 'estirament-lateral',
+      nom: ['Estira i relaxa\'t', 'Estira y relájate', 'Étire-toi et détends-toi', 'Stretch and relax'],
+      desc: ['Estiraments suaus de cap a peus, de peu i a terra, i respiració per acabar. Ideal al vespre.',
+        'Estiramientos suaves de la cabeza a los pies, de pie y en el suelo, y respiración para acabar. Ideal por la noche.',
+        'Étirements doux de la tête aux pieds, debout et au sol, et respiration pour finir. Idéal le soir.',
+        'Gentle head-to-toe stretches, standing and on the floor, with breathing to finish. Ideal in the evening.'],
+      items: [['respiracio', 4], ['estirament-coll', 25], ['estirament-lateral', 25], ['estirament-triceps', 25], ['estirament-espatlla', 25],
+        ['estirament-psoas', 30], ['esfinx', 30], ['postura-nen', 40], ['genoll-pit', 25], ['genolls-pit', 30], ['torsio-estirat', 30], ['respiracio', 4]],
+    },
+    {
+      id: 'estiraments-suaus', cat: 'recuperacio', voltes: 1, descans: 8, foto: 'estirament-taula',
+      nom: ['Estiraments suaus de peu', 'Estiramientos suaves de pie', 'Étirements doux debout', 'Gentle standing stretches'],
+      desc: ['Quàdriceps, tronc, bessons a l\'esglaó i esquena a la taula, amb respiració. Sense estirar-se a terra.',
+        'Cuádriceps, tronco, gemelos en el escalón y espalda en la mesa, con respiración. Sin tumbarse en el suelo.',
+        'Quadriceps, buste, mollets sur une marche et dos sur une table, avec respiration. Sans s\'allonger au sol.',
+        'Quads, upper body, calves on a step and back on a table, with breathing. No need to lie on the floor.'],
+      items: [['estirament-quadriceps', 20], ['lateral-mans', 20], ['respiracio-amunt', 5], ['bessons-esglao', 20], ['soli-esglao', 20], ['estirament-taula', 30], ['respiracio-amunt', 3]],
+    },
+    {
+      id: 'forca-estoreta-suau', cat: 'forca', voltes: 2, descans: 20, foto: 'genoll-ma-contraria',
+      nom: ['Força suau a l\'estoreta', 'Fuerza suave en la esterilla', 'Renforcement doux sur le tapis', 'Gentle mat strength'],
+      desc: ['Panxa i glutis estirat d\'esquena: genoll contra la mà, bicicleta, eixugaparabrises i pont.',
+        'Abdomen y glúteos tumbado boca arriba: rodilla contra la mano, bicicleta, limpiaparabrisas y puente.',
+        'Abdos et fessiers allongé sur le dos : genou contre la main, bicyclette, essuie-glace et pont.',
+        'Abs and glutes lying on your back: knee into hand, bicycle, windscreen wipers and bridge.'],
+      items: [['genoll-ma-contraria', 20], ['bicicleta', 16], ['parabrises', 12], ['pont-glutis', 12]],
+    },
+    {
+      id: 'cadira', cat: 'forca', voltes: 3, descans: 30, foto: 'esquat-cadira',
+      nom: ['Cames amb una cadira', 'Piernas con una silla', 'Jambes avec une chaise', 'Legs with a chair'],
+      desc: ['Esquats tocant la cadira i esquats aguantant a baix. Sense estoreta.', 'Sentadillas tocando la silla y sentadillas aguantando abajo. Sin esterilla.',
+        'Squats en touchant la chaise et squats avec pause en bas. Sans tapis.', 'Squats touching a chair and squats holding at the bottom. No mat needed.'],
+      items: [['esquat-cadira', 10], ['esquat-pausa', 6]],
+    },
+    {
+      id: 'espatlles-cinta', cat: 'recuperacio', voltes: 2, descans: 20, foto: 'diagonal-espatlla',
+      nom: ['Espatlles sanes amb cinta', 'Hombros sanos con banda', 'Épaules en forme avec élastique', 'Healthy shoulders with a band'],
+      desc: ['Rotacions, diagonals i elevacions suaus per enfortir i protegir les espatlles.', 'Rotaciones, diagonales y elevaciones suaves para fortalecer y proteger los hombros.',
+        'Rotations, diagonales et élévations douces pour renforcer et protéger les épaules.', 'Gentle rotations, diagonals and raises to strengthen and protect your shoulders.'],
+      items: [['rotacio-externa', 12], ['rotacio-interna', 12], ['diagonal-espatlla', 10], ['elevacio-y', 10], ['face-pull', 12], ['encongiments', 12]],
+    },
+    {
+      id: 'cinta-3', cat: 'forca', voltes: 2, descans: 30, foto: 'estirada-avall',
+      nom: ['Cinta: tot el cos (3)', 'Banda: todo el cuerpo (3)', 'Élastique : tout le corps (3)', 'Band: full body (3)'],
+      desc: ['Estirada avall, elevacions, rem assegut i cames a la cadira. Cal una cinta, una porta i una cadira.', 'Jalón, elevaciones, remo sentado y piernas en la silla. Hace falta una banda, una puerta y una silla.',
+        'Tirage, élévations, rowing assis et jambes sur une chaise. Il faut un élastique, une porte et une chaise.', 'Pulldowns, raises, seated rows and legs on a chair. You need a band, a door and a chair.'],
+      items: [['estirada-avall', 12], ['elevacio-frontal', 12], ['extensio-genoll', 12], ['rem-assegut', 12], ['genoll-amunt-cinta', 16], ['encongiments', 12]],
+    },
+    {
+      id: 'cinta-terra', cat: 'forca', voltes: 1, descans: 20, foto: 'rem-assegut',
+      nom: ['Cinta a l\'estoreta', 'Banda en la esterilla', 'Élastique sur le tapis', 'Band on the mat'],
+      desc: ['Tot assegut o estirat: rem, bessons, isquiotibials, glutis i turmells, i un estirament per acabar.', 'Todo sentado o tumbado: remo, gemelos, isquiotibiales, glúteos y tobillos, y un estiramiento para acabar.',
+        'Tout assis ou allongé : rowing, mollets, ischios, fessiers et chevilles, avec un étirement pour finir.', 'All seated or lying down: rows, calves, hamstrings, glutes and ankles, with a stretch to finish.'],
+      items: [['rem-assegut', 12], ['bessons-cinta', 15], ['turmell-amunt', 15], ['curl-isquios', 12], ['pont-cinta', 15], ['almeja-cinta', 12], ['isquios-cinta', 30]],
+    },
+    {
+      id: 'estoreta-2', cat: 'forca', voltes: 1, descans: 20, foto: 'barca',
+      nom: ['Estoreta: tot el cos (2)', 'Esterilla: todo el cuerpo (2)', 'Tapis : tout le corps (2)', 'Mat: full body (2)'],
+      desc: ['Flexions, glutis, panxa i cames a terra, i dos estiraments per acabar. Només cal una estoreta.', 'Flexiones, glúteos, abdomen y piernas en el suelo, y dos estiramientos para acabar. Solo hace falta una esterilla.',
+        'Pompes, fessiers, abdos et jambes au sol, avec deux étirements pour finir. Il suffit d\'un tapis.', 'Push-ups, glutes, abs and legs on the floor, with two stretches to finish. All you need is a mat.'],
+      items: [['flexions-genolls', 10], ['pont-una-cama', 10], ['patada-ruc', 12], ['hidrant', 12], ['gir-rus', 16], ['abdominal-invers', 12], ['cama-recta', 10],
+        ['adductor-costat', 12], ['tisores', 30], ['barca', 20], ['planxa-toc', 16], ['piriforme', 30], ['papallona', 30]],
+    },
+    {
+      id: 'completa', cat: 'completa', voltes: 1, descans: 20, foto: 'esquat-cinta',
+      nom: ['Sessió completa', 'Sesión completa', 'Séance complète', 'Complete session'],
+      desc: ['Escalfament, força amb cinta i estiraments: tot en una.', 'Calentamiento, fuerza con banda y estiramientos: todo en una.', 'Échauffement, renforcement avec élastique et étirements : tout en un.', 'Warm-up, band strength and stretching, all in one.'],
+      items: [['cercles-bracos', 30], ['marxa', 40], ['esquat-lent', 10], ['esquat-cinta', 12], ['rem-cinta', 12], ['press-pit-cinta', 12], ['pont-glutis', 15], ['press-espatlles-cinta', 10], ['planxa', 30],
+        ['gat-vaca', 6], ['estirament-quadriceps', 25], ['estirament-isquios', 25], ['postura-nen', 30]],
+    },
+    // Asseguts a la cadira (17/12/2026): per a qui no pot estar gaire estona dret
+    {
+      id: 'asseguts', cat: 'asseguts', voltes: 1, descans: 15, foto: 'assegut-bracos',
+      nom: ['Tot assegut', 'Todo sentado', 'Tout assis', 'All seated'],
+      desc: ['Escalfament, força suau i estiraments sense aixecar-te de la cadira (només l\'esquat, si pots).',
+        'Calentamiento, fuerza suave y estiramientos sin levantarte de la silla (solo la sentadilla, si puedes).',
+        'Échauffement, renforcement doux et étirements sans quitter la chaise (sauf le squat, si tu peux).',
+        'Warm-up, gentle strength and stretches without getting up from the chair (except the squat, if you can).'],
+      items: [['assegut-marxa', 40], ['assegut-bracos', 10], ['assegut-rotacio', 10], ['assegut-talons', 15], ['assegut-boxa', 30],
+        ['assegut-genoll', 10], ['esquat-cadira', 8], ['assegut-marxa', 30], ['assegut-isquios', 25], ['assegut-lateral', 20]],
+    },
+    {
+      id: 'asseguts-cinta', cat: 'asseguts', voltes: 2, descans: 25, foto: 'assegut-rem',
+      nom: ['Força asseguda amb cinta', 'Fuerza sentado con banda', 'Renforcement assis avec élastique', 'Seated band strength'],
+      desc: ['Esquena, pit, espatlles i cames amb una cinta, assegut en una cadira.', 'Espalda, pecho, hombros y piernas con una banda, sentado en una silla.',
+        'Dos, poitrine, épaules et jambes avec un élastique, assis sur une chaise.', 'Back, chest, shoulders and legs with a band, sitting on a chair.'],
+      items: [['assegut-marxa', 30], ['assegut-rem', 12], ['assegut-press', 12], ['assegut-espatlles', 10], ['extensio-genoll', 10], ['assegut-talons', 15]],
+    },
+    // 19/12/2026: més força sense material i amb coses de casa
+    {
+      id: 'dret-sense', cat: 'forca', voltes: 2, descans: 30, foto: 'esquat',
+      nom: ['Força dret, sense res', 'Fuerza de pie, sin nada', 'Renforcement debout, sans rien', 'Standing strength, no equipment'],
+      desc: ['Tot dret, sense estoreta ni material: cames, glutis, abdomen i equilibri.', 'Todo de pie, sin esterilla ni material: piernas, glúteos, abdomen y equilibrio.', 'Tout debout, sans tapis ni matériel : jambes, fessiers, abdos et équilibre.', 'All standing, no mat or equipment: legs, glutes, abs and balance.'],
+      items: [['esquat', 12], ['zancada-enrere', 8], ['cama-lateral-dret', 10], ['patada-enrere-dret', 10], ['genoll-colze', 10], ['bon-dia', 10], ['puntetes', 15], ['equilibri', 20]],
+    },
+    {
+      id: 'cames-sense', cat: 'forca', voltes: 2, descans: 30, foto: 'esquat-sumo',
+      nom: ['Cames sense material', 'Piernas sin material', 'Jambes sans matériel', 'Legs, no equipment'],
+      desc: ['Esquats, zancades i puntetes per tenir les cames fortes.', 'Sentadillas, zancadas y puntillas para tener las piernas fuertes.', 'Squats, fentes et pointes pour des jambes fortes.', 'Squats, lunges and calf raises for strong legs.'],
+      items: [['esquat', 12], ['esquat-sumo', 12], ['zancada-enrere', 10], ['esquat-pausa', 8], ['puntetes', 15], ['boxa', 30]],
+    },
+    {
+      id: 'casa-forca', cat: 'forca', voltes: 2, descans: 30, foto: 'flexions-paret',
+      nom: ['Força amb coses de casa', 'Fuerza con cosas de casa', 'Renforcement avec des objets de la maison', 'Strength with things at home'],
+      desc: ['Una paret, una cadira i una taula: tot el cos sense comprar res.', 'Una pared, una silla y una mesa: todo el cuerpo sin comprar nada.', 'Un mur, une chaise et une table : tout le corps sans rien acheter.', 'A wall, a chair and a table: full body without buying anything.'],
+      items: [['flexions-paret', 12], ['esquat-cadira', 10], ['pujar-esglao', 8], ['fons-cadira', 8], ['cama-lateral-cadira', 10], ['flexions-taula', 8], ['puntetes-cadira', 15], ['cadira-paret', 30]],
+    },
+    {
+      id: 'ampolles', cat: 'forca', voltes: 2, descans: 30, foto: 'curl-ampolles',
+      nom: ['Braços amb ampolles d\'aigua', 'Brazos con botellas de agua', 'Bras avec des bouteilles d\'eau', 'Arms with water bottles'],
+      desc: ['Dues ampolles plenes fan de peses: bíceps, espatlles i esquena.', 'Dos botellas llenas hacen de pesas: bíceps, hombros y espalda.', 'Deux bouteilles pleines font des haltères : biceps, épaules et dos.', 'Two full bottles make great weights: biceps, shoulders and back.'],
+      items: [['curl-ampolles', 12], ['press-ampolles', 10], ['rem-ampolles', 12], ['elevacions-ampolles', 10], ['fons-cadira', 8]],
+    },
+    {
+      id: 'cadira-gran', cat: 'forca', voltes: 2, descans: 40, foto: 'puntetes-cadira',
+      nom: ['Força suau agafat a la cadira', 'Fuerza suave agarrado a la silla', 'Renforcement doux avec une chaise', 'Gentle strength holding a chair'],
+      desc: ['Per a qui té poc equilibri: sempre amb una cadira a prop per agafar-se.', 'Para quien tiene poco equilibrio: siempre con una silla cerca para agarrarse.', 'Pour qui manque d\'équilibre : toujours avec une chaise à portée de main.', 'For anyone unsteady on their feet: always with a chair to hold on to.'],
+      items: [['puntetes-cadira', 12], ['cama-lateral-cadira', 8], ['esquat-cadira', 8], ['flexions-paret', 8], ['cadira-paret', 20]],
+    },
+    {
+      id: 'estiraments-casa', cat: 'recuperacio', voltes: 1, descans: 15, foto: 'pit-paret',
+      nom: ['Estiraments amb cadira i paret', 'Estiramientos con silla y pared', 'Étirements avec chaise et mur', 'Stretches with a chair and wall'],
+      desc: ['Sense estirar-te a terra: amb una taula, un esglaó, la paret i una cadira.', 'Sin tumbarte en el suelo: con una mesa, un escalón, la pared y una silla.', 'Sans aller au sol : avec une table, une marche, le mur et une chaise.', 'No getting down on the floor: a table, a step, a wall and a chair.'],
+      items: [['estirament-taula', 30], ['pit-paret', 25], ['bessons-esglao', 20], ['soli-esglao', 20], ['assegut-isquios', 25], ['assegut-lateral', 20]],
+    },
+  ];
+  g.RUTINES = R;
+
+  /* Reptes (17/12/2026): un objectiu de dies. tipus planxa i esquats: cada dia la sessió del repte, una mica més llarga;
+   * estira: qualsevol sessió de recuperació compta; seguits: qualsevol sessió, però cada dia (si en falla un, torna a zero). */
+  g.REPTES = [
+    { id: 'planxa', tipus: 'planxa', dies: 28, foto: 'planxa',
+      nom: ['Planxa en 4 setmanes', 'Plancha en 4 semanas', 'La planche en 4 semaines', 'Plank in 4 weeks'],
+      desc: ['Cada dia dues planxes, una mica més llargues que el dia abans: de 15 segons a 1 minut.', 'Cada día dos planchas, un poco más largas que el día anterior: de 15 segundos a 1 minuto.',
+        'Chaque jour deux planches, un peu plus longues que la veille : de 15 secondes à 1 minute.', 'Two planks every day, a little longer than the day before: from 15 seconds to 1 minute.'] },
+    { id: 'esquats', tipus: 'esquats', dies: 21, foto: 'esquat-lent',
+      nom: ['Esquats en 3 setmanes', 'Sentadillas en 3 semanas', 'Squats en 3 semaines', 'Squats in 3 weeks'],
+      desc: ['Cada dia dues sèries d\'esquats, de 10 a 30 repeticions. Cames més fortes per pujar escales i aixecar-te.', 'Cada día dos series de sentadillas, de 10 a 30 repeticiones. Piernas más fuertes para subir escaleras y levantarte.',
+        'Chaque jour deux séries de squats, de 10 à 30 répétitions. Des jambes plus fortes pour les escaliers et pour se lever.', 'Two sets of squats every day, from 10 to 30 reps. Stronger legs for climbing stairs and getting up.'] },
+    { id: 'estira', tipus: 'estira', dies: 30, foto: 'estirament-lateral',
+      nom: ['30 dies d\'estiraments', '30 días de estiramientos', '30 jours d\'étirements', '30 days of stretching'],
+      desc: ['Estira una estona cada dia durant un mes. Compta qualsevol sessió d\'estiraments o de recuperació.', 'Estira un rato cada día durante un mes. Cuenta cualquier sesión de estiramientos o de recuperación.',
+        'Étire-toi un moment chaque jour pendant un mois. Toute séance d\'étirements ou de récupération compte.', 'Stretch for a while every day for a month. Any stretching or recovery session counts.'] },
+    { id: 'seguits', tipus: 'seguits', dies: 21, foto: 'marxa',
+      nom: ['21 dies seguits', '21 días seguidos', '21 jours d\'affilée', '21 days in a row'],
+      desc: ['Mou-te cada dia, encara que siguin 5 minuts. Si et saltes un dia, el compte torna a zero.', 'Muévete cada día, aunque sean 5 minutos. Si te saltas un día, la cuenta vuelve a cero.',
+        'Bouge chaque jour, même 5 minutes. Si tu sautes un jour, le compteur repart à zéro.', 'Move every day, even if it\'s just 5 minutes. If you skip a day, the count goes back to zero.'] },
+  ];
+
+  /* Programes de 4 setmanes (17/12/2026): 3 sessions per setmana. Cada sessió ajunta rutines de dalt (escalfament, força i
+   * estiraments, cadascuna una part) i les setmanes van pujant: f és el factor de les parts de força (les repeticions i els
+   * segons de l'escalfament i els estiraments no canvien). s: les sessions de les setmanes 1-2 i s2 les de les setmanes 3-4. */
+  g.PROGRAMES = [
+    {
+      id: 'zero', foto: 'esquat-cadira', f: [0.6, 0.75, 0.9, 1],
+      nom: ['Comença de zero', 'Empieza de cero', 'Partir de zéro', 'Start from scratch'],
+      desc: ['Per a qui fa temps que no es mou: sense material, de mica en mica, i cada setmana una mica més.',
+        'Para quien hace tiempo que no se mueve: sin material, poco a poco y cada semana un poco más.',
+        'Pour qui ne bouge plus depuis longtemps : sans matériel, petit à petit, et un peu plus chaque semaine.',
+        'For anyone who hasn\'t moved in a while: no equipment, step by step, and a little more each week.'],
+      s: [['articular', 'forca-sense', 'estiraments-suaus'], ['escalfament', 'cadira', 'estira'], ['articular', 'forca-estoreta-suau', 'recuperacio']],
+      s2: [['escalfament', 'forca-sense', 'estira'], ['articular', 'cames', 'estiraments-suaus'], ['escalfament', 'estoreta', 'recuperacio']],
+    },
+    {
+      id: 'cinta', foto: 'rem-cinta', f: [0.7, 0.85, 1, 1.1],
+      nom: ['Força amb cinta', 'Fuerza con banda', 'Renforcement avec élastique', 'Band strength'],
+      desc: ['Tot el cos amb una cinta elàstica: esquena, braços, cames i glutis, amb escalfament i estiraments a cada sessió.',
+        'Todo el cuerpo con una banda elástica: espalda, brazos, piernas y glúteos, con calentamiento y estiramientos en cada sesión.',
+        'Tout le corps avec un élastique : dos, bras, jambes et fessiers, avec échauffement et étirements à chaque séance.',
+        'Full body with a resistance band: back, arms, legs and glutes, with a warm-up and stretches every session.'],
+      s: [['escalfament', 'forca-cinta', 'recuperacio'], ['articular', 'glutis-cinta', 'estira'], ['escalfament', 'superior', 'estiraments-suaus']],
+      s2: [['escalfament', 'cinta-total', 'recuperacio'], ['articular', 'cinta-3', 'estira'], ['escalfament', 'cinta-terra', 'estiraments-suaus']],
+    },
+    {
+      id: 'suau', foto: 'estirament-taula', f: [0.6, 0.7, 0.8, 0.9],
+      nom: ['Moviment suau', 'Movimiento suave', 'Mouvement en douceur', 'Gentle movement'],
+      desc: ['Exercicis tranquils per a cada dia, amb cadira, taula i cinta suau. Si fas rehabilitació, segueix el que et digui el metge o el fisioterapeuta.',
+        'Ejercicios tranquilos para cada día, con silla, mesa y banda suave. Si haces rehabilitación, sigue lo que te diga el médico o el fisioterapeuta.',
+        'Des exercices tranquilles pour tous les jours, avec chaise, table et élastique léger. Si tu fais de la rééducation, suis les conseils de ton médecin ou de ton kiné.',
+        'Easy exercises for every day, with a chair, a table and a light band. If you\'re in rehab, follow what your doctor or physiotherapist tells you.'],
+      s: [['articular', 'cadira', 'estiraments-suaus'], ['articular', 'espatlles-cinta', 'estiraments-suaus'], ['articular', 'forca-estoreta-suau', 'estira']],
+      s2: [['articular', 'cadira', 'estiraments-suaus'], ['articular', 'espatlles', 'estiraments-suaus'], ['articular', 'esquena', 'estira']],
+    },
+  ];
+})(typeof window !== 'undefined' ? window : globalThis);

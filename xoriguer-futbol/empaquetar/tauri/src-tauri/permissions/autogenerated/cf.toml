@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cf"
+description = "Enables the cf command without any pre-configured scope."
+commands.allow = ["cf"]
+
+[[permission]]
+identifier = "deny-cf"
+description = "Denies the cf command without any pre-configured scope."
+commands.deny = ["cf"]

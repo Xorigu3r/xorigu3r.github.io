@@ -1,0 +1,158 @@
+/* Xoriguer Arxius — estil «Full»: l'aspecte del launcher de l'usuari (../Full-Launcher), amb les mateixes peces que Xoriguer PDF i Rellotge (plans grisos,
+ * doblec de metall, metall raspallat, turquesa i ambre, lletra Jost). Va a sobre del grafit (data-tema="grafit" + data-full).
+ * Les imatges de full/ són còpia de Xoriguer-Rellotge/www/full/. */
+@font-face { font-family: 'Jost'; font-weight: 400; font-display: swap; src: url('fonts/Jost-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Jost'; font-weight: 500 900; font-display: swap; src: url('fonts/Jost-Medium.ttf') format('truetype'); }
+html:not([data-full]) .nomes-full { display: none !important; }
+html[data-full][data-tema] {
+  --fons: #343A3F; --fons-a: #3C454E; --fons-b: #2B3137; --fons2: #30363B; --fons3: #3A4146; --linia: #5A6268;
+  --crema: #FFFFFF; --suau: #C9CDD0; --taronja: #FFB02E; --taronja-fosc: #E8921A; --turq: #18A69A; --turq-clar: #4FC4B9; --vora3d: transparent; --sel: rgba(79,196,185,.24);
+  --titol: 'Jost', 'Segoe UI', sans-serif; --text: 'Jost', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --disc: linear-gradient(180deg, #343A3F, #23272A); --metall: url('full/metall.webp');
+  --anell: 0 0 9px rgba(24,166,154,.5), inset 0 0 5px rgba(24,166,154,.22); --anell-ambre: 0 0 12px rgba(255,176,46,.55), inset 0 0 6px rgba(255,176,46,.22);
+  --vel: linear-gradient(180deg, rgba(31,35,38,0), rgba(31,35,38,.3)); --ratlla: linear-gradient(90deg, transparent, rgba(255,255,255,.3) 20%, rgba(255,255,255,.3) 80%, transparent);
+  background: #3A3E42;
+}
+html[data-full][data-tema] body { background: var(--vel), var(--metall) top center / cover; }
+html[data-full][data-tema] :is(h1, h2, h3, b) { font-weight: 500; letter-spacing: 0; }
+html[data-full][data-tema] h3 { color: #fff; font-size: 1.12rem; text-transform: none; text-shadow: 0 1px 3px rgba(16,19,21,.55); margin: 1.1em 0 .7em; }
+html[data-full][data-tema] a { color: var(--turq-clar); }
+
+/* ---------- capçalera: els plans i el doblec ---------- */
+html[data-full][data-tema] .cap { --plec: 34px; background: none; border: 0; padding-bottom: var(--plec); text-shadow: 0 1px 3px rgba(16,19,21,.55); }
+html[data-full][data-tema] .cap::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('full/plans.webp') top center / 100% auto repeat-y, #2A3036; background-size: cover;
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--plec) + 1px) no-repeat, url('full/mascara.svg') bottom / 100% var(--plec) no-repeat;
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--plec) + 1px) no-repeat, url('full/mascara.svg') bottom / 100% var(--plec) no-repeat; }
+html[data-full][data-tema] .plec { position: absolute; left: 0; right: 0; bottom: 0; height: var(--plec); pointer-events: none; z-index: -1; }
+html[data-full][data-tema] .plec svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+html[data-full][data-tema] .cap-titol h1 { font-size: 1.3rem; }
+html[data-full][data-tema] .cap.alt .cap-titol h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.1rem; }
+html[data-full][data-tema] .cap-fila.sel { background: none; }
+html[data-full][data-tema] .sel-n { font-weight: 500; color: var(--taronja); font-size: 1.25rem; }
+html[data-full][data-tema] .molles { font-size: .9rem; }
+html[data-full][data-tema] .molles button, html[data-full][data-tema] .molles button:active:not(:disabled) { background: none; border: 0; box-shadow: none; transform: none; margin: 0; }
+html[data-full][data-tema] .molles button:last-child { font-weight: 500; color: var(--turq-clar); }
+html[data-full][data-tema] .ic-boto { border-radius: 50%; }
+html[data-full][data-tema] .ic-boto:active { background: rgba(255,255,255,.14); }
+html[data-full][data-tema] .cap :is(.full-hero, .rodona) { display: none; }
+
+/* inici: dial, lloc i rodona */
+html[data-full][data-tema] .cap.alt { --plec: min(39.8vw, 200px, 21dvh); --r: clamp(78px, 21.5vw, 100px); height: clamp(290px, 43dvh, 420px); }
+html[data-full][data-tema] .cap.alt .full-hero { display: block; position: absolute; left: 0; right: 0; top: calc(56px + env(safe-area-inset-top)); bottom: calc(var(--plec) * .5); width: min(100%, 620px); margin: 0 auto; pointer-events: none; }
+html[data-full][data-tema] .full-hero button { pointer-events: auto; }
+html[data-full][data-tema] .full-dial { position: absolute; left: 2px; top: 0; bottom: 0; width: min(63%, 300px); }
+html[data-full][data-tema] .full-dial svg { width: 100%; height: 100%; overflow: hidden; display: block; }
+html[data-full][data-tema] .full-dial path { stroke: #fff; stroke-width: 1.6; }
+html[data-full][data-tema] .full-dial text { fill: #fff; font-family: 'Jost', sans-serif; text-anchor: middle; }
+html[data-full][data-tema] .full-dial .n1 { font-size: 16px; font-weight: 500; }
+html[data-full][data-tema] .full-dial .n2 { font-size: 12.5px; }
+html[data-full][data-tema] .full-dial .gran { font-size: 62px; font-weight: 500; fill: var(--taronja); }
+html[data-full][data-tema] .full-dial .pc { font-size: 24px; }
+html[data-full][data-tema] .full-dial rect { fill: #333B43; stroke: #fff; stroke-width: 2.4; }
+html[data-full][data-tema] .full-dial .lli { font-size: 27px; font-weight: 500; text-anchor: start; }
+html[data-full][data-tema] .full-dial .un { font-size: 15px; }
+html[data-full][data-tema] .full-dial .llt { font-size: 15px; fill: var(--turq-clar); text-anchor: start; }
+html[data-full][data-tema] .full-lloc { position: absolute; right: 4px; top: 2%; width: 36%; display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.1; }
+html[data-full][data-tema] .full-lloc .l1 { text-transform: uppercase; letter-spacing: .06em; font-weight: 500; font-size: .92rem; }
+html[data-full][data-tema] .full-lloc .l2 { font-size: 3.1rem; line-height: 1.12; color: var(--turq); }
+html[data-full][data-tema] .full-lloc .l3 { margin: 10px 0 0; padding: 4px; min-height: 44px; flex-wrap: wrap; gap: 2px 7px; color: #fff; font-size: .95rem; line-height: 1.1; }
+html[data-full][data-tema] .full-lloc .l3 + .l3 { margin-top: 0; }
+html[data-full][data-tema] .full-lloc .l3 b { color: var(--turq-clar); font-size: 1.1rem; white-space: nowrap; }
+html[data-full][data-tema] .cap.alt .rodona { display: inline-flex; position: absolute; left: 50%; bottom: calc(var(--plec) * .542); width: var(--r); height: var(--r); transform: translate(-50%, 50%); margin: 0; padding: 0;
+  flex-direction: column; justify-content: center; gap: 2px; border-radius: 50%; text-shadow: none; }
+html[data-full][data-tema] .rodona .ic { width: 38%; height: 38%; stroke-width: 1.6; }
+html[data-full][data-tema] .rodona span { font-size: .84rem; text-transform: uppercase; max-width: 88%; overflow: hidden; }
+html[data-full][data-tema] .cap.alt .rodona.rodona:active:not(:disabled) { transform: translate(-50%, 50%) scale(.95); }
+html[data-full][data-tema] .full-peu { flex: none; position: relative; z-index: 21; display: flex; justify-content: center; gap: 4px; padding: 10px 12px calc(6px + var(--baix)); background: url('full/corba.svg') top / 100% 28px no-repeat, linear-gradient(180deg, rgba(31,35,38,.62), rgba(31,35,38,.5)) 0 28px / 100% calc(100% - 28px) no-repeat; }
+html[data-full][data-tema] .full-peu button.discret { flex-direction: column; gap: 7px; min-width: 104px; min-height: 48px; margin: 0; padding: 6px 12px; color: var(--suau); font-size: .98rem; line-height: 1; }
+html[data-full][data-tema] .full-peu button::before { content: ''; width: 9px; height: 7px; border-radius: 4px; background: #A9AEB1; }
+html[data-full][data-tema] .full-peu button.discret[aria-current="true"] { color: #fff; }
+html[data-full][data-tema] .full-peu button[aria-current="true"]::before { width: 24px; background: var(--turq); }
+html[data-full][data-tema] .cap.alt ~ .panells .vista { padding-bottom: 20px; }
+
+/* ---------- botons ---------- */
+html[data-full][data-tema] button:where(:not(.ic-boto, .discret, .enllac, .peu button, .pestanyes button, .nav button, .menu button, button.discret, .molles button, .drecera, .marca, .rajola .durada, .barra, .barra.accions button, .fab, .pantalla, .visor, .visor.complet .visor-cap, .visor.complet.net .visor-cap, .v-img-caixa, .v-fletxa, .v-text, .v-zip, .dialeg-fons, .fulla-fons, .fulla-ops button, .avis)), .boto:where(:not(.ic-boto, .discret, .enllac, .peu button, .pestanyes button, .nav button, .menu button, button.discret, .molles button, .drecera, .marca, .rajola .durada, .barra, .barra.accions button, .fab, .pantalla, .visor, .visor.complet .visor-cap, .visor.complet.net .visor-cap, .v-img-caixa, .v-fletxa, .v-text, .v-zip, .dialeg-fons, .fulla-fons, .fulla-ops button, .avis)) { background: var(--disc); color: #fff; border: 2px solid var(--turq-clar); border-radius: 999px; font-weight: 500; margin-bottom: 0; box-shadow: var(--anell); }
+html[data-full][data-tema] button:where(:not(.ic-boto, .discret, .enllac, .peu button, .pestanyes button, .nav button, .menu button, button.discret, .molles button, .drecera, .marca, .rajola .durada, .barra, .barra.accions button, .fab, .pantalla, .visor, .visor.complet .visor-cap, .visor.complet.net .visor-cap, .v-img-caixa, .v-fletxa, .v-text, .v-zip, .dialeg-fons, .fulla-fons, .fulla-ops button, .avis)), .boto:where(:not(.ic-boto, .discret, .enllac, .peu button, .pestanyes button, .nav button, .menu button, button.discret, .molles button, .drecera, .marca, .rajola .durada, .barra, .barra.accions button, .fab, .pantalla, .visor, .visor.complet .visor-cap, .visor.complet.net .visor-cap, .v-img-caixa, .v-fletxa, .v-text, .v-zip, .dialeg-fons, .fulla-fons, .fulla-ops button, .avis)):active:not(:disabled) { transform: scale(.96); box-shadow: 0 0 20px rgba(24,166,154,.9); }
+html[data-full][data-tema] :is(button.primari, .fab) { background: var(--disc); color: #fff; border: 2px solid #FFC566; box-shadow: var(--anell-ambre); font-weight: 500; }
+html[data-full][data-tema] :is(button.primari, .fab):active:not(:disabled) { box-shadow: 0 0 24px rgba(255,176,46,.95); }
+html[data-full][data-tema] .fab { border-radius: 50%; }
+html[data-full][data-tema] .fab .ic { stroke-width: 1.8; color: var(--taronja); }
+html[data-full][data-tema] button.perill { color: #FFB3A6; border-color: #E0705F; box-shadow: 0 0 9px rgba(224,112,95,.4); background: var(--disc); }
+html[data-full][data-tema] button:disabled { box-shadow: none; }
+html[data-full][data-tema] button.discret { color: var(--turq-clar); }
+
+/* ---------- inici ---------- */
+html[data-full][data-tema] .franja.demo { background: rgba(31,35,38,.55); border: 1px solid rgba(79,196,185,.6); border-radius: 18px; }
+html[data-full][data-tema] .categories { gap: 16px 6px; }
+html[data-full][data-tema] :is(.categoria, .eina), html[data-full][data-tema] :is(.categoria, .eina):active:not(:disabled) { flex-direction: column; background: none; border: 0; box-shadow: none; padding: 0; margin: 0; min-height: 0; gap: 8px; justify-content: flex-start; text-align: center; font-size: .9rem; font-weight: 400; line-height: 1.12; border-radius: 12px; transform: none; text-shadow: 0 1px 3px rgba(16,19,21,.6); }
+html[data-full][data-tema] .categoria .ti, html[data-full][data-tema] .eina .ic { width: 60px; height: 60px; border-radius: 50%; background: var(--disc); box-shadow: var(--anell); flex: none; overflow: hidden; }
+html[data-full][data-tema] .categoria .ti { padding: 14px; border: 2px solid #8F969B; box-shadow: 0 3px 8px rgba(8,9,11,.5), inset 0 1px 1px rgba(255,255,255,.25); }
+html[data-full][data-tema] .eina .ic { padding: 16px; border: 2px solid var(--turq-clar); color: #fff; stroke-width: 1.7; }
+html[data-full][data-tema] .eina.destacada { grid-column: auto; font-weight: 400; }
+html[data-full][data-tema] .eina.destacada .ic { border-color: #FFC566; box-shadow: var(--anell-ambre); color: var(--taronja); }
+html[data-full][data-tema] :is(.categoria, .eina):active :is(.ti, .ic) { transform: scale(.94); box-shadow: 0 0 20px rgba(24,166,154,.9); }
+html[data-full][data-tema] .eines { grid-template-columns: repeat(4, 1fr); gap: 16px 6px; }
+html[data-full][data-tema] .unitat { background: rgba(31,35,38,.55); border: 1px solid rgba(255,255,255,.22); border-radius: 22px; box-shadow: none; }
+html[data-full][data-tema] .unitat-ic { border-radius: 50%; background: var(--disc); border: 2px solid var(--turq-clar); color: #fff; }
+html[data-full][data-tema] .unitat-nom { font-weight: 500; }
+html[data-full][data-tema] :is(.barra-espai, .bar-fila .bar, .pr-barra) { background: rgba(31,35,38,.75); }
+html[data-full][data-tema] :is(.barra-espai > div, .bar-fila .bar div, #pr-ple) { background: linear-gradient(90deg, var(--turq), var(--turq-clar)); }
+html[data-full][data-tema] .barra-espai.ple > div { background: linear-gradient(90deg, #E8921A, #FFB02E); }
+html[data-full][data-tema] .dreceres { background: none; border: 0; border-radius: 0; overflow: visible; }
+html[data-full][data-tema] .drecera, html[data-full][data-tema] .drecera + .drecera { border: 0; background: var(--ratlla) bottom / 100% 1px no-repeat; border-radius: 0; }
+html[data-full][data-tema] .drecera:last-child { background: none; }
+
+/* ---------- llistes ---------- */
+html[data-full][data-tema] .info-fila { color: #DDE0E2; padding-top: 0; }
+html[data-full][data-tema] .info-fila button { background: var(--disc); border-width: 1.5px; min-height: 34px; padding: 4px 12px; }
+html[data-full][data-tema] .fila { background: var(--ratlla) bottom / 100% 1px no-repeat; }
+html[data-full][data-tema] .fila:active { background-color: rgba(255,255,255,.07); }
+html[data-full][data-tema] .fila.sel { background-color: var(--sel); }
+html[data-full][data-tema] .fila .nom { font-size: 1.05rem; text-shadow: 0 1px 2px rgba(16,19,21,.6); }
+html[data-full][data-tema] .fila .det { font-size: .86rem; color: #D5D9DC; }
+html[data-full][data-tema] .marca { background: var(--turq-clar); color: #10201F; border-color: #2B3137; }
+html[data-full][data-tema] .rajola { background: rgba(31,35,38,.6); }
+html[data-full][data-tema] .rajola .mini { background: rgba(31,35,38,.35); }
+html[data-full][data-tema] .rajola.sel { outline-color: var(--turq-clar); }
+html[data-full][data-tema] .pestanyes { background: none; border: 0; padding: 0 8px 6px; }
+html[data-full][data-tema] .pestanya, html[data-full][data-tema] .pestanya:active:not(:disabled) { background: rgba(31,35,38,.6); border: 1.5px solid transparent; box-shadow: none; border-radius: 999px; margin: 0; }
+html[data-full][data-tema] .pestanya.activa { background: var(--disc); border-color: var(--turq-clar); box-shadow: var(--anell); }
+html[data-full][data-tema] .panells.doble .vista.actiu { box-shadow: inset 0 3px 0 var(--turq-clar); }
+html[data-full][data-tema] :is(.targeta-neteja, .franja-pap, .registre, .previsualitza) { background: rgba(31,35,38,.55); border-color: rgba(255,255,255,.22); }
+html[data-full][data-tema] .tn-peu button { padding: 5px 11px; font-size: .9rem; border-width: 1.5px; }
+html[data-full][data-tema] .pantalla-eina .gran-ic { border-radius: 50%; background: var(--disc); border: 2px solid var(--turq-clar); box-shadow: var(--anell); color: #fff; }
+html[data-full][data-tema] .adreca { background: rgba(31,35,38,.66); border-color: var(--turq-clar); }
+html[data-full][data-tema] .roda { border-color: rgba(255,255,255,.25); border-top-color: var(--turq-clar); }
+
+/* ---------- barres de baix, visor, diàlegs ---------- */
+html[data-full][data-tema] .barra { background: url('full/corba.svg') top / 100% 28px no-repeat, linear-gradient(#2C3135, #2C3135) 0 27px / 100% calc(100% - 27px) no-repeat; border: 0; box-shadow: none; padding-top: 18px; }
+html[data-full][data-tema] .barra::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent, #2C3135 26px); }
+html[data-full][data-tema] .barra.accions button, html[data-full][data-tema] .barra.accions button:active:not(:disabled) { background: none; border: 0; box-shadow: none; font-size: .82rem; margin: 0; }
+html[data-full][data-tema] .barra.accions button .ic { color: var(--turq-clar); width: 25px; height: 25px; }
+html[data-full][data-tema] .barra-tria { background: none; border: 0; }
+html[data-full][data-tema] .pantalla { background: var(--vel), #3A3E42 var(--metall) top center / cover; }
+html[data-full][data-tema] .permis h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; }
+html[data-full][data-tema] .visor { background: #2F353A; }
+html[data-full][data-tema] .visor-cap { background: url('full/plans.webp') top center / cover no-repeat #2F363D; border: 0; }
+html[data-full][data-tema] .visor-titol b { font-size: 1.1rem; }
+html[data-full][data-tema] .v-fletxa { background: rgba(43,49,55,.75); border: 1.5px solid var(--turq-clar); border-radius: 50%; width: 48px; height: 48px; }
+html[data-full][data-tema] .v-text textarea { background: #2B3137; }
+html[data-full][data-tema] :is(.dialeg-fons, .fulla-fons) { background: rgba(32,37,41,.74); }
+html[data-full][data-tema] :is(.dialeg, .fulla) { background: linear-gradient(rgba(43,48,52,.3), rgba(43,48,52,.3)), #33393E var(--metall) top center / cover; border-color: rgba(255,255,255,.34); }
+html[data-full][data-tema] .dialeg { border-radius: 28px; }
+html[data-full][data-tema] .fulla { border-radius: 28px 28px 0 0; }
+html[data-full][data-tema] .dialeg :is(.suau, .camp > span, th), html[data-full][data-tema] .fulla-cap { color: #D5D9DC; }
+html[data-full][data-tema] .fulla-ops button, html[data-full][data-tema] .fulla-ops button:active:not(:disabled) { background: none; border: 0; box-shadow: none; border-radius: 0; transform: none; margin: 0; font-weight: 400; font-size: 1.05rem; }
+html[data-full][data-tema] .fulla-ops button:active:not(:disabled) { background: rgba(31,35,38,.55); }
+html[data-full][data-tema] .fulla-ops button .ic { color: var(--turq-clar); }
+html[data-full][data-tema] .fulla-ops hr { border-color: rgba(255,255,255,.2); }
+html[data-full][data-tema][data-tema][data-tema] :is(input[type=text], input[type=search], input[type=password], input[type=number], select, textarea):not(.v-text textarea) { background: rgba(31,35,38,.66); border: 0; border-bottom: 2px solid rgba(79,196,185,.65); border-radius: 12px 12px 4px 4px; color: #fff; }
+html[data-full][data-tema] option { background: #30363B; color: #fff; }
+html[data-full][data-tema] :is(input[type=range], input[type=checkbox], input[type=radio]).input, html[data-full][data-tema] .dialeg-cos label.opcio input { accent-color: var(--turq-clar); }
+html[data-full][data-tema] .guia h3 { color: var(--turq-clar); }
+html[data-full][data-tema] .avis { background: #2B3137; color: #fff; border: 1.5px solid var(--turq-clar); border-radius: 22px; box-shadow: var(--anell), 0 8px 30px rgba(0,0,0,.35); font-weight: 500; }
+html[data-full][data-tema] .xtema button { background: var(--disc); border: 2px solid #737B81; box-shadow: none; border-radius: 999px; }
+html[data-full][data-tema] .xtema button[aria-pressed="true"] { background: var(--disc); border-color: var(--turq-clar); box-shadow: var(--anell); }
+html[data-full][data-tema] .gir-fons { background: var(--vel), var(--metall) top center / cover; }
+.xtema .xtema-m-full { background: linear-gradient(135deg, #3C454E 42%, #A3A7AA 43% 58%, #4A4E52 59%, #18A69A 82%); }
+@media (min-width: 700px) { html[data-full][data-tema] .eines { grid-template-columns: repeat(9, 1fr); } }

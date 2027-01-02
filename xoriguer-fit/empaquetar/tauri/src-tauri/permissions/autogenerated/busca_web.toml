@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-busca-web"
+description = "Enables the busca_web command without any pre-configured scope."
+commands.allow = ["busca_web"]
+
+[[permission]]
+identifier = "deny-busca-web"
+description = "Denies the busca_web command without any pre-configured scope."
+commands.deny = ["busca_web"]

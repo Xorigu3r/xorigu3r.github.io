@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Plantilla de la guia (eines/guies). Les captures surten de captures.mjs; el PDF, de fes.mjs. -->
+<head>
+<meta charset="utf-8">
+<title>Xoriguer Futbol · Le relais du club</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1E2A3B; font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pag { width: 210mm; height: 297mm; padding: 15mm 16mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF8F2; }
+  .pag:last-child { page-break-after: auto; }
+  .peu { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7A8494; border-top: 1px solid #E3DCCD; padding-top: 2.5mm; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 18pt; margin: 0 0 1mm; font-weight: 800; }
+  h2 small { display: block; font-size: 9pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2650F; margin-bottom: 1mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.2mm; font-weight: 700; }
+  p { margin: 0 0 2.2mm; }
+  .intro { font-size: 11pt; color: #41506A; margin-bottom: 5mm; }
+  ul, ol { margin: 0 0 2.2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+
+  .portada { background: linear-gradient(160deg, #24344A 0%, #1E2A3B 55%, #1A2533 100%); color: #F6EFE2; padding: 0; }
+  .portada .dalt { padding: 18mm 18mm 0; display: flex; gap: 8mm; align-items: center; }
+  .portada .dalt img { width: 30mm; height: 30mm; border-radius: 7mm; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .portada .marca { font-size: 11pt; letter-spacing: 4px; color: #FFA82E; font-weight: 700; }
+  .portada h1 { color: #F6EFE2; font-size: 34pt; margin-top: 2mm; }
+  .portada .sub { font-size: 14pt; color: #B9B2A5; margin: 0; }
+  .portada .lema { margin: 11mm 18mm 0; font-size: 14pt; line-height: 1.4; max-width: 160mm; }
+  .portada .lema b { color: #FFA82E; }
+  .pantalla { margin: 9mm 18mm 0; border-radius: 3mm; overflow: hidden; border: 1px solid #41506A; box-shadow: 0 4mm 10mm rgba(0,0,0,.35); }
+  .pantalla img { display: block; width: 100%; }
+  .instal { margin: 8mm 18mm 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .instal div { background: #27354A; border: 1px solid #41506A; border-radius: 3.5mm; padding: 4mm 4.5mm; font-size: 9pt; color: #B9B2A5; }
+  .instal b { display: block; color: #F6EFE2; font-size: 10.5pt; margin-bottom: 1mm; }
+  .instal code { color: #FFA82E; font-family: Consolas, monospace; font-size: 8.5pt; }
+
+  .fila { display: grid; grid-template-columns: 50mm 1fr; gap: 7mm; align-items: start; margin-bottom: 6mm; }
+  .fila.inv { grid-template-columns: 1fr 50mm; }
+  .mobil { border-radius: 4.5mm; border: 1.2mm solid #1E2A3B; overflow: hidden; background: #1E2A3B; box-shadow: 0 2mm 5mm rgba(30,42,59,.18); }
+  .mobil { position: relative; }
+  .mobil img { display: block; width: 100%; }
+  .mobil.r { aspect-ratio: 780 / 1500; }
+  .mobil.r.curt { aspect-ratio: 780 / 1150; }
+  .mobil.r.cf img { margin-top: -46%; }
+  .exemple { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) rotate(-14deg); background: #F2650F; color: #fff; font-weight: 800; font-size: 9pt; letter-spacing: 2px; padding: 1mm 4mm; border-radius: 1mm; }
+  .ample { border-radius: 2.5mm; overflow: hidden; border: 1px solid #C9C1B0; box-shadow: 0 2mm 5mm rgba(30,42,59,.15); margin-bottom: 4mm; }
+  .ample img { display: block; width: 100%; }
+  .caixa { background: #fff; border: 1px solid #E3DCCD; border-left: 1.5mm solid #FFA82E; border-radius: 2.5mm; padding: 3.2mm 4.5mm; margin-bottom: 3.5mm; }
+  .caixa.blau { border-left-color: #1E2A3B; }
+  .caixa h3 { font-size: 10.5pt; }
+  .caixa p:last-child, .caixa ul:last-child, .caixa ol:last-child { margin-bottom: 0; }
+  .dues { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .tecla { display: inline-block; background: #1E2A3B; color: #F6EFE2; border-radius: 1.2mm; padding: 0 1.6mm; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .num { display: inline-flex; width: 6mm; height: 6mm; border-radius: 50%; background: linear-gradient(#FFA82E, #F2650F); color: #1E2A3B; font-weight: 800; align-items: center; justify-content: center; font-size: 9pt; margin-right: 1.5mm; }
+  table.rols { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 4mm; background: #fff; border-radius: 2.5mm; overflow: hidden; }
+  table.rols th, table.rols td { text-align: left; padding: 2.2mm 3mm; border-bottom: 1px solid #EDE5D5; vertical-align: top; }
+  table.rols th { background: #1E2A3B; color: #F6EFE2; font-weight: 700; }
+  .preg h3 { font-size: 10pt; margin-bottom: .6mm; }
+  .preg p { font-size: 9.3pt; color: #41506A; margin-bottom: 3mm; }
+  .portada-caixes { margin: 12mm 18mm 0; }
+  .portada-caixes div { background: #27354A; border: 1px solid #41506A; border-radius: 3.5mm; padding: 4.5mm; font-size: 9.5pt; color: #B9B2A5; }
+  .portada-caixes b { display: block; color: #F6EFE2; font-size: 12pt; margin-bottom: 1.5mm; }
+  .portada-caixes span { display: block; margin-top: 2mm; color: #FFA82E; font-size: 8.5pt; font-weight: 700; }
+  .portada .lema.petit { font-size: 10pt; color: #B9B2A5; position: absolute; bottom: 14mm; }
+  table.opcions tr.reco td { background: #FFF4E3; }
+  table.opcions td { font-size: 9.2pt; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pag portada">
+  <div class="dalt">
+    <img src="../../icons/icon-512.png" alt="">
+    <div>
+      <div class="marca">XORIGUER</div>
+      <h1>Futbol</h1>
+      <p class="sub">Blocages de LaLiga : le relais du club et toutes les options</p>
+    </div>
+  </div>
+  <p class="lema">Certains week-ends de match, les opérateurs espagnols bloquent des adresses Cloudflare et le serveur du club peut ne plus répondre. Avec un <b>relais</b> dans le compte Google du club, l'app continue de l'atteindre. C'est <b>gratuit</b>, cela se fait <b>une seule fois</b> en 15 minutes environ et <b>les données ne passent par aucun compte Xoriguer</b>.</p>
+  <div class="tres portada-caixes">
+    <div><b>Ce qui se passe</b>Pourquoi, quand et ce qui ne marche plus.<span>page 2</span></div>
+    <div><b>Les options</b>Relais, domaine propre, VPN... et notre avis.<span>page 3</span></div>
+    <div><b>Pas à pas</b>Créer le relais et vérifier qu'il fonctionne.<span>pages 4 et 5</span></div>
+  </div>
+  <p class="lema petit">Pour l'administrateur du club. Il faut la version 2.17.1 de l'app ou une version plus récente.</p>
+</section>
+
+<!-- 2 · QUÈ PASSA -->
+<section class="pag">
+  <h2><small>Le problème</small>Ce qui se passe le week-end</h2>
+  <p class="intro">Depuis février 2025, un tribunal permet à LaLiga de demander aux opérateurs espagnols (Movistar, O2, Digi, Vodafone, Orange...) de bloquer, pendant les matchs de Primera, les adresses Cloudflare d'où le football est diffusé sans autorisation. Ces adresses sont partagées par des milliers de sites qui n'y sont pour rien, et qui tombent aussi.</p>
+  <div class="dues">
+    <div class="caixa">
+      <h3>Pourquoi le club est touché</h3>
+      <p>Le serveur du club est un <b>Worker Cloudflare</b> (l'adresse se termine par <b>.workers.dev</b>). Si le blocage touche son adresse, les téléphones de cet opérateur ne l'atteignent plus.</p>
+      <p>Le site de l'app (<b>xoriguer.dev</b>) n'est plus chez Cloudflare : il s'ouvre toujours.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Quand et qui</h3>
+      <p>En général samedi et dimanche, pendant les matchs. Cela dépend de l'opérateur de chacun et des adresses bloquées ce jour-là : certains week-ends rien ne se passe, d'autres la moitié du club est touchée.</p>
+    </div>
+  </div>
+  <table class="rols">
+    <tr><th style="width:50%">Fonctionne toujours (sans relais)</th><th>Ne fonctionne plus (sans relais)</th></tr>
+    <tr><td>Ouvrir l'app installée (Entrenador aussi).</td><td>Que ce que fait un entraîneur arrive au bureau et aux autres.</td></tr>
+    <tr><td>Suivre le match : chrono, minutes, changements, buts et cartons. C'est gardé sur le téléphone.</td><td>Les réponses des familles aux convocations.</td></tr>
+    <tr><td>Voir ce qui était déjà téléchargé (convocations, effectif, calendrier).</td><td>Le score en direct que suivent les familles.</td></tr>
+    <tr><td>À la fin du blocage, tout part tout seul.</td><td>Les notifications, les inscriptions en ligne et la première connexion au club.</td></tr>
+  </table>
+  <div class="caixa">
+    <h3>Avec le relais</h3>
+    <p>Si le serveur ne répond pas en 10 secondes, l'app réessaie par le relais, qui est chez Google (pas chez Cloudflare) et passe sans problème. Pendant 20 minutes elle passe directement par lui, puis réessaie le chemin normal. L'écran du club indique <span class="tecla">Synchronisé … · par le relais</span>. Tout se fait tout seul : rien à toucher sur les téléphones.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Le relais du club</span><span>2</span></div>
+</section>
+
+<!-- 3 · LES OPCIONS -->
+<section class="pag">
+  <h2><small>Que faire</small>Toutes les options</h2>
+  <p class="intro">Nous les avons toutes étudiées. Celle que nous recommandons est la 2 : le relais sur Google Apps Script.</p>
+  <table class="rols opcions">
+    <tr><th style="width:36mm">Option</th><th>En quoi elle consiste</th><th style="width:40mm">Avis</th></tr>
+    <tr><td><b>1. Ne rien faire</b></td><td>Les matchs se suivent pareil et tout part à la fin du blocage. Mais les familles restent sans convocations ni score justement le jour du match.</td><td>Seulement si cela n'arrive jamais à votre club.</td></tr>
+    <tr class="reco"><td><b>2. Relais sur Google Apps Script</b></td><td>Un petit programme dans le compte Google du club qui transmet les requêtes au serveur. Gratuit, 15 minutes environ une seule fois. Les données passent chiffrées et ne sont pas gardées.</td><td><b>Recommandée.</b> Pages 4 et 5.</td></tr>
+    <tr class="reco"><td><b>2b. Relais sur le site du club (PHP)</b></td><td>Le même relais, dans un fichier envoyé sur l'hébergement du club, s'il n'est pas chez Cloudflare.</td><td><b>Bonne alternative.</b> Page 6.</td></tr>
+    <tr><td><b>3. Domaine propre du club</b></td><td>Mettre le serveur sur <i>serveur.votreclub.fr</i>. Si le domaine passe par Cloudflare (et le serveur y passe toujours), il est bloqué pareil.</td><td>N'évite pas le blocage. Page 7.</td></tr>
+    <tr><td><b>4. VPN ou autre connexion</b></td><td>Chacun active un VPN ou se connecte avec un autre opérateur ou un wifi qui ne bloque pas.</td><td>Dépend de chacun. Impossible à demander aux familles.</td></tr>
+    <tr><td><b>5. Serveur hors de Cloudflare</b></td><td>Le serveur du club est un Worker Cloudflare : on ne peut pas encore le mettre ailleurs.</td><td>Non disponible.</td></tr>
+  </table>
+  <div class="dues">
+    <div class="caixa blau">
+      <h3>Pourquoi Google Apps Script</h3>
+      <ul>
+        <li>C'est Google : ses adresses ne sont pas bloquées.</li>
+        <li>C'est gratuit et un compte Google suffit (celui du club).</li>
+        <li>Rien à installer, pas besoin de savoir programmer : copier, coller.</li>
+        <li>C'est au club : Xoriguer n'y a pas accès.</li>
+      </ul>
+    </div>
+    <div class="caixa">
+      <h3>Et Deno Deploy ?</h3>
+      <p>La 2.17.0 utilisait Deno Deploy, mais Deno appartient à Cloudflare depuis octobre 2026 et Deno Deploy ferme en avril 2027. Si vous en avez créé un, créez-en un nouveau sur Apps Script et remplacez l'adresse.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Le relais du club</span><span>3</span></div>
+</section>
+
+<!-- 4 · PAS A PAS (1) -->
+<section class="pag">
+  <h2><small>Pas à pas</small>Créer le relais (1) : le code chez Google</h2>
+  <p class="intro">Faites-le depuis l'ordinateur. Il faut l'app Xoriguer Futbol (en tant qu'administrateur) et le compte Google du club. Les boutons de Google apparaissent dans votre langue ; entre parenthèses, en anglais.</p>
+  <div class="caixa blau">
+    <h3>Quel compte Google ?</h3>
+    <p>Celui du club, pas un compte personnel : les bureaux changent et le relais doit continuer à fonctionner. Si le club a Google Workspace (y compris l'offre gratuite pour associations), l'administrateur du domaine doit autoriser les applications Web ouvertes à « Tout le monde ».</p>
+  </div>
+  <h3><span class="num">1</span>Copiez le code depuis l'app</h3>
+  <p>Dans <span class="tecla">Réglages → Club synchronisé → Relais contre les blocages</span>, touchez <span class="tecla">Copier le code du relais</span>. Le code contient déjà l'adresse du serveur de votre club : il ne mène que là.</p>
+  <h3><span class="num">2</span>Créez le projet</h3>
+  <p>Ouvrez <b>script.google.com</b> avec le compte du club et touchez <span class="tecla">Nouveau projet</span> (<i>New project</i>). Si vous voulez, renommez-le (en haut, « Projet sans titre ») en <b>Relais Xoriguer Futbol</b>.</p>
+  <h3><span class="num">3</span>Collez le code</h3>
+  <p>Dans <b>Code.gs</b>, effacez tout (<b>Ctrl+A</b>, <b>Suppr</b>), collez le code (<b>Ctrl+V</b>) et enregistrez (<b>Ctrl+S</b> ou l'icône de disquette).</p>
+  <h3><span class="num">4</span>Publiez-le comme application Web</h3>
+  <ol>
+    <li>En haut à droite : <span class="tecla">Déployer</span> → <span class="tecla">Nouveau déploiement</span> (<i>Deploy → New deployment</i>).</li>
+    <li>Sur la roue dentée de « Sélectionner le type », choisissez <span class="tecla">Application Web</span> (<i>Web app</i>).</li>
+    <li>Description : ce que vous voulez (p. ex. « relais »). <b>Exécuter en tant que</b> : <span class="tecla">Moi</span> (<i>Me</i>). <b>Qui a accès</b> : <span class="tecla">Tout le monde</span> (<i>Anyone</i>).</li>
+    <li>Touchez <span class="tecla">Déployer</span> (<i>Deploy</i>).</li>
+  </ol>
+  <div class="caixa">
+    <h3>« Tout le monde » veut dire ouvert ?</h3>
+    <p>N'importe qui peut atteindre le relais, mais il ne mène qu'à votre serveur, qui demande l'identifiant et le mot de passe comme toujours. Avec le relais, on ne peut rien faire de plus qu'en allant directement au serveur.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Le relais du club</span><span>4</span></div>
+</section>
+
+<!-- 5 · PAS A PAS (2) -->
+<section class="pag">
+  <h2><small>Pas à pas</small>Créer le relais (2) : autoriser et enregistrer</h2>
+  <h3><span class="num">5</span>Autorisez l'accès</h3>
+  <p>La première fois, Google demande la permission pour que le code puisse se connecter à Internet (au serveur du club) :</p>
+  <ol>
+    <li><span class="tecla">Autoriser l'accès</span> (<i>Authorize access</i>) et choisissez le compte du club.</li>
+    <li>Le message « Google n'a pas validé cette application » apparaît. C'est normal : l'application est à vous et vous ne l'avez pas soumise à validation. Touchez <span class="tecla">Paramètres avancés</span> (<i>Advanced</i>) puis <span class="tecla">Accéder à Relais Xoriguer Futbol (non sécurisé)</span> (<i>Go to… (unsafe)</i>).</li>
+    <li>Touchez <span class="tecla">Autoriser</span> (<i>Allow</i>). L'autorisation demandée est « Se connecter à un service externe ».</li>
+  </ol>
+  <h3><span class="num">6</span>Copiez l'adresse</h3>
+  <p>Google affiche l'<b>URL de l'application Web</b> (<i>Web app URL</i>). Elle ressemble à <b>https://script.google.com/macros/s/AKfy…/exec</b>. Copiez-la en entier (bouton <span class="tecla">Copier</span>).</p>
+  <h3><span class="num">7</span>Collez-la dans l'app et enregistrez</h3>
+  <p>Revenez à <span class="tecla">Relais contre les blocages</span>, collez l'adresse dans <b>Adresse du relais</b> et touchez <span class="tecla">Enregistrer</span>. L'app vérifie que le relais répond, que c'est celui de votre serveur et qu'il l'atteint. Si tout va bien, vous voyez <span class="tecla">Relais enregistré. Il fonctionne et mène au serveur du club.</span> et le bouton devient <span class="tecla">Relais contre les blocages ✓</span>.</p>
+  <div class="dues">
+    <div class="caixa blau">
+      <h3>Ensuite</h3>
+      <ul>
+        <li>Tous les appareils du club le reçoivent à la prochaine synchronisation.</li>
+        <li>Les familles le reçoivent la prochaine fois qu'elles ouvrent l'app sans blocage ; les nouveaux liens l'incluent et fonctionnent même la première fois en plein blocage.</li>
+        <li>Les nouveaux liens d'inscription et d'invitation l'incluent aussi.</li>
+        <li>L'app Android l'utilise aussi pour les notifications en arrière-plan.</li>
+        <li>L'avis de confidentialité du club l'explique tout seul.</li>
+      </ul>
+    </div>
+    <div class="caixa">
+      <h3>Si l'app dit « Le relais ne fonctionne pas »</h3>
+      <ul>
+        <li><b>Impossible d'ouvrir le relais :</b> l'adresse doit se terminer par <b>/exec</b> et l'accès doit être « Tout le monde ». Vérifiez aussi que vous l'avez autorisé (étape 5).</li>
+        <li><b>Ce n'est pas le relais de ce club :</b> le code vient d'un autre serveur. Recopiez-le depuis l'app (étape 1).</li>
+        <li><b>N'atteint pas le serveur :</b> réessayez dans un moment.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Le relais du club</span><span>5</span></div>
+</section>
+
+<!-- 6 · PONT PHP -->
+<section class="pag">
+  <h2><small>Une autre façon</small>Le relais sur le site du club (PHP)</h2>
+  <p class="intro">Si le club a son site chez un hébergeur <b>qui n'est pas chez Cloudflare</b> (Hostinger, OVH, o2switch, celui de votre fournisseur de domaine...), vous pouvez y mettre le relais au lieu de Google. Il fait la même chose et les données ne quittent pas non plus les mains du club.</p>
+  <div class="caixa blau">
+    <h3>Ce qu'il faut</h3>
+    <ul><li>Un hébergement avec <b>PHP 7 ou plus récent</b> (presque tous l'ont).</li><li>Pouvoir y envoyer des fichiers : par FTP ou avec le « gestionnaire de fichiers » du panneau.</li><li>Que le site s'ouvre en <b>https://</b>.</li><li>Qu'il <b>ne soit pas derrière Cloudflare</b>. Sinon, l'app le détecte et refuse de l'enregistrer.</li></ul>
+  </div>
+  <h3>Pas à pas</h3>
+  <ol>
+    <li>Dans <span class="tecla">Relais contre les blocages</span>, touchez <span class="tecla">Télécharger pont.php</span>. Le fichier contient déjà l'adresse du serveur de votre club.</li>
+    <li>Envoyez <b>pont.php</b> dans le dossier public du site (souvent <b>public_html</b> ou <b>www</b>). Vous pouvez le renommer si vous voulez.</li>
+    <li>Ouvrez son adresse dans le navigateur (p. ex. <b>https://votreclub.fr/pont.php</b>) : un texte commençant par <b>{"ok":true</b> doit s'afficher.</li>
+    <li>Collez cette adresse dans <b>Adresse du relais</b> et touchez <span class="tecla">Enregistrer</span>. L'app vérifie qu'il fonctionne, comme avec Google.</li>
+  </ol>
+  <div class="dues">
+    <div class="caixa">
+      <h3>Lequel choisir ?</h3>
+      <p>Si vous n'avez pas d'hébergement ou ne savez pas s'il est derrière Cloudflare, faites-le sur Google : c'est plus simple. Si votre site est déjà chez un hébergeur hors de Cloudflare, le PHP est tout aussi bon et ne dépend pas de Google. Un seul relais suffit : n'en faites pas deux.</p>
+    </div>
+    <div class="caixa blau">
+      <h3>Savoir si l'hébergement est derrière Cloudflare</h3>
+      <p>Demandez à l'hébergeur ou regardez dans le panneau si « Cloudflare », « CDN » ou « accélérateur » est activé. Vous le verrez aussi en l'enregistrant : l'app indique « Cet hébergement est derrière Cloudflare ». Si le domaine n'a que ses DNS chez Cloudflare, mais que le site est sur un autre serveur avec le « nuage gris », il n'y a aucun problème.</p>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Le relais du club</span><span>6</span></div>
+</section>
+
+<!-- 7 · DOMINI PROPI -->
+<section class="pag">
+  <h2><small>Questions</small>Et si le club a déjà son domaine ?</h2>
+  <p class="intro">Beaucoup de clubs ont <i>votreclub.fr</i> pour le site et le courriel. Bonne question, mais le domaine n'évite pas le blocage : ce qui compte, c'est où mène l'adresse, pas son nom.</p>
+  <table class="rols">
+    <tr><th style="width:52mm">Si le club...</th><th>Ce qui se passe</th><th style="width:40mm">Que faire</th></tr>
+    <tr><td>...met le serveur sur son domaine (p. ex. <i>serveur.votreclub.fr</i>, chez Cloudflare)</td><td>C'est toujours un Worker Cloudflare aux mêmes adresses : il est bloqué pareil. Seul le nom change.</td><td>Faire le relais quand même. Si l'adresse du serveur change, recopier le code du relais.</td></tr>
+    <tr><td>...a son domaine chez Cloudflare avec le « nuage orange » (site, courriel...)</td><td>Le site du club peut aussi tomber le week-end. L'app n'en dépend pas.</td><td>Rien pour l'app.</td></tr>
+    <tr><td>...a son domaine chez un autre fournisseur (sans Cloudflare)</td><td>Le serveur du club ne peut pas y aller : ce doit être un Worker Cloudflare. Mais l'hébergement peut servir de relais.</td><td>Y mettre <b>pont.php</b> (page 6).</td></tr>
+    <tr><td>...veut que le relais porte le nom du club</td><td>Apps Script ne permet pas de domaine propre. Ce n'est pas nécessaire : personne ne voit cette adresse, l'app l'utilise toute seule.</td><td>Rien.</td></tr>
+  </table>
+  <div class="caixa blau">
+    <h3>Changer l'adresse du serveur</h3>
+    <p>Si un jour le serveur change d'adresse (domaine propre, nouveau compte Cloudflare...), l'ancien relais ne sert plus : il mène à l'ancienne adresse. Copiez le nouveau code depuis l'app, collez-le dans le même projet Apps Script et mettez à jour le déploiement (page 8). Si vous en créez un nouveau, l'adresse change et il faut l'enregistrer à nouveau dans l'app.</p>
+  </div>
+  <div class="caixa">
+    <h3>Et un VPN ?</h3>
+    <p>Un VPN (ou le wifi d'un autre opérateur) évite le blocage sur ce téléphone. Ça marche, mais c'est l'affaire de chacun et on ne peut pas le demander aux familles. Le relais règle le problème pour tout le monde à la fois.</p>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Le relais du club</span><span>7</span></div>
+</section>
+
+<!-- 8 · MANTENIMENT -->
+<section class="pag">
+  <h2><small>Une fois fait</small>Entretien, limites et confidentialité</h2>
+  <div class="dues">
+    <div>
+      <div class="caixa">
+        <h3>Combien ça coûte et quelles limites</h3>
+        <p>C'est gratuit. Google permet <b>20 000 appels par jour</b> avec un compte normal (100 000 avec Google Workspace). Le relais ne sert que pendant un blocage, et l'app synchronise alors toutes les 2 minutes au lieu de toutes les 30 secondes. C'est suffisant pour un club de 20–25 équipes.</p>
+        <p>Par le relais, chaque requête prend un peu plus de temps (1–2 secondes).</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Confidentialité</h3>
+        <p>Les données quittent le téléphone chiffrées et passent par le relais telles quelles : ni Google ni le relais ne peuvent les lire, et rien n'est gardé. Google voit l'adresse IP de qui se connecte, comme tout site Web. Tout est dans les comptes du club (Cloudflare et Google) : rien ne passe par Xoriguer.</p>
+      </div>
+      <div class="caixa">
+        <h3>Comment savoir s'il fonctionne</h3>
+        <p>À l'enregistrement, l'app le vérifie. Pendant un blocage, <span class="tecla">Réglages → Club synchronisé</span> indique <span class="tecla">Synchronisé … · par le relais</span> et, dans la fenêtre du relais, « En ce moment l'app passe par lui ».</p>
+      </div>
+    </div>
+    <div>
+      <div class="caixa">
+        <h3>Mettre à jour le code du relais</h3>
+        <p>Si une nouvelle version de l'app le demande, ou si l'adresse du serveur change (avec <b>pont.php</b>, retéléchargez-le et remplacez-le) :</p>
+        <ol>
+          <li>Copiez le nouveau code depuis l'app et collez-le dans Code.gs (à la place de l'ancien). Enregistrez.</li>
+          <li><span class="tecla">Déployer → Gérer les déploiements</span> (<i>Manage deployments</i>), le crayon (<i>Edit</i>), <b>Version</b> : <span class="tecla">Nouvelle version</span> (<i>New version</i>) → <span class="tecla">Déployer</span>.</li>
+        </ol>
+        <p>Ainsi l'adresse ne change pas et rien n'est à modifier dans l'app.</p>
+      </div>
+      <div class="caixa blau">
+        <h3>Retirer le relais</h3>
+        <p>Dans l'app, <span class="tecla">Relais contre les blocages → Retirer le relais</span>. Ensuite, si vous voulez, supprimez le projet sur script.google.com.</p>
+      </div>
+      <div class="caixa">
+        <h3>Qui peut le faire</h3>
+        <p>Seuls les administrateurs voient le bouton. Il y a un relais par club : une personne le crée et il sert à tous.</p>
+      </div>
+    </div>
+  </div>
+  <div class="peu"><span>Xoriguer Futbol · Le relais du club</span><span>8</span></div>
+</section>
+
+</body>
+</html>

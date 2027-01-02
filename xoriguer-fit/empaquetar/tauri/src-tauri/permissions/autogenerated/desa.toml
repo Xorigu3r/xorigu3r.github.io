@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desa"
+description = "Enables the desa command without any pre-configured scope."
+commands.allow = ["desa"]
+
+[[permission]]
+identifier = "deny-desa"
+description = "Denies the desa command without any pre-configured scope."
+commands.deny = ["desa"]

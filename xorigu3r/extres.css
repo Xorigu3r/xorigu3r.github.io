@@ -1,0 +1,42 @@
+/* Extres del 07/12/2026: marc de l'aparell dibuixat, regles de color, contrast i mòbil (igual al Karoo i al Garmin) */
+canvas.aparell { background: none; box-shadow: none; border-radius: 0; filter: drop-shadow(0 16px 26px rgba(6,10,18,.55)); }
+#marc.amb-aparell #cv { box-shadow: none; }
+
+/* colors segons el valor */
+.camp-cc { margin-top: 8px; }
+.regles-color { display: flex; flex-direction: column; gap: 5px; }
+.regla-c { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) 34px 28px; gap: 5px; align-items: center; }
+.regla-c > span { color: var(--suau, #B9B2A5); font-size: 13px; }
+.props .regla-c select, .props .regla-c input[type=number] { width: 100%; min-width: 0; }
+.regla-c input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var(--linia); border-radius: 6px; background: none; cursor: pointer; }
+.regla-c .xip, .regles-color > .xip { padding: 4px 6px; }
+.regles-color > .xip { align-self: flex-start; }
+
+/* avís de contrast: els noms porten a la peça */
+.avis.contrast a { color: inherit; text-decoration: underline dotted; }
+
+/* mòbil i tauleta: primer la pantalla, i els panells a sota */
+@media (max-width: 980px) {
+  .barra { flex-wrap: wrap; gap: 6px; padding: 6px 8px; }
+  .barra .eines { flex-wrap: wrap; gap: 5px; justify-content: flex-start; }
+  .barra .sep { display: none; }
+  .marca small { display: none; }
+  .cos, .cos.sense-capes { display: flex; flex-direction: column; }
+  .cos > * { flex: none; }
+  .paleta { max-height: 70vh; }
+  .props { overflow: visible; }
+  .taula { order: -1; min-height: 62vh; }
+  .capes { max-height: 34vh; border-right: 0; border-top: 1px solid var(--linia); }
+  .paleta, .props { border-top: 1px solid var(--linia); }
+  #sobre { touch-action: none; }
+  .peu { flex-wrap: wrap; padding: 5px 8px; }
+  .peu .vista { flex-wrap: wrap; }
+  .xip [data-t], #bImatge span { display: none; }
+  .bot, .xip, select { min-height: 34px; }
+}
+@media (max-width: 560px) {
+  #bImporta, #bOpcions [data-t], #bSimula [data-t] { display: none; }
+  #dispositiu { max-width: 150px; }
+  .taula { min-height: 56vh; }
+}
+#marc.amb-aparell #regles { z-index: 3; }

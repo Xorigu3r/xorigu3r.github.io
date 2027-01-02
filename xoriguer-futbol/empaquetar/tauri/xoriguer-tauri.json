@@ -1,0 +1,19 @@
+{
+  "app": "futbol",
+  "nom": "Xoriguer Futbol",
+  "titol": "Xoriguer Futbol",
+  "exe": "XoriguerFutbol",
+  "identificador": "cat.xoriguer.futbol",
+  "versio": "2.19.0",
+  "electron": "xoriguer-futbol",
+  "electron_pkg": "../escriptori/package.json",
+  "migra_dades": false,
+  "www": "../escriptori/www",
+  "icona": "../escriptori/icona.ico",
+  "icona_png": "../escriptori/icona.png",
+  "mida": [1280, 860, 380, 560],
+  "permisos": ["notificacions", "camera"],
+  "f11": true,
+  "pont_cloudflare": true, "pont_fcf": true,
+  "sortida": "../../dist/XoriguerFutbol-Instalador.exe"
+}

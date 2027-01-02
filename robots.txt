@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /versions/
+
+Sitemap: https://xoriguer.dev/sitemap.xml

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-obre-extern"
+description = "Enables the obre_extern command without any pre-configured scope."
+commands.allow = ["obre_extern"]
+
+[[permission]]
+identifier = "deny-obre-extern"
+description = "Denies the obre_extern command without any pre-configured scope."
+commands.deny = ["obre_extern"]

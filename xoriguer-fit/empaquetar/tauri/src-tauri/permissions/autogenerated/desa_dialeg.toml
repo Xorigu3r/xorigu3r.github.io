@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desa-dialeg"
+description = "Enables the desa_dialeg command without any pre-configured scope."
+commands.allow = ["desa_dialeg"]
+
+[[permission]]
+identifier = "deny-desa-dialeg"
+description = "Denies the desa_dialeg command without any pre-configured scope."
+commands.deny = ["desa_dialeg"]

@@ -1,0 +1,145 @@
+/* Xoriguer Música · l'estil «Mat»: gris fosc mat, pla i sobri, com el launcher Full en Mat (Full-Launcher/ESTIL-MAT.md).
+   Va l'últim: aprofita la disposició de tema-full.css (html[data-tema="grafit"]) i en treu el metall, els relleus, les corbes i les resplendors.
+   El color (--viu) el posa js/color.js: un de sol, i a sobre sempre lletra fosca. */
+.xtema .xtema-m-mat { background: linear-gradient(135deg, #2F3237, #25282C 60%, #F5CF2A 60%); }
+.xtema .xtema-m-full { background: conic-gradient(#F5CF2A 0 33%, #4FC9E8 0 66%, #14A89A 0); border-radius: 50%; }
+
+html[data-mat] {
+  --viu: #F5CF2A; --viu-dalt: #F5CF2A; --viu-clar: #F5CF2A; --viu-fil: #F5CF2A; --viu-fosc: #F5CF2A; --viu-vora: #F5CF2A; --viu-text: #1C1E21; --viu-rgb: 245,207,42;
+  --fons: #1B1D20; --fons-a: #25282C; --fons-b: #202327; --fons2: #2A2D31; --fons3: #373B41; --linia: rgba(255,255,255,.14); --crema: #F1F2F3; --suau: #B4B8BE;
+  --fons-mat: linear-gradient(180deg, #25282C 0%, #1B1D20 55%, #202327 100%);
+  --carta: linear-gradient(135deg, #2F3237, #25282C); --fil: rgba(255,255,255,.094);
+  --relleu: none; --llum3d: 0 0 transparent; --ombra3d: 0 0 transparent; --ombra3d-premut: 0 0 transparent; --vora3d: transparent;
+}
+html[data-mat], html[data-mat] body, html[data-mat] .gir-capa { background: var(--fons-mat) fixed; }
+html[data-mat] .ic { stroke-width: 1.5; }
+html[data-mat] :is(.caratula, .caratula.gran, .detall-cap .caratula, .targeta .caratula) { box-shadow: none; }
+html[data-mat] .caratula { background: #373B41; }
+html[data-mat] .caratula > .ic { color: #B4B8BE; stroke-width: 1.2; }
+
+/* botons: rodons i amb fons de targeta; l'acció principal, de color */
+html[data-mat] button:not(.ic-boto, .discret, .enllac, .pestanyes button, .nav button, .menu button, .targeta, .tria-llista button, .xtema button, .avis button, .xact-b button) {
+  background: var(--carta); border: 1px solid var(--fil); border-radius: 24px; color: var(--crema); box-shadow: none; transform: none; margin-bottom: 0; }
+html[data-mat] button:not(.nav button):active:not(:disabled) { transform: scale(.97); box-shadow: none; }
+html[data-mat] button.primari.primari.primari { background: var(--viu); color: var(--viu-text); border-color: transparent; font-weight: 500; }
+html[data-mat] button.perill.perill.perill { color: #FF9F94; border-color: rgba(255,159,148,.45); }
+html[data-mat] :is(button.xip.on, .eq-presets button.on, .graella-son button.on).on.on { border-color: var(--viu); color: var(--viu); }
+html[data-mat] :is(input[type=text], input[type=search], input[type=number], select, textarea):not(.cerca input) { background: #1F2225; border-color: var(--linia); border-radius: 14px; }
+html[data-mat] .cerca { background: var(--carta); border-color: var(--fil); }
+html[data-mat] .xtema button { background: var(--carta); border: 1.5px solid var(--fil); border-radius: 18px; }
+html[data-mat] .xtema button[aria-pressed="true"] { background: var(--carta); border-color: var(--viu); }
+
+/* navegació (pantalla ampla) */
+html[data-mat] .lateral { background: none; border-color: var(--fil); }
+html[data-mat] .nav button { background: var(--carta); border: 1px solid var(--fil); border-radius: 24px; color: var(--crema); box-shadow: none; font-weight: 500; }
+html[data-mat] .nav button:hover:not(.actiu) { background: #373B41; }
+html[data-mat] .nav button:active { box-shadow: none; }
+html[data-mat] .nav button.actiu { background: var(--carta); border: 1px solid var(--viu); color: var(--crema); box-shadow: none; }
+html[data-mat] .nav button.actiu .ic { color: var(--viu); }
+html[data-mat] :is(.vista-cap, .detall-cap) h1 { text-transform: uppercase; letter-spacing: .03em; }
+html[data-mat] .vista-cap h1 { padding-left: 13px; background: linear-gradient(var(--viu), var(--viu)) 0 50% / 3px 78% no-repeat; }
+
+/* fitxes */
+html[data-mat] :is(.fila, .elem) { background: var(--carta); border: 1px solid var(--fil); border-radius: 18px; box-shadow: none; }
+html[data-mat] :is(.fila, .elem):hover { background: linear-gradient(135deg, #363A40, #2A2D31); }
+html[data-mat] .fila:active:not(:has(button:active, .nansa:active)), html[data-mat] .elem:active:not(:has(button:active)) { transform: scale(.985); box-shadow: none; }
+html[data-mat] .fila.sona { border-color: var(--viu); box-shadow: none; }
+html[data-mat] .fila.arrossegant { background: #3A3E44; border-color: var(--viu); box-shadow: none; }
+html[data-mat] .fila.passada { opacity: .78; }
+html[data-mat] .fila .caratula { border-radius: 11px; }
+html[data-mat] .elem .ic-gran { background: #1F2225; box-shadow: inset 0 0 0 1px var(--fil); color: var(--crema); }
+html[data-mat] .elem .ic-gran.cor { background: #1F2225; box-shadow: inset 0 0 0 1px var(--viu); color: var(--viu); }
+html[data-mat] .elem .ic-gran.caratula { border-radius: 11px; }
+html[data-mat] .ona i { animation: none; height: 55%; }      /* res no es mou sol amb la pantalla quieta */
+html[data-mat] .ona i:nth-child(2) { height: 100%; }
+html[data-mat] .ona i:nth-child(3) { height: 75%; }
+
+/* lliscadors i interruptors */
+html[data-mat] .lliscador::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, var(--viu) var(--v), rgba(255,255,255,.17) var(--v)); }
+html[data-mat] .lliscador::-webkit-slider-thumb { background: var(--viu); box-shadow: none; margin-top: -5px; }
+html[data-mat] .eq-banda input::-webkit-slider-runnable-track { height: auto; background: rgba(255,255,255,.17); }
+html[data-mat] .eq-banda input::-webkit-slider-thumb { margin-top: 0; }
+html[data-mat] .interruptor input:checked + i { background: var(--viu); }
+html[data-mat] .interruptor input:checked + i::after { background: #1C1E21; }
+html[data-mat] .progres i { background: var(--viu); }
+
+/* barra de baix: una targeta, com el moll del launcher */
+html[data-mat] .repro { margin: 0 10px calc(8px + env(safe-area-inset-bottom)); padding: 8px 10px; background: var(--carta); border: 1px solid var(--fil); border-radius: 24px; }
+html[data-mat] .repro:is(::before, ::after), html[data-mat] .repro::before, html[data-mat] .repro::after { display: none; }
+html[data-mat] .repro .caratula.petita { border-radius: 13px; }
+html[data-mat] .repro .ic-boto.play { background: #1F2225; box-shadow: none; }
+html[data-mat] .ic-boto.play:hover:not(:disabled) { background: #2A2D31; }
+html[data-mat] .mini { background: var(--fons-mat); }
+html[data-mat] .mini .ic-boto.play { background: var(--viu); color: var(--viu-text); }
+
+/* Ara sona */
+html[data-mat] .ara { background: var(--fons-mat); }
+html[data-mat] .ara-fons { opacity: .13; }
+html[data-mat] .ara::before { display: none; }
+html[data-mat] .ic-boto.play.gran.gran, html[data-mat] .ic-boto.play.gran.gran:hover:not(:disabled) { background: var(--viu); color: var(--viu-text); box-shadow: none; }
+html[data-mat] .ara-dreta { background: none; border: 0; }
+html[data-mat] .pestanyes { border-color: var(--fil); }
+html[data-mat] .pestanyes button { border: 1px solid transparent; }
+html[data-mat] .pestanyes button.actiu { background: var(--carta); border-color: var(--viu); color: var(--crema); }
+html[data-mat] .lletra.sincro p { color: #969BA2; font-weight: 500; }
+html[data-mat] .lletra.sincro p.passada { color: #B4B8BE; }
+html[data-mat] .lletra.sincro p.actual { color: var(--viu); }
+@media (min-width: 900px) {
+  html[data-mat] .ara-dreta { background: var(--carta); border: 1px solid var(--fil); border-radius: 26px; }
+  html[data-mat] .repro { margin: 0 14px 14px; padding: 10px 18px; }
+}
+
+/* diàlegs, menús i avisos */
+html[data-mat] :is(.fons-dialeg, .fons-menu.full, .deixa) { background: rgba(27,29,32,.72); }
+html[data-mat] .dialeg { background: linear-gradient(135deg, #2F3237, #25282C); border-color: var(--linia); border-radius: 26px; box-shadow: none; }
+html[data-mat] .menu { background: #2F3237; border-color: var(--linia); border-radius: 22px; box-shadow: none; }
+html[data-mat] .menu button { border-radius: 16px; box-shadow: none; }
+html[data-mat] .menu button .ic { color: var(--crema); }
+html[data-mat] :is(.menu-cap, .opcio, .info-taula span) { border-color: var(--fil); }
+html[data-mat] .menu hr { border-color: var(--fil); }
+html[data-mat] .dialeg-cos h3 { text-transform: none; letter-spacing: .01em; font-size: 1.02rem; }
+html[data-mat] kbd { background: #1F2225; border-color: var(--linia); }
+html[data-mat] .avis { background: #3A3E44; color: var(--crema); border: 1px solid var(--linia); box-shadow: none; border-radius: 20px; font-weight: 500; }
+html[data-mat] .avis button { color: var(--viu); }
+html[data-mat] .xact-c { background: #2A2D31; color: var(--crema); border-color: var(--linia); border-radius: 26px; box-shadow: none; }
+html[data-mat] .xact-c p { color: var(--suau); }
+html[data-mat] .xact-nou { background: #1F2225; border-radius: 16px; }
+html[data-mat] .xact-nou h3 { color: var(--viu); }
+html[data-mat] .xact-nou div { color: var(--crema); }
+html[data-mat] .xact-b button { background: #373B41; color: var(--crema); border-radius: 24px; }
+html[data-mat] .xact-b button.p { background: var(--viu); color: var(--viu-text); font-weight: 500; }
+html[data-mat] .xact-barra { background: #1F2225; }
+html[data-mat] .xact-barra i { background: var(--viu); }
+@media (max-width: 600px) {
+  html[data-mat] .fons-dialeg.full .dialeg, html[data-mat] .menu.full { border-radius: 26px 26px 0 0; }
+}
+
+/* mòbil: títol amb el fil de color i una planxa llisa que comença a l'alçada de les rodones (FullView.mat) */
+@media (max-width: 599px) {
+  html[data-mat] body { background: var(--fons-mat); }
+  html[data-mat] :is(.app, .gir-capa) { background: var(--fons-mat); }
+  html[data-mat] .app { position: relative; isolation: isolate; }
+  html[data-mat] :is(.app, .gir-capa)::before { content: ''; position: absolute; z-index: -1; left: -1px; right: -1px; top: calc(29.5vw + env(safe-area-inset-top)); bottom: -1px; pointer-events: none;
+    background: linear-gradient(180deg, #2B2E33, #212428 60%); border: 1px solid var(--fil); border-radius: 26px 26px 0 0; }
+  html[data-mat] .etq { max-width: none; min-width: 0; flex: 1 1 auto; margin: 6px 8px 0 4px; padding: 0 0 0 14px; color: var(--crema); overflow: hidden; }
+  html[data-mat] .etq::before { display: none; }
+  html[data-mat] .etq::after { inset: 3px auto 3px 0; width: 3px; background: var(--viu); }
+  html[data-mat] .etq b { font-size: 1.5rem; letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; }
+  html[data-mat] .etq small { color: var(--suau); font-size: .84rem; }
+  html[data-mat] .etq:is(.passa, .passa-enrere) { animation-duration: .35s; }
+  html[data-mat] .nav button { background: #2F3237; border: 1px solid var(--linia); border-radius: 50%; }
+  html[data-mat] .nav button[data-lloc] { --ny: 0vw; }
+  html[data-mat] .nav button[data-lloc="0"] { --nx: 11vw; }
+  html[data-mat] .nav button[data-lloc="1"] { --nx: 28vw; }
+  html[data-mat] .nav button[data-lloc="3"] { --nx: 72vw; }
+  html[data-mat] .nav button:active { transform: translate(var(--nx), var(--ny)); filter: none; background: #3A3E44; }
+  html[data-mat] .nav button.actiu { background: #2A2D31; border: 1.5px solid var(--viu); box-shadow: none; }
+  html[data-mat] .nav:is(.passa, .passa-enrere) button.actiu::after { display: none; }
+  html[data-mat] .ara::before { display: block; inset: 36dvh -1px -1px; background: linear-gradient(180deg, #2B2E33, #212428 60%); border: 1px solid var(--fil); border-radius: 26px 26px 0 0; -webkit-mask: none; mask: none; }
+  html[data-mat] .ara.panell-obert::before { inset: calc(58px + env(safe-area-inset-top)) -1px -1px; }
+}
+html[data-mat] .eq-desactivat :is(.eq-bandes, .eq-presets, .eq-extres) { opacity: .78; filter: grayscale(1); }      /* desactivat, però que es llegeixi */
+@media (max-width: 599px) {
+  html[data-mat] .contingut { padding-top: 15px; }
+  html[data-mat] .vista-cap:has(.accions > *) + .botons-play { margin-top: -38px; }
+}

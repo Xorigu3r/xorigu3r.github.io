@@ -12,7 +12,7 @@ import { obreSignatura, obreSegells, insereixImatge } from './signatura.js';
 import { GUIA } from './guia.js';
 import { ESC, NATIU, PLATAFORMA, triaFitxers, recents, dadesRecent, esborraRecents, treuRecent, comparteix, potCompartir } from './plataforma.js';
 
-export const VERSIO = '1.4.0';
+export const VERSIO = '1.5.0';
 const URL_VERSIONS = 'https://xoriguer.dev/versions/pdf/versio.json';
 const WEB = 'https://xoriguer.dev/xoriguer-pdf/';
 
@@ -429,3 +429,12 @@ async function arrenca() {
 }
 arrenca().catch((e) => { console.error(e); avis(String(e.message || e), 10000); });
 window.__xp = { E, obreDades, desaDocument, bytesFinals }; // per a les proves
+
+/** «Com el launcher Full»: l'estil i el color que hi té triats. Sense Full, o amb una APK que encara no ho sap mirar, l'opció no surt. */
+async function miraFull() {
+  let r = { hi: false };
+  if (NATIU) try { r = await window.Capacitor.Plugins.LauncherFull.mira(); } catch (e) { if (e?.code !== 'UNIMPLEMENTED') return; }
+  window.XTema?.full(r.hi ? r : null);
+}
+miraFull();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) miraFull(); });

@@ -1,0 +1,118 @@
+/* Xoriguer Arxius — estil «Mat»: gris fosc mat, pla i sobri, com el «Mat» del launcher Full (../Full-Launcher/ESTIL-MAT.md).
+ * Va a sobre de «Full» (data-full + data-mat): la mateixa disposició, sense metall, reflexos, ombres ni resplendors. Un sol accent: --accent.
+ * S'ha de carregar l'últim. Al final, «Com el launcher Full» en metall: l'estil «Full» amb el color triat al launcher (data-accent sense data-mat). */
+html[data-mat][data-tema] {
+  --fons: #1F2225; --fons-a: #25282C; --fons-b: #1B1D20; --fons2: #2A2D31; --fons3: #363A40; --linia: rgba(255,255,255,.14); --fons-doc: #1F2225;
+  --crema: #F1F2F3; --suau: #B4B8BE; --taronja: var(--accent); --taronja-fosc: var(--accent); --turq: var(--accent); --turq-clar: var(--accent); --sel: rgba(var(--accent-rgb), .2);
+  --fosc: #1C1E21; --pla: linear-gradient(180deg, #25282C 0%, #1B1D20 55%, #202327 100%); --carta: linear-gradient(135deg, #2F3237, #25282C); --fil: rgba(255,255,255,.094); --vora: rgba(255,255,255,.14);
+  --disc: var(--carta); --anell: none; --anell-ambre: none; --vel: none; --metall: none; --ratlla: linear-gradient(var(--fil), var(--fil));
+  background: #1F2225;
+}
+html[data-mat][data-tema] .ic { stroke-width: 1.5; }
+html[data-mat][data-tema] :is(h1, h2, h3, b, .cap, .tira, .categoria, .eina, .nom, #inici) { text-shadow: none; }
+
+/* ---------- botons i camps ---------- */
+html[data-mat][data-tema] button:where(:not(.ic-boto, .discret, .enllac, .peu button, .pestanyes button, .nav button, .menu button, button.discret, .molles button, .drecera, .marca, .rajola .durada, .barra, .barra.accions button, .fab, .pantalla, .visor, .visor.complet .visor-cap, .visor.complet.net .visor-cap, .v-img-caixa, .v-fletxa, .v-text, .v-zip, .dialeg-fons, .fulla-fons, .fulla-ops button, .avis)) { background: var(--carta); color: var(--crema); border: 1px solid var(--vora); box-shadow: none; }
+html[data-mat][data-tema] button:where(:not(.ic-boto, .discret, .enllac, .peu button, .pestanyes button, .nav button, .menu button, button.discret, .molles button, .drecera, .marca, .rajola .durada, .barra, .barra.accions button, .fab, .pantalla, .visor, .visor.complet .visor-cap, .visor.complet.net .visor-cap, .v-img-caixa, .v-fletxa, .v-text, .v-zip, .dialeg-fons, .fulla-fons, .fulla-ops button, .avis)):active:not(:disabled) { border-color: var(--accent); box-shadow: none; }
+html[data-mat][data-tema] :is(button.primari, .boto.primari), html[data-mat][data-tema] button.primari:active:not(:disabled) { background: var(--accent); color: var(--fosc); border: 1px solid transparent; box-shadow: none; }
+html[data-mat][data-tema] button.primari .ic { color: inherit; }
+html[data-mat][data-tema] button.perill { background: var(--carta); color: #FFA29E; border-color: rgba(240,129,126,.5); box-shadow: none; }
+html[data-mat][data-tema] option { background: #2A2D31; color: #F1F2F3; }
+html[data-mat][data-tema] :is(input, textarea)::placeholder { color: var(--suau); opacity: 1; }
+html[data-mat][data-tema] :focus-visible { outline-color: var(--accent); }
+html[data-mat][data-tema] button.rodona, html[data-mat][data-tema] .rodona.rodona:active:not(:disabled) { background: #2B2E32; color: var(--crema); border: 1.5px solid var(--accent); box-shadow: none; font-weight: 400; }
+html[data-mat][data-tema] .rodona .ic { color: var(--accent); stroke-width: 1.4; }
+
+/* ---------- capçalera: una ratlla fina (a l'inici, amb la cantonada rodona) en lloc del doblec ---------- */
+html[data-mat][data-tema] body { background: var(--pla) fixed; }
+html[data-mat][data-tema] h3 { color: var(--crema); text-transform: uppercase; font-size: 1.02rem; line-height: 1.2; border-left: 2.5px solid var(--accent); padding-left: 10px; text-shadow: none; }
+html[data-mat][data-tema] .cap:not(.alt) { --plec: 0px; padding-bottom: 6px; border-bottom: 1px solid var(--fil); }
+html[data-mat][data-tema] .cap:not(.alt) .plec { display: none; }
+html[data-mat][data-tema] .cap::before { background: #25282C; -webkit-mask: none; mask: none; }
+html[data-mat][data-tema] .cap.alt { --plec: min(124px, 21dvh); height: clamp(284px, 42.5dvh, 410px); }
+html[data-mat][data-tema] .cap.alt::before { bottom: calc(var(--plec) * .542); }
+html[data-mat][data-tema] .cap.alt .plec { left: -2px; bottom: 0; height: calc(var(--plec) * .542); border: 1px solid var(--vora); border-width: 1px 1px 0 0; border-radius: 0 28px 0 0; -webkit-mask: linear-gradient(#000, transparent 46px); mask: linear-gradient(#000, transparent 46px); }
+html[data-mat][data-tema] .plec svg { display: none; }
+html[data-mat][data-tema] .molles button:last-child { color: var(--accent); }
+html[data-mat][data-tema] .full-dial path { stroke: #B4B8BE; stroke-width: 1.3; }
+html[data-mat][data-tema] .full-dial text { fill: var(--crema); }
+html[data-mat][data-tema] .full-dial .gran { fill: var(--accent); font-weight: 400; }
+html[data-mat][data-tema] .full-dial rect { fill: #2B2E32; stroke: var(--accent); stroke-width: 1.5; }
+html[data-mat][data-tema] .full-dial .llt { fill: var(--suau); }
+html[data-mat][data-tema] .full-lloc .l2 { color: var(--crema); }
+html[data-mat][data-tema] .full-lloc .l3 { color: var(--crema); }
+html[data-mat][data-tema] .full-peu { background: none; border-top: 1px solid var(--fil); }
+html[data-mat][data-tema] .full-peu button::before { background: #6B7077; }
+html[data-mat][data-tema] .full-peu button.discret[aria-current="true"] { color: var(--crema); }
+html[data-mat][data-tema] .full-peu button[aria-current="true"]::before { background: var(--accent); }
+
+/* ---------- inici ---------- */
+html[data-mat][data-tema] :is(.categoria, .eina), html[data-mat][data-tema] :is(.categoria, .eina):active:not(:disabled) { background: none; border: 0; text-shadow: none; }
+html[data-mat][data-tema] .categoria .ti, html[data-mat][data-tema] .eina .ic { background: var(--carta); border: 1px solid var(--vora); box-shadow: none; color: var(--crema); stroke-width: 1.5; }
+html[data-mat][data-tema] .eina.destacada .ic { border: 1.5px solid var(--accent); color: var(--accent); box-shadow: none; }
+html[data-mat][data-tema] :is(.categoria, .eina):active :is(.ti, .ic) { border-color: var(--accent); box-shadow: none; }
+html[data-mat][data-tema] :is(.unitat, .targeta-neteja, .franja-pap, .registre, .previsualitza, .franja.demo) { background: var(--carta); border: 1px solid var(--fil); }
+html[data-mat][data-tema] .unitat-ic { background: #363A40; border: 0; color: var(--crema); }
+html[data-mat][data-tema] :is(.barra-espai, .bar-fila .bar, .pr-barra) { background: #3A3E44; }
+html[data-mat][data-tema] :is(.barra-espai > div, .barra-espai.ple > div, .bar-fila .bar div, #pr-ple) { background: var(--accent); }
+
+/* ---------- llistes ---------- */
+html[data-mat][data-tema] .info-fila { color: var(--suau); }
+html[data-mat][data-tema] .fila .nom { text-shadow: none; }
+html[data-mat][data-tema] .fila .det { color: var(--suau); }
+html[data-mat][data-tema] .marca { background: var(--accent); color: var(--fosc); border-color: #1F2225; }
+html[data-mat][data-tema] .rajola { background: #2A2D31; }
+html[data-mat][data-tema] .rajola .mini { background: #25282C; }
+html[data-mat][data-tema] .pestanya, html[data-mat][data-tema] .pestanya:active:not(:disabled) { background: #2A2D31; border: 1px solid transparent; }
+html[data-mat][data-tema] .pestanya.activa { background: var(--carta); border-color: var(--accent); box-shadow: none; }
+html[data-mat][data-tema] .pantalla-eina .gran-ic { border: 1.5px solid var(--accent); box-shadow: none; color: var(--crema); }
+html[data-mat][data-tema] .adreca { background: #1F2225; border-color: var(--accent); }
+html[data-mat][data-tema] button.fab, html[data-mat][data-tema] button.fab.fab:active:not(:disabled) { background: var(--accent); color: var(--fosc); border: 0; box-shadow: none; }
+html[data-mat][data-tema] .fab .ic { color: var(--fosc); }
+html[data-mat][data-tema] .roda { border-color: rgba(255,255,255,.2); border-top-color: var(--accent); }
+
+/* ---------- barres de baix, visor, diàlegs ---------- */
+html[data-mat][data-tema] .barra { background: #25282C; border-top: 1px solid var(--fil); padding-top: 8px; }
+html[data-mat][data-tema] .barra::before { display: none; }
+html[data-mat][data-tema] .barra.accions button .ic { color: var(--crema); }
+html[data-mat][data-tema] .barra.accions button:active .ic { color: var(--accent); }
+html[data-mat][data-tema] .pantalla { background: var(--pla); }
+html[data-mat][data-tema] .visor { background: #1F2225; }
+html[data-mat][data-tema] .visor-cap { background: #25282C; }
+html[data-mat][data-tema] .v-fletxa { background: rgba(42,45,49,.82); border: 1px solid var(--vora); }
+html[data-mat][data-tema] .v-text textarea { background: #1F2225; }
+html[data-mat][data-tema] :is(.dialeg-fons, .fulla-fons) { background: rgba(27,29,32,.72); }
+html[data-mat][data-tema] :is(.dialeg, .fulla) { background: linear-gradient(135deg, #33373C, #282B2F); border-color: rgba(255,255,255,.12); box-shadow: none; }
+html[data-mat][data-tema] .dialeg :is(.suau, .camp > span, th), html[data-mat][data-tema] .fulla-cap { color: var(--suau); }
+html[data-mat][data-tema] .fulla-ops button, html[data-mat][data-tema] .fulla-ops button:active:not(:disabled) { background: none; border: 0; }
+html[data-mat][data-tema] .fulla-ops button:active:not(:disabled) { background: #3A3E44; }
+html[data-mat][data-tema] .fulla-ops button .ic { color: var(--crema); }
+html[data-mat][data-tema] .fulla-ops button.perill, html[data-mat][data-tema] .fulla-ops button.perill .ic { color: #FFA29E; }
+html[data-mat][data-tema] .fulla-ops hr { border-color: var(--fil); }
+html[data-mat][data-tema][data-tema][data-tema] :is(input[type=text], input[type=search], input[type=password], input[type=number], select, textarea):not(.v-text textarea) { background: #1F2225; border: 1px solid var(--linia); border-radius: 14px; color: var(--crema); }
+html[data-mat][data-tema][data-tema][data-tema] :is(input[type=text], input[type=search], input[type=password], input[type=number], select, textarea):not(.v-text textarea):focus { border-color: var(--accent); }
+html[data-mat][data-tema] .avis { background: #3A3E44; color: var(--crema); border: 1px solid rgba(255,255,255,.16); box-shadow: none; }
+
+/* ---------- passar full: el dors llis, sense la brillantor del metall ---------- */
+html[data-mat][data-tema] .gir-fons { background: var(--pla); }
+html[data-mat][data-tema] .gir-dors { background: #3A3E44; }
+html[data-mat][data-tema] .gir-brill { opacity: .22; }
+html[data-mat][data-tema] .gir-ombra { opacity: .6; }
+
+/* ---------- tria de l'estil (es veu en tots els estils) ---------- */
+html[data-mat][data-tema] .xtema button { background: var(--carta); border: 1.5px solid var(--vora); color: var(--crema); }
+html[data-mat][data-tema] .xtema button[aria-pressed="true"] { background: var(--carta); border-color: var(--accent); box-shadow: none; }
+.xtema .xtema-m-mat { background: linear-gradient(135deg, #2F3237 0 62%, #E0B04A 62%); }
+.xtema .xtema-m-com { background: conic-gradient(#E0B04A 0 33%, #F5CF2A 33% 66%, #4FC9E8 66%); border-radius: 50%; }
+.xtema .xtema-a { flex: 1 0 100%; display: flex; align-items: center; gap: 12px; padding: 2px 4px; }
+.xtema [hidden] { display: none !important; }
+.xtema .xtema-a span { font-size: .92em; }
+html .xtema .xtema-a button { flex: none; width: 48px; height: 48px; min-height: 0; padding: 0; margin: 0; border-radius: 50%; justify-content: center; }
+.xtema .xtema-a i { display: block; width: 26px; height: 26px; border-radius: 50%; }
+
+/* ---------- «Com el launcher Full» en metall: el color que hi té triat, en lloc del turquesa i l'ambre ---------- */
+html[data-accent][data-tema]:not([data-mat]) { --taronja: var(--accent); --turq: var(--accent); --turq-clar: var(--accent); --sel: rgba(var(--accent-rgb), .24);
+  --anell: 0 0 9px rgba(var(--accent-rgb), .4), inset 0 0 5px rgba(var(--accent-rgb), .2); --anell-ambre: 0 0 12px rgba(var(--accent-rgb), .5), inset 0 0 6px rgba(var(--accent-rgb), .22); }
+html[data-accent][data-tema]:not([data-mat]) :is(button.primari, .rodona, .fab, .eina.destacada .ic, button.xip.activa) { border-color: var(--accent); }
+html[data-accent][data-tema]:not([data-mat]) :is(.rodona, button.primari, .fab):active:not(:disabled), html[data-accent][data-tema]:not([data-mat]) :is(.categoria, .eina):active :is(.ti, .ic) { box-shadow: 0 0 20px rgba(var(--accent-rgb), .8); }
+html[data-accent][data-tema]:not([data-mat]) .franja.demo { border-color: rgba(var(--accent-rgb), .6); }

@@ -18,7 +18,7 @@ const senseIds = (el) => { el.removeAttribute('id'); el.querySelectorAll('[id]')
 
 /** Passa el que es veu a «el» al full que gira. Després cal canviar la vista i cridar llest(). */
 function munta(el, d) {
-  const cap = $('cap'), R = el.getBoundingClientRect(), W = window.innerWidth, hv = cap.offsetHeight, plec = cap.querySelector('.plec')?.offsetHeight || 0;
+  const cap = $('cap'), R = el.getBoundingClientRect(), W = window.innerWidth, hv = cap.offsetHeight, mat = 'mat' in document.documentElement.dataset, plec = cap.querySelector('.plec')?.offsetHeight || 0;
   const y0 = hv - plec, H = window.innerHeight - y0, dalt = el.scrollTop;
   if (W < 60 || H < 60 || !R.width) return null;
 
@@ -26,8 +26,8 @@ function munta(el, d) {
   capa.setAttribute('aria-hidden', 'true'); capa.inert = true;
   const cau = H * TAN, nx = d / N, ny = TAN / N, U = W + cau + 40, V = 2.4 * (W + H), r = 0.42 * W;
   const mides = `width:${W}px;height:${H}px;`;
-  // la vora de dalt del full és la corba del doblec de metall
-  const vora = plec ? `clip-path:path("M0 0C${W * 0.25} ${plec * 0.302} ${W * 0.72} ${plec * 0.428} ${W} ${plec * 0.853}V${H}H0Z")` : '';
+  // la vora de dalt del full és la corba del doblec de metall (en «Mat», la ratlla amb la cantonada rodona)
+  const vora = plec && mat ? `clip-path:path("M0 0H${W - 28}A28 28 0 0 1 ${W} 28V${H}H0Z")` : plec ? `clip-path:path("M0 0C${W * 0.25} ${plec * 0.302} ${W * 0.72} ${plec * 0.428} ${W} ${plec * 0.853}V${H}H0Z")` : '';
   full.style.cssText = dors.style.cssText = mides + vora;
   marc.style.cssText = `left:0;top:${y0}px;${mides}${vora}`;
   tall.style.cssText = `width:${U}px;height:${V}px`;

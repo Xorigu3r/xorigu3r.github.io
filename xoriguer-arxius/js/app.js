@@ -9,7 +9,7 @@ import { guiaHTML } from './guia.js';
 import { passa, iniciaDit, acabaGir, posaPermes } from './gir.js';
 import { EINES, reanomenaVaris, comprovaCompartits, aLaCaixa } from './eines.js';
 
-export const VERSIO = '1.6.0';
+export const VERSIO = '1.7.0';
 const URL_VERSIONS = 'https://xoriguer.dev/versions/arxius/versio.json';
 const I18N = window.I18N;
 const CAP = window.Capacitor;
@@ -1413,3 +1413,12 @@ textosNotificacio();
 arrenca();
 if (NATIU) { window.XActualitza?.inicia({ app: 'arxius', versio: VERSIO }); setTimeout(() => buscaActualitzacio(false), 5000); }
 else if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/** «Com el launcher Full»: l'estil i el color que hi té triats. Sense Full, o amb una APK que encara no ho sap mirar, l'opció no surt. */
+async function miraFull() {
+  let r = { hi: false };
+  if (NATIU) try { r = await window.Capacitor.Plugins.LauncherFull.mira(); } catch (e) { if (e?.code !== 'UNIMPLEMENTED') return; }
+  window.XTema?.full(r.hi ? r : null);
+}
+miraFull();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) miraFull(); });

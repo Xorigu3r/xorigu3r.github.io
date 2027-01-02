@@ -146,7 +146,7 @@ html[data-full][data-tema] .fulla-ops button, html[data-full][data-tema] .fulla-
 html[data-full][data-tema] .fulla-ops button:active:not(:disabled) { background: rgba(31,35,38,.55); }
 html[data-full][data-tema] .fulla-ops button .ic { color: var(--turq-clar); }
 html[data-full][data-tema] .fulla-ops hr { border-color: rgba(255,255,255,.2); }
-html[data-full][data-tema][data-tema][data-tema] :is(input[type=text], input[type=search], input[type=password], input[type=number], select, textarea):not(.v-text textarea) { background: rgba(31,35,38,.66); border: 0; border-bottom: 2px solid rgba(79,196,185,.65); border-radius: 12px 12px 4px 4px; color: #fff; }
+html[data-full][data-tema][data-tema][data-tema] :is(input[type=text], input[type=search], input[type=password], input[type=number], select, textarea):not(.v-text textarea) { background: rgba(31,35,38,.66); border: 0; border-bottom: 2px solid var(--turq-clar); border-radius: 12px 12px 4px 4px; color: #fff; }
 html[data-full][data-tema] option { background: #30363B; color: #fff; }
 html[data-full][data-tema] :is(input[type=range], input[type=checkbox], input[type=radio]).input, html[data-full][data-tema] .dialeg-cos label.opcio input { accent-color: var(--turq-clar); }
 html[data-full][data-tema] .guia h3 { color: var(--turq-clar); }

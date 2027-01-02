@@ -1,6 +1,6 @@
 // Xoriguer Arxius — funcionament sense connexió de la demostració web.
-const CACHE = 'xoriguer-arxius-v1.6.0';
-const FITXERS = ['./', 'index.html', 'xoriguer-tema.js', 'tema-grafit.css', 'style.css', 'estil-full.css', 'full/plans.webp', 'full/metall.webp', 'full/mascara.svg', 'full/corba.svg', 'fonts/Jost-Regular.ttf', 'fonts/Jost-Medium.ttf', 'js/gir.js', 'i18n.js', 'traduccions.js', 'manifest.webmanifest', 'js/app.js', 'js/fs.js', 'js/util.js', 'js/visors.js', 'js/guia.js', 'js/ui.js', 'js/eines.js', 'vendor/qrcode.js',
+const CACHE = 'xoriguer-arxius-v1.7.0';
+const FITXERS = ['./', 'index.html', 'xoriguer-tema.js', 'tema-grafit.css', 'style.css', 'estil-full.css', 'estil-mat.css', 'full/plans.webp', 'full/metall.webp', 'full/mascara.svg', 'full/corba.svg', 'fonts/Jost-Regular.ttf', 'fonts/Jost-Medium.ttf', 'js/gir.js', 'i18n.js', 'traduccions.js', 'manifest.webmanifest', 'js/app.js', 'js/fs.js', 'js/util.js', 'js/visors.js', 'js/guia.js', 'js/ui.js', 'js/eines.js', 'vendor/qrcode.js',
   'fonts/Montserrat-ExtraBold.ttf', 'icons/simbol.png', 'icons/favicon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FITXERS)).then(() => self.skipWaiting())));
 // només les memòries velles d'AQUESTA app (el domini xoriguer.dev el comparteixen altres apps Xoriguer)

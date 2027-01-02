@@ -1,6 +1,6 @@
 // Xoriguer PDF — funcionament sense connexió i recepció de fitxers compartits (share_target).
-const CACHE = 'xoriguer-pdf-v1.4.0';
-const FITXERS = ['./', 'index.html', 'xoriguer-tema.js', 'tema-grafit.css', 'estil-full.css', 'full/plans.webp', 'full/metall.webp', 'full/mascara.svg', 'full/corba.svg', 'fonts/Jost-Regular.ttf', 'fonts/Jost-Medium.ttf', 'style.css', 'i18n.js', 'traduccions.js', 'manifest.webmanifest',
+const CACHE = 'xoriguer-pdf-v1.5.0';
+const FITXERS = ['./', 'index.html', 'xoriguer-tema.js', 'tema-grafit.css', 'estil-full.css', 'estil-mat.css', 'full/plans.webp', 'full/metall.webp', 'full/mascara.svg', 'full/corba.svg', 'fonts/Jost-Regular.ttf', 'fonts/Jost-Medium.ttf', 'style.css', 'i18n.js', 'traduccions.js', 'manifest.webmanifest',
   'js/principal.js', 'js/estat.js', 'js/util.js', 'js/visor.js', 'js/gir.js', 'js/anotacions.js', 'js/historial.js', 'js/document.js',
   'js/escriptura.js', 'js/panells.js', 'js/pagines.js', 'js/eines.js', 'js/signatura.js', 'js/plataforma.js', 'js/guia.js',
   'vendor/pdfjs/pdf.min.mjs', 'vendor/pdfjs/pdf.worker.min.mjs', 'vendor/pdfjs/pdf_viewer.mjs', 'vendor/pdfjs/pdf_viewer.css',
